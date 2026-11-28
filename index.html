@@ -587,7 +587,7 @@ details.adm-x[data-sec]>summary h3{text-shadow:none!important;color:#f3e3c3!impo
 .ad-p{font:700 14px "Zilla Slab",serif;color:var(--brass);text-align:center}
 .ad-n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.ad-n small{display:block;color:var(--muted);font-size:11px}.ad-seat.free .ad-n{color:var(--muted);font-style:italic}
 .ad-seat .btn{padding:6px 9px;font-size:12px;margin:0;white-space:nowrap}.ad-in{margin:0!important;padding:6px 4px!important;font-size:16px!important;text-align:center}
-.ad-wl{display:flex;flex-wrap:wrap;gap:5px}.ad-w b{color:var(--guest)}.ad-w{font:inherit;font-size:12px;color:inherit;background:none;cursor:pointer;padding:4px 9px;border:1px solid var(--line);border-radius:999px}
+.tb-t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 0;font:700 13px Figtree,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}.tb-t span{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}#event .tb-t+.tablewrap.hoch{margin-top:0}.ev2.warm{box-shadow:inset 0 0 0 1.5px #FFAA2E,0 0 24px -8px #FFAA2E!important}.ev2.go{box-shadow:inset 0 0 0 1.5px #3BEA62,0 0 24px -8px #3BEA62!important}.ad-tz{margin:12px 0 4px}.ad-tz .tf-l{margin:10px 0 4px}.ad-tz .seg button{padding:8px 6px;font-size:13px}.ad-nh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}.ad-wl{display:flex;flex-wrap:wrap;gap:5px}.ad-w b{color:var(--guest)}.ad-w{font:inherit;font-size:12px;color:inherit;background:none;cursor:pointer;padding:4px 9px;border:1px solid var(--line);border-radius:999px}
 .need{margin:0 0 8px;text-align:center;font-size:13px;color:var(--muted)}.need b{color:var(--guest)}
 .newsbox{border-color:var(--guest)!important}.newsbox .nw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.newsbox h3{margin:0;font-size:17px}
 .nw-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;font-size:14px;line-height:1.35}button.nw-row{cursor:pointer}.nw-row b{color:var(--guest);margin-right:6px;white-space:nowrap}
@@ -916,11 +916,11 @@ function monthCal(sel){
   for(let n=1;n<=days;n++){
     const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k];
     if(!d||isClosed(k)){h+=`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
-    const ps=d.hosts.length, gs=takenSeats(d).length-ps, u=used(d);
+    const o=t2Of(d), ps=d.hosts.length+(o?o.hosts.length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
     let dots="";for(let i=0;i<SEATS;i++)dots+=`<i class="${i<ps?"h":i<ps+gs?"g":""}"></i>`;
-    const run=u>=7, done=d.result&&d.result.done, myr=roleOf(d,S.me), fut=k>=key(dates[0])||isLive(k,d), rah=done||!fut?"":(d.play||d.result)?" c-play":" c-plan";
+    const run=u>=7, done=eveDone(d), myr=roleOf(d,S.me)||sitztAnd(d,S.me), fut=k>=key(dates[0])||isLive(k,d), rah=done||!fut?"":(d.play||d.result)?" c-play":" c-plan";
     const my=(myr||(d.interest||[]).includes(S.me))?(u>=7?" my my-h":u>=3?" my my-g":" my my-w"):"";
-    h+=`<button class="cal-d${my}${run?" run":""}${isOff(d,S.me)?" nope":""}${u>=7?" c-go":u>=3?" c-warm":""}${rah}${k===sel?" sel":""}${k===key(today)?" today":""}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${dateLabel(k)}: ${u} von ${SEATS} Plätzen belegt${rah===" c-play"?", Spieltag":rah?", in Planung":""}${done?", beendet":""}"><span class="cal-n">${n}</span><span class="cal-dots">${dots}</span>${d.interest.length?`<span class="cal-mk" title="${d.interest.length} vorgemerkt">${d.interest.length}</span>`:""}</button>`;
+    h+=`<button class="cal-d${my}${run?" run":""}${isOff(d,S.me)?" nope":""}${u>=7?" c-go":u>=3?" c-warm":""}${rah}${k===sel?" sel":""}${k===key(today)?" today":""}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${dateLabel(k)}: ${u} von ${o?SEATS*2:SEATS} Plätzen belegt${rah===" c-play"?", Spieltag":rah?", in Planung":""}${done?", beendet":""}"><span class="cal-n">${n}</span><span class="cal-dots">${dots}</span>${d.interest.length?`<span class="cal-mk" title="${d.interest.length} vorgemerkt">${d.interest.length}</span>`:""}</button>`;
   }
   h+=`</div><p class="cal-lg"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-o"></i>frei</span><span><i class="lg" style="background:var(--mark)"></i>vorgemerkt</span><span><i class="lg lg-my"></i>dein Abend</span><span><i class="lg lg-plan"></i>in Planung</span><span><i class="lg lg-play"></i>Spieltag</span></p></div>`;
   return h;
@@ -935,8 +935,28 @@ const persons=n=>n===1?"1 Person":`${n} Personen`;
 
 // S = gemeinsamer Tisch (days, feed, points, stats) + eigene Ansicht (me, tab, sel)
 const SHARED=["days","feed","points","ppoints","stats","prizes","guestlist","closed"];
-const APP_V=4;   // App-Version: muss mindestens so hoch sein wie m2r_app_min() in der Datenbank
-const isClosed=k=>!!(S.closed&&((S.closed.days||{})[k]||(S.closed.months||{})[String(k).slice(0,7)]));
+const APP_V=5;   // App-Version: muss mindestens so hoch sein wie m2r_app_min() in der Datenbank
+/* ---------- Zwei Tische an einem Abend ----------
+   Tisch 2 liegt im Abend unter „t2“. Zum Arbeiten ist er wie ein eigener Tag unter dem Schlüssel „Datum#2“ erreichbar –
+   unsichtbar für Listen und fürs Speichern. Was für den ganzen Abend gilt (Uhrzeit, Warteliste, Vormerken, Off, Spieltag,
+   Hinweise), reicht Tisch 2 an Tisch 1 weiter. */
+const bk=k=>String(k).slice(0,10), tno=k=>String(k).endsWith("#2")?2:1;
+const EVE=["start","wait","interest","off","remind","news","play","att","closed"];
+function bindT2(t,b){
+  Object.defineProperty(t,"_b",{value:b,enumerable:false,writable:true,configurable:true});
+  EVE.forEach(f=>{delete t[f];Object.defineProperty(t,f,{get(){return this._b[f]},set(v){this._b[f]=v},enumerable:false,configurable:true})});
+  if(!Array.isArray(t.hosts))t.hosts=[]; if(!Array.isArray(t.players))t.players=[]; if(t.result===undefined)t.result=null; if(t.variant==null)t.variant=0;
+  return t;
+}
+const t2Of=b=>{const t=b&&b.t2;return t&&typeof t==="object"?(t._b===b?t:bindT2(t,b)):null};
+function aliasT2(){Object.keys(S.days).forEach(k=>Object.defineProperty(S.days,k+"#2",{get(){return t2Of(S.days[k])||undefined},enumerable:false,configurable:true}))}
+const andT=d=>d?(d._b||t2Of(d)):null;   // der andere Tisch desselben Abends
+const tnoOf=d=>d&&d._b?2:1;
+const sitztAnd=(d,m)=>{const o=andT(d);if(!o)return null;const r=roleOf(o,m);return r&&r.r!=="wait"?r:null};   // sitzt (oder gibt) schon am anderen Tisch
+const usedAll=d=>used(d)+(t2Of(d)?used(t2Of(d)):0);
+const tKeys=K=>t2Of(S.days[K])?[K,K+"#2"]:[K];   // die Tische eines Abends
+const eveDone=d=>!!(d&&d.result&&d.result.done&&(!t2Of(d)||!active(t2Of(d))||(t2Of(d).result&&t2Of(d).result.done)));   // Abend vorbei: jeder bespielte Tisch hat ein Ergebnis
+const isClosed=k=>!!(S.closed&&((S.closed.days||{})[bk(k)]||(S.closed.months||{})[String(k).slice(0,7)]));
 const GUEST_MAX=10;
 let GSEAT=null;   // Gast, der gerade einen Platz bekommen soll
 let S={guestlist:[],me:0,days:{},feed:[],tab:"kalender",sel:key(dates[0]),points:{},ppoints:{},stats:{},prizes:{}};
@@ -946,7 +966,8 @@ function fillDays(){
   dates.forEach(dt=>{const k=key(dt);if(!S.days[k])S.days[k]={variant:0,start:defStart(dt),hosts:[],wait:[],interest:[],result:null}});
   const old=new Date(today);old.setDate(old.getDate()-60);const ok=key(old);
   Object.keys(S.days).forEach(k=>{if(k<ok)delete S.days[k]});
-  if(!S.days[S.sel])S.sel=key(dates[0]);
+  aliasT2();
+  if(!S.days[S.sel])S.sel=S.days[bk(S.sel)]?bk(S.sel):key(dates[0]);
   // beim ersten Öffnen: hat das Turnier heute schon begonnen, gleich den nächsten buchbaren Tag zeigen
   if(!fillDays.done){fillDays.done=true;const k0=key(dates[0]),d0=S.days[k0];if(S.sel===k0&&d0&&startedDay(k0,d0)&&dates[1]){S.sel=key(dates[1]);calMonth=new Date(dates[1].getFullYear(),dates[1].getMonth(),1)}}
 }
@@ -963,7 +984,7 @@ const save=()=>{try{localStorage.setItem("me2room-view",JSON.stringify({tab:S.ta
 const solo=d=>d.players||(d.players=[]);
 const players=d=>[...d.hosts.flatMap(h=>[h.m,...h.guests]),...solo(d).map(p=>p.m)];
 const active=d=>players(d).length>0;
-const startTs=(k,d)=>new Date(`${k}T${d.start}:00`).getTime();
+const startTs=(k,d)=>new Date(`${bk(k)}T${d.start}:00`).getTime();
 const startedDay=(k,d)=>!!d.result||Date.now()>=startTs(k,d);
 const used=d=>players(d).length;
 const freeGuestSlots=d=>d.hosts.filter(h=>h.guests.length<GUESTS_PER_HOST);
@@ -1009,7 +1030,7 @@ function myNews(){const a=[];Object.entries(S.days).forEach(([k,d])=>(d.news||[]
 function newsBox(){const a=myNews();if(!a.length)return "";
   return `<section class="panel newsbox"><div class="nw-h"><h3>Neu für dich</h3><button class="adm-sm" data-act="newsOk">OK, gelesen</button></div>${a.slice(0,6).map(n=>{const txt=`<b>${shortDay(n.k)}</b>${escH(n.x)}`;return isClosed(n.k)?`<div class="nw-row">${txt}</div>`:`<button type="button" class="nw-row" data-day="${n.k}">${txt}</button>`}).join("")}</section>`}
 let U0=null;
-function runCheck(){if(!U0)return;const b0=U0;U0=null;Object.entries(S.days).forEach(([k,d])=>{const b=b0[k],u=used(d);if(b==null||d.result||isClosed(k))return;if(b<7&&u>=7)newsAll(d,"Jetzt sind 7 dabei.");else if(b>=7&&u<7)newsAll(d,"Achtung: Es sind wieder weniger als 7 dabei.")})}
+function runCheck(){if(!U0)return;const b0=U0;U0=null;Object.keys(S.days).flatMap(tKeys).forEach(k=>{const d=S.days[k],b=b0[k],u=used(d),wo=andT(d)?`An Tisch ${tno(k)}: `:"";if(b==null||d.result||isClosed(k))return;if(b<7&&u>=7)newsAll(d,wo+"Jetzt sind 7 dabei.");else if(b>=7&&u<7)newsAll(d,wo+"Achtung: Es sind wieder weniger als 7 dabei.")})}
 var UNDO=null, UNDO_ARM=0, ASK=null;
 function toast(x){if(UNDO&&UNDO_ARM&&Date.now()-UNDO_ARM<800){UNDO_ARM=0;return toastUndo(x)}const t=document.getElementById("toast");t.textContent=x;t.classList.remove("act");t.classList.add("show");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("show"),2600)}
 // Rückgängig: Stand vor der Aktion merken, die nächste Meldung bekommt 6 Sekunden lang den Knopf
@@ -1023,8 +1044,8 @@ function sure(t,msg,ok){if(ASK&&ASK.go)return true;ASK={ds:Object.assign({},t.da
 function askVal(t,msg,init,attrs,ok){if(ASK&&ASK.go)return ASK.val;ASK={ds:Object.assign({},t.dataset)};askShow(`<p>${escH(msg)}</p><input class="search" value="${escH(init||"")}" ${attrs||""}><div class="ask-btns"><button type="button" class="btn btn-line" data-ask="no">Abbrechen</button><button type="button" class="btn btn-brass" data-ask="yes">${escH(ok||"Speichern")}</button></div>`);return null}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ask]");if(!b){if(e.target.id==="ask"){ASK=null;askHide()}return}e.stopPropagation();e.preventDefault();if(b.dataset.ask==="yes")askGo();else{ASK=null;askHide()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.target.closest("#ask")){e.preventDefault();askGo()}});
-const shortDay=k=>{const d=new Date(k+"T00:00");return `${WD[d.getDay()].toUpperCase()} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.`};
-function dateLabel(k){const d=new Date(k+"T00:00");return `${WDL[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`}
+const shortDay=k=>{const d=new Date(bk(k)+"T00:00");return `${WD[d.getDay()].toUpperCase()} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.`};
+function dateLabel(k){const d=new Date(bk(k)+"T00:00");return `${WDL[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`}
 
 function promote(k){
   const d=S.days[k];
@@ -1035,7 +1056,7 @@ function promote(k){
   }
   while(d.wait.length&&!startedDay(k,d)){
     const f=freeSeatList(d); if(!f.length) break;
-    const m=d.wait.shift(); solo(d).push({m,seat:f[0]}); news(d,m,`Du bist von der Warteliste nachgerückt: Platz ${f[0]+1}.`);
+    const m=d.wait.shift(); solo(d).push({m,seat:f[0]}); news(d,m,`Du bist von der Warteliste nachgerückt: ${andT(d)?`Tisch ${tno(k)}, `:""}Platz ${f[0]+1}.`);
     log(`${nm(m)} ist automatisch von der Warteliste auf Platz ${f[0]+1} nachgerückt`);
   }
 }
@@ -1051,8 +1072,8 @@ function award(k){
   order.forEach((m,i)=>{if(isNewG(m))return;const place=n-i;if(place<=10)addPts(m,PLACE_PTS[place-1]);S.stats[m].nights++;if(place===1)S.stats[m].wins++});
   // Gastgeber: 10 Punkte, +5 wenn der eigene Gast wirklich da war (Gastgeber-Rangliste)
   d.hosts.forEach(h=>{st0(h.m);S.stats[h.m].hosted=(S.stats[h.m].hosted||0)+1});
-  d.wait.forEach(m=>{st0(m);S.stats[m].nights++});
-  log(`Turnier beendet – Sieger ${nm(order[n-1])}. Punkte für ${Math.min(n,10)} Spieler und ${d.hosts.length} Gastgeber gutgeschrieben`);
+  {const o=andT(d); if(!o||!active(o)||(o.result&&o.result.done)) d.wait.forEach(m=>{st0(m);S.stats[m].nights++})}   // Warteliste zählt einmal pro Abend, beim letzten Tisch
+  log(`${andT(d)?`Tisch ${tno(k)}: `:""}Turnier beendet – Sieger ${nm(order[n-1])}. Punkte für ${Math.min(n,10)} Spieler und ${d.hosts.length} Gastgeber gutgeschrieben`);
 }
 // Anwesenheits-Bonus: 1 Punkt fürs Dabeisein
 const bonusFor=a=>(a&&a.in)?BONUS_MAX:0;
@@ -1065,7 +1086,7 @@ function closeEvening(k){
 
 /* ---------- WhatsApp-Erinnerung (Demo: wird nur angezeigt, nichts wird echt verschickt) ---------- */
 const recips=d=>{const p=players(d).filter(m=>!isNewG(m));return hasDealer(d)&&!p.includes(d.dealer)?[...p,d.dealer]:p};
-const remindTs=k=>new Date(`${k}T${ERINNERUNG_UM}:00`).getTime();
+const remindTs=k=>new Date(`${bk(k)}T${ERINNERUNG_UM}:00`).getTime();
 function remindText(k,d,m){
   const r=roleOf(d,m), first=nm(m).split(" ")[0];
   let role="";
@@ -1125,7 +1146,7 @@ function tableSVG(d){
   const seats=[], out=d.result?d.result.out:[];
   d.hosts.forEach(h=>{seats[h.seat]={m:h.m,k:"h"};seats[h.gseat]=h.guests[0]!=null?{m:h.guests[0],k:"g",h}:{res:true,h}});
   solo(d).forEach(p=>{seats[p.seat]={m:p.m,k:"p"}});
-  const picking=openForm==="host", r0=roleOf(d,S.me), canSeat=!startedDay(S.sel,d)&&((!r0||r0.r==="wait")||(GSEAT!=null&&ME&&ME.admin));
+  const picking=openForm==="host", r0=roleOf(d,S.me), canSeat=!startedDay(S.sel,d)&&(((!r0||r0.r==="wait")&&!sitztAnd(d,S.me))||(GSEAT!=null&&ME&&ME.admin));
   if(openForm==="seat"&&pick.mine!=null) seats[pick.mine]={pick:"h"};
   if(picking){if(pick.mine!=null)seats[pick.mine]={pick:"h"};if(pick.guest!=null)seats[pick.guest]={pick:"g"}}
   let s=`<svg viewBox="-10 -4 380 250" onclick="" role="img" aria-label="Tisch mit ${used(d)} von ${SEATS} Plätzen belegt${hasDealer(d)?", Geber "+no(d.dealer):""}"><defs><linearGradient id="rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A36"/><stop offset=".45" stop-color="#6B4027"/><stop offset=".75" stop-color="#7A5A48"/><stop offset="1" stop-color="#4A2E1C"/></linearGradient><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="plankG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5232"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#3f2716"/></linearGradient><filter id="burn" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1" stdDeviation=".3" flood-color="#3a200c"/><feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#FFBE64" flood-opacity=".55"/></filter><linearGradient id="flipG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#1a1a1a"/><stop offset=".5" stop-color="#121212"/><stop offset="1" stop-color="#202020"/></linearGradient></defs>`;
@@ -1153,13 +1174,14 @@ function tableSVG(d){
 let openForm=null, pick={mine:null,guest:null};
 // Spielabend ist "live": heute, oder gestern solange der Abend nicht abgeschlossen ist (Abende gehen über Mitternacht)
 const yKey=()=>{const y=new Date(today);y.setDate(y.getDate()-1);return key(y)};
-const isLive=(k,d)=>k===key(dates[0])||(k===yKey()&&d&&active(d)&&!d.closed);
-const canManage=(d)=>{if(ME&&ME.admin)return true;const r=roleOf(d,S.me);return !!(r&&r.r==="host")};
+const isLive=(k,d)=>bk(k)===key(dates[0])||(bk(k)===yKey()&&d&&active(d)&&!d.closed);
+const canManage=(d)=>{if(ME&&ME.admin)return true;const r=roleOf(d,S.me)||sitztAnd(d,S.me);return !!(r&&r.r==="host")};
 function attendanceBlock(d,k){
   // Anwesenheit eintragen geht ab 2 Stunden vor dem Start (Leute kommen oft früher)
-  if(!isLive(k,d)||!active(d)||Date.now()<startTs(k,d)-2*3600000) return "";
+  const o=andT(d);   // zweiter Tisch: seine Spieler stehen mit in der Liste
+  if(!isLive(k,d)||!(active(d)||(o&&active(o)))||Date.now()<startTs(k,d)-2*3600000) return "";
   const A=att(d), fmt=ts=>{const x=new Date(ts);return `${pad(x.getHours())}:${pad(x.getMinutes())}`};
-  const ids=[...new Set([...players(d),...(hasDealer(d)?[d.dealer]:[]),...d.wait,...Object.keys(A).map(Number)])];
+  const ids=[...new Set([...players(d),...(hasDealer(d)?[d.dealer]:[]),...(o?[...players(o),...(hasDealer(o)?[o.dealer]:[])]:[]),...d.wait,...Object.keys(A).map(Number)])];
   if(!canManage(d)){
     const a=A[S.me]; if(!a||!a.in) return "";
     return `<h3>Deine Anwesenheit</h3><p class="empty" style="color:var(--ink)">Gekommen ${fmt(a.in)} Uhr${a.out?` · gegangen ${fmt(a.out)} Uhr`:""} · Bonus bisher <b>+${bonusFor(a)}</b></p>`;
@@ -1202,6 +1224,7 @@ function dealerCheck(v,d){
   const g=byGeber(+v);
   if(g==null) return {ok:false,msg:"Keine gültige Kartengeber-Nummer (901–930)"};
   if(players(d).includes(g)) return {ok:false,msg:`${no(g)} ${nm(g)} sitzt schon als Spieler am Tisch`};
+  {const o=andT(d);if(o&&(players(o).includes(g)||(hasDealer(o)&&o.dealer===g))) return {ok:false,msg:`${no(g)} ${nm(g)} ist an diesem Abend schon an Tisch ${tnoOf(o)}`}}
   return {ok:true,g,msg:`${no(g)} ${nm(g)}`};
 }
 
@@ -1304,9 +1327,9 @@ function adminActivity(){
   const L=a=>a.map(nn).join(", ");
   const chip=c=>`<i class="wt-chip" style="--c:${c}"></i>`;
   let out="";
-  dates.forEach(dt=>{const k=key(dt), d=S.days[k]; if(!d||isClosed(k)||(d.result&&d.result.done)) return;
+  dates.flatMap(dt=>S.days[key(dt)]?tKeys(key(dt)):[]).forEach(k=>{const d=S.days[k], t2=tno(k)===2; if(!d||isClosed(k)||(d.result&&d.result.done)) return;   // bei zwei Tischen: eine Tafel je Tisch
     const V=d.votes||{}, vh=[],vo=[]; Object.keys(V).forEach(m=>{if(V[m]==="h")vh.push(+m);else if(V[m]==="o")vo.push(+m)});
-    const hosts=d.hosts||[], solo_=(d.players||[]).map(p=>p.m), inter=d.interest||[], wait=d.wait||[], dq=dreqSorted(d).map(x=>x.m);
+    const hosts=d.hosts||[], solo_=(d.players||[]).map(p=>p.m), inter=t2?[]:d.interest||[], wait=t2?[]:d.wait||[], dq=dreqSorted(d).map(x=>x.m);   // Vormerken und Warteliste gelten für den Abend: stehen bei Tisch 1
     if(!hosts.length&&!solo_.length&&!inter.length&&!wait.length&&!dq.length&&!hasDealer(d)&&!Object.keys(V).length) return;
     const u0=used(d), dot=u0>=SEATS?"":`<span class="bd-live"><span class="lv-dot ${u0>=7?"lv-g":u0>=3?"lv-o":"lv-r"}"></span></span>`;
     const c=voteCount(d), pc=(x,n)=>n?Math.round(x/n*100)+"%":"–";
@@ -1314,11 +1337,11 @@ function adminActivity(){
     const hostN=hosts.reduce((a,h)=>a+1+((h.guests||[]).length||(h.gseat!=null?1:0)),0);
     const cand=[...new Set([...(hasDealer(d)?[d.dealer]:[]),...dq])];
     const reqBtns=cand.map(m=>{const p=ACT_PICK===k+":"+m, ok=hasDealer(d)&&d.dealer===m;return `<button class="wt-req${ok?" ok":p?" on":""}" data-act="actGeber" data-k="${k}" data-m="${m}">${nt(m)}${p&&!ok?" · bestätigen?":""}</button>`}).join(" ");
-    out+=`<table class="wtab"><caption><div class="wt-cap">${dot}<span class="bd-num${u0>=SEATS?" bd-full":""}"><b class="lv-n">${bdDay(k)} <span class="bd-tm">${d.start} Uhr</span></b></span>${vtBadge(d)}<small>${u0} / ${SEATS}</small></div></caption><tbody>
+    out+=`<table class="wtab"><caption><div class="wt-cap">${dot}<span class="bd-num${u0>=SEATS?" bd-full":""}"><b class="lv-n">${bdDay(k)} <span class="bd-tm">${d.start} Uhr</span></b></span>${vtBadge(d)}<small>${andT(d)?`Tisch ${tno(k)} · `:""}${u0} / ${SEATS}</small></div></caption><tbody>
       ${row(chip("#2BD94F")+'<b class="wt-p1">+1</b>',"",hosts.map(h=>`${nn(h.m)}${(h.guests||[]).length?" + "+L(h.guests):h.gseat!=null?" +1 offen":""}`).join(", "),hostN)}
       ${row(chip("#FFAA2E"),"",L(solo_),solo_.length)}
-      ${row('<i class="wt-star">★</i>',"vorgemerkt",L(inter),inter.length)}
-      ${row('<i class="wt-wait">⏳</i>',"Warteliste",L(wait),wait.length)}
+      ${t2?"":row('<i class="wt-star">★</i>',"vorgemerkt",L(inter),inter.length)}
+      ${t2?"":row('<i class="wt-wait">⏳</i>',"Warteliste",L(wait),wait.length)}
       ${row('<i class="wt-geber">Geber</i>',"",reqBtns,cand.length)}
       <tr><th><span>Spiel</span></th><td class="wt-n"></td><td>${VARIANTS[d.variant===1?1:0]}${d.tlock?" · steht fest":""}</td></tr>
       ${d.tlock?row("✔","Spiel fest",VARIANTS[d.variant]):""}
@@ -1327,12 +1350,33 @@ function adminActivity(){
 }
 function viewKalender(){
   if(isClosed(S.sel)){const f=dates.find(dt=>!isClosed(key(dt)));if(f)S.sel=key(f)}
-  const k=S.sel, d=S.days[k], st=status(d), mine=roleOf(d,S.me), full=used(d)>=SEATS, locked=d.result;
+  if(!S.days[S.sel]) S.sel=bk(S.sel);
+  // K = der Abend, tks = seine Tische (einer oder zwei untereinander), akt = der zuletzt angetippte Tisch
+  const K=bk(S.sel), B=S.days[K], tks=t2Of(B)?[K,K+"#2"]:[K], akt=S.sel;
+  if(isOff(B,S.me)) return `<section class="panel cdbar offbar"><span class="cd-lbl">Off</span><b class="off-day">${shortDay(K)}</b><button type="button" class="onbtn" data-act="dayOn">On</button></section>`+monthCal(K)+admTisch();
   let h="";
-  const tn=tableNeon(k,d);   // Schild (blau „IN PLANUNG“ oder grüne Start-Uhr) steht klein in der Kopfzeile
-  if(isOff(d,S.me)) return h+`<section class="panel cdbar offbar"><span class="cd-lbl">Off</span><b class="off-day">${shortDay(k)}</b><button type="button" class="onbtn" data-act="dayOn">On</button></section>`+monthCal(k)+admTisch();
   if(GSEAT!=null&&ME&&ME.admin) h+=`<div class="gseat-bar"><span>Platz für <b>${escH(nm(GSEAT))}</b>: Tag wählen, dann freien Platz antippen</span><button class="btn btn-line" data-act="gSeatStop">Abbrechen</button></div>`;
-  h+=newsBox()+`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"><div class="ptitle"><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${tn?`<div class="tn-kopf">${tn}</div>`:""}${markBtn(k,d,mine)}${mine&&mine.r!=="wait"&&!startedDay(k,d)&&!(locked&&locked.done)?`<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button>`:""}</div>${cancelSheet(d,k,mine)}${ME&&ME.admin&&(d.off||[]).length?`<p class="offlist">Off: ${d.off.map(m=>pName(m)).join(", ")}</p>`:""}`;
+  h+=newsBox();
+  tks.forEach((k,ti)=>{h+=tischAn(k,k===akt,()=>tischTeil(k,ti,tks.length>1))});
+  h+=`<section class="panel cdbar"><span class="cd-lbl">Start in</span><span class="cd hd-cd" id="cd" data-t="${startTs(K,B)}" data-done="${eveDone(B)?1:0}" role="timer"><span class="cd-v" id="cdv">–</span></span><button type="button" class="offbtn" data-act="dayOff" title="An diesem Tag kann ich nicht">Off</button></section>`;
+  h+=monthCal(K);
+  if(ME&&ME.admin) h+=adminActivity();
+  tks.forEach(k=>{if(ME&&ME.admin&&DCH_OPEN===k) h+=adminDealerPanel(S.days[k],k)});
+  h+=admTisch();
+  return h;
+}
+// Rendert einen Tisch so, als wäre er der gewählte Tag. Offene Formulare zeigt nur der zuletzt angetippte Tisch.
+function tischAn(k,aktiv,fn){const s=S.sel,o=openForm,p=pick;S.sel=k;if(!aktiv){openForm=null;pick={mine:null,guest:null}}try{return fn()}finally{S.sel=s;if(!aktiv){openForm=o;pick=p}}}
+// Ein Tisch der Tisch-Seite: Kopfzeile (nur über dem ersten), Tisch, Legende, Knöpfe. two = der Abend hat zwei Tische.
+function tischTeil(k,ti,two){
+  const d=S.days[k], mine=roleOf(d,S.me), locked=d.result, an=two?sitztAnd(d,S.me):null, frei2=two&&freeSeatList(andT(d)).length>0;
+  let h="";
+  if(ti===0){
+    // die Kopfzeile gilt für den ganzen Abend; „Absagen“ gehört zu dem Tisch, an dem man sitzt
+    const kH=an&&!mine?bk(k)+"#2":k, dH=S.days[kH], mH=kH===k?mine:an, o=two?andT(d):null, tn=tableNeon(k,o&&d.result&&d.result.done&&active(o)&&!(o.result&&o.result.done)?o:d), tk=two?` data-tk="${kH}"`:"";
+    h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${tn?`<div class="tn-kopf">${tn}</div>`:""}${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${ME&&ME.admin&&(d.off||[]).length?`<p class="offlist">Off: ${d.off.map(m=>pName(m)).join(", ")}</p>`:""}`;
+  }else h+=`<section class="panel ev2${used(d)>=7?" go":used(d)>=3?" warm":""}" data-tk="${k}">`;
+  if(two) h+=`<p class="tb-t"><b>Tisch ${ti+1}</b><span>${used(d)} von ${SEATS}</span></p>`;
   if(active(d)){
     h+=`<div class="tablewrap hoch">${tableSVG(d)}</div>`;
     h+=`<div class="count" style="margin-bottom:6px;font-size:13px"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-f"></i>Frei</span></div>`;
@@ -1347,11 +1391,13 @@ function viewKalender(){
   h+=`<div class="actions">`;
   const started=startedDay(k,d);
   if(locked&&locked.done){ /* Turnier beendet */ }
+  else if(an&&!mine){h+=`<p class="empty" style="margin:0">Du ${an.r==="dealer"?"gibst die Karten":"sitzt"} an Tisch ${2-ti}.</p>`}
+  else if(ti>0&&mine&&mine.r==="wait"){ /* die Warteliste steht schon bei Tisch 1 */ }
   else if(started){
     if(!active(d)) h+=`<p class="empty">An diesem Abend läuft kein Turnier.</p>`;
     else if(mine&&mine.r==="wait"){const p=d.wait.indexOf(S.me)+1;h+=`<div class="waitpos"><span>Du stehst auf der Warteliste</span><b>Platz ${p}</b><span class="s">${p===1?"Du rückst als Nächstes nach.":`Vor dir ${p-1===1?"steht 1 Person":"stehen "+(p-1)+" Personen"}.`}</span></div><button class="btn btn-line" data-act="leave">Von der Warteliste austragen</button>`}
     else if(mine) h+=`<p class="empty" style="color:var(--ink);font-weight:600;margin:0">${mine.r==="host"?"Du sitzt am Tisch (ICH +1)":mine.r==="dealer"?"Du bist heute Kartengeber":"Du sitzt am Tisch"}.</p>`;
-    else h+=`<button class="btn btn-main" data-act="wait">Auf die Warteliste eintragen</button>`;
+    else if(ti===0) h+=`<button class="btn btn-main" data-act="wait">Auf die Warteliste eintragen</button>`;
   }
   else if(mine){
     const txt=mine.r==="host"?"Du sitzt am Tisch (ICH +1)":mine.r==="player"?`Du sitzt auf Platz ${mine.p.seat+1}`:mine.r==="guest"?`Du sitzt am Tisch (+1 von ${nm(mine.h.m)})`:mine.r==="dealer"?"Du bist an diesem Abend Kartengeber":`Du stehst auf der Warteliste, Platz ${d.wait.indexOf(S.me)+1}`;
@@ -1359,8 +1405,8 @@ function viewKalender(){
     if(GE_OPEN&&GE_OPEN.k===k) h+=`<div class="ge-row"><input id="myguest" class="search" inputmode="numeric" placeholder="+1 Nr." aria-label="Nummer von deinem +1"><button class="btn btn-guest" data-act="addGuest" data-hm="${GE_OPEN.hm}">Speichern</button></div><p class="hc-hint" id="myguestname" style="margin:4px 0 0"></p>`;
     if(mine.r==="wait"||!active(d)) h+=`<button class="btn btn-stop" data-act="leave">${mine.r==="wait"?"Austragen":"Absagen"}</button>`;
   }else{
-    if(openForm!=="seat"&&openForm!=="host") h+=freeSeatList(d).length?"":`<p class="empty" style="margin:0">Alle Plätze sind belegt.</p>`;
-    if(active(d)&&!freeSeatList(d).length) h+=`<button class="btn btn-main" data-act="wait">Auf die Warteliste eintragen</button>`;
+    if(openForm!=="seat"&&openForm!=="host") h+=freeSeatList(d).length?"":`<p class="empty" style="margin:0">${frei2?`Dieser Tisch ist voll – an Tisch ${2-ti} ist noch Platz.`:"Alle Plätze sind belegt."}</p>`;
+    if(active(d)&&!freeSeatList(d).length&&!frei2&&ti===0) h+=`<button class="btn btn-main" data-act="wait">Auf die Warteliste eintragen</button>`;
 
   }
   h+=`</div>`;
@@ -1369,19 +1415,13 @@ function viewKalender(){
   const showDealerForm=admin&&open;
   const myReq=isGeber(S.me)&&open&&(dreqHas(d,S.me)||d.dealer===S.me);
   if(openForm==="guest") h+=`<div class="form"><label>Wessen +1 bist du?</label><div class="chips">${freeGuestSlots(d).map(x=>`<button class="chip" data-act="guest" data-host="${x.m}">${nm(x.m)}</button>`).join("")}</div></div>`;
-  h+=tournamentBlock(d,k);
-  h+=attendanceBlock(d,k);
+  h+=tournamentBlock(d,k);   // Ergebnis: jeder Tisch für sich
+  if(ti===0) h+=attendanceBlock(d,k);   // Anwesenheit: einmal für den ganzen Abend
   h+=`</section>`;
   h+=tourCard(d,k);
   h+=hostCard(d);
   if(open&&!hasDealer(d)&&dinvHas(d,S.me)) h+=`<section class="panel dealercard"><div class="hc-head"><h3>🃏 Anfrage vom Vorstand</h3><span class="hc-date">${dateLabel(k)}</span></div><div class="hc-info">Möchtest du an diesem Abend Karten geben?</div><div class="btn-pair" style="margin-top:10px"><button class="btn btn-host" data-act="geberInvYes" data-k="${k}">Zusagen</button><button class="btn btn-line" data-act="geberInvNo" data-k="${k}">Absagen</button></div></section>`;
   if(myReq) h+=`<section class="panel dealercard"><div class="hc-head"><h3>🃏 Kartengeber</h3>${hasDealer(d)?`<span class="hc-date">${no(d.dealer)} ${escH(nm(d.dealer))}</span>`:`<span class="hc-date">noch keiner</span>`}</div>${myReq?(d.dealer===S.me?`<div class="hc-info">Du bist an diesem Abend Kartengeber.</div>`:`<div class="hc-info">Du bist nominiert ✓<span class="hc-sub">Der Vorstand entscheidet. Zurückziehen: Geberstuhl nochmal antippen.</span></div>`):""}${dreqHTML?`<p class="tf-l" style="margin:0">Anfragen (nach Zeit)</p>${dreqHTML}`:(admin&&!hasDealer(d)&&open?`<p class="hc-hint" style="margin:0">Noch keine Anfragen. Kartengeber tippen am Tisch auf den Geberstuhl.</p>`:"")}${showDealerForm?dealerForm(d):""}</section>`;
-  h+=`<section class="panel cdbar"><span class="cd-lbl">Start in</span><span class="cd hd-cd" id="cd" data-t="${startTs(k,d)}" data-done="${d.result&&d.result.done?1:0}" role="timer"><span class="cd-v" id="cdv">–</span></span><button type="button" class="offbtn" data-act="dayOff" title="An diesem Tag kann ich nicht">Off</button></section>`;
-  h+=monthCal(k);
-  if(ME&&ME.admin) h+=adminActivity();
-  if(ME&&ME.admin&&DCH_OPEN===k) h+=adminDealerPanel(d,k);
-  h+=admTisch();
-
   return h;
 }
 
@@ -1586,7 +1626,7 @@ function pickClose(){PICK=null;askHide()}
 function pickShow(){
   const P=PICK; if(!P) return; const d=S.days[P.k]; if(!d||!ADMIN){pickClose();return}
   const seat=P.kind==="seat", N3=x=>String(x.nr).padStart(3,"0"), unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin;
-  const rq=seat?new Set(d.wait||[]):new Set(dreqSorted(d).map(x=>x.m)), sitzt=new Set(players(d));
+  const rq=seat?new Set(d.wait||[]):new Set(dreqSorted(d).map(x=>x.m)), sitzt=new Set([...players(d),...(andT(d)?[...players(andT(d)),...(hasDealer(andT(d))?[andT(d).dealer]:[])]:[])]);
   const list=ADMIN.filter(x=>MEM[x.nr-1]&&(seat?x.nr<GEBER_MIN&&!unu(x):x.nr>=GEBER_MIN&&x.nr<=GEBER_MAX)&&!sitzt.has(x.nr-1)&&!(seat&&hasDealer(d)&&d.dealer===x.nr-1))
     .sort((a,b)=>(rq.has(b.nr-1)-rq.has(a.nr-1))||a.nr-b.nr);
   const item=x=>{const m=x.nr-1,nick=x.nickname?escH(x.nickname):"",real=x.real_name&&!ADM_HIDE?escH(x.real_name):"",w=rq.has(m);   // echte Namen nur, wenn der Schalter „Namen“ in den Listen auf ON steht
@@ -1619,37 +1659,43 @@ function admCal(){
 }
 
 // Admin: einen Abend steuern (Spiel, Blinds, Plätze)
-let ADM_DAY=null, ADM_MV=null;
+let ADM_DAY=null, ADM_MV=null, ADM_MVK=null, ADM_TB=1;   // ADM_TB: welchen Tisch die Karte „Abend steuern“ zeigt (1 oder 2)
 function seatMap(d){const M=Array(SEATS).fill(null);
   d.hosts.forEach(h=>{M[h.seat]={m:h.m,t:"ICH +1",h,w:"h"};if(h.gseat!=null)M[h.gseat]={m:h.guests.length?h.guests[0]:-(h.m+1),t:"+1 von "+nm(h.m),h,w:"g"}});
   solo(d).forEach(p=>{M[p.seat]={m:p.m,t:"ICH",p,w:"p"}});return M}
+// Name in „Abend steuern“ wie in den anderen Vorstands-Listen: Nummer, Spitzname, darunter der echte Name – der Schalter ON/OFF blendet ihn aus
+const admNm=(m,t)=>{const x=!isNewG(m)&&ADMIN?ADMIN.find(a=>a.nr===m+1):null, nick=x?(x.nickname&&x.nickname!==String(x.nr).padStart(3,"0")?escH(x.nickname):""):escH(nm(m)), real=x&&x.real_name?(ADM_HIDE?"•••••":escH(x.real_name)):"", u=[real,t?escH(t):""].filter(Boolean).join(" · ");
+  return `<b>${isNewG(m)?"Gast":no(m).slice(1)}</b> ${nick}${u?`<small>${u}</small>`:""}`};
 function admDay(){
-  const ks=dates.map(key).filter(k=>S.days[k]&&!isClosed(k)&&!(S.days[k].result&&S.days[k].result.done));
+  const ks=dates.map(key).filter(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));
   if(!ks.length) return "";
-  const hier=ks.includes(S.sel), k=hier?S.sel:null;
+  const hier=ks.includes(bk(S.sel)), K=hier?bk(S.sel):null;
   if(!hier) return `<div class="ad-box"><p class="tf-l sp-sub">Abend steuern</p><div class="chips ad-days">${ks.slice(0,21).map(x=>`<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="false">${bdDay(x)}</button>`).join("")}</div><p class="hc-hint">Tippe einen Abend an, um ihn zu steuern.</p></div>`;
+  const two=!!t2Of(S.days[K]); if(!two) ADM_TB=1;
+  const k=two&&ADM_TB===2?K+"#2":K;   // k = der Tisch, den die Karte gerade steuert
   ADM_DAY=k;
   const d=S.days[k],M=seatMap(d),started=!!d.result;
-  const chips=ks.slice(0,21).map(x=>{const n=used(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===k}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("");
+  const chips=ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("");
   const rows=M.map((o,i)=>{const mv=ADM_MV!=null;
     if(!o) return `<div class="ad-seat free${mv?"":" pk"}"><span class="ad-p">${i+1}</span><span class="ad-n">frei</span>${mv?`<button class="btn btn-host" data-act="admMoveTo" data-k="${k}" data-s="${i}">Hierher</button>`:`<input class="search ad-in" id="ads${i}" inputmode="numeric" placeholder="Nr." maxlength="3"><button class="btn btn-line" data-act="admSeatAdd" data-k="${k}" data-s="${i}">Setzen</button><button class="btn btn-brass" data-act="pickOpen" data-kind="seat" data-k="${k}" data-s="${i}">Wählen</button>`}</div>`;
-    const me=ADM_MV===i;
-    return `<div class="ad-seat${me?" mv":""}"><span class="ad-p">${i+1}</span><span class="ad-n"><b>${isNewG(o.m)?"Gast":no(o.m).slice(1)}</b> ${escH(nm(o.m))}<small>${escH(o.t)}</small></span>${started?"":`<button class="btn btn-line" data-act="admMove" data-s="${i}">${me?"Abbrechen":"Umsetzen"}</button><button class="btn btn-line ad-x" data-act="admSeatDel" data-k="${k}" data-s="${i}" aria-label="Vom Tisch nehmen">✕</button>`}</div>`}).join("");
+    const me=ADM_MV===i&&(ADM_MVK==null||ADM_MVK===k);
+    return `<div class="ad-seat${me?" mv":""}"><span class="ad-p">${i+1}</span><span class="ad-n">${admNm(o.m,o.t)}</span>${started?"":`<button class="btn btn-line" data-act="admMove" data-s="${i}">${me?"Abbrechen":"Umsetzen"}</button><button class="btn btn-line ad-x" data-act="admSeatDel" data-k="${k}" data-s="${i}" aria-label="Vom Tisch nehmen">✕</button>`}</div>`}).join("");
   const w=(d.wait||[]).map(m=>`<button class="ad-w" data-act="admWaitSeat" data-k="${k}" data-m="${m}">${no(m).slice(1)} ${escH(nm(m))} <b>＋</b></button>`).join("");
   const live=isLive(k,d);
-  const dl=hasDealer(d)?`<div class="ad-seat"><span class="ad-p">🃏</span><span class="ad-n"><b>${no(d.dealer).slice(1)}</b> ${escH(nm(d.dealer))}</span><button class="btn btn-line" data-act="clearDealer" data-k="${k}">Austragen</button></div>`
+  const dl=hasDealer(d)?`<div class="ad-seat"><span class="ad-p">🃏</span><span class="ad-n">${admNm(d.dealer,"")}</span><button class="btn btn-line" data-act="clearDealer" data-k="${k}">Austragen</button></div>`
     :`<div class="ad-seat free pk"><span class="ad-p">🃏</span><span class="ad-n">noch keiner</span><input class="search ad-in" id="addealer" inputmode="numeric" placeholder="Nr." maxlength="3" aria-label="Nummer des Kartengebers"><button class="btn btn-line" data-act="admDayDealer" data-k="${k}">Setzen</button><button class="btn btn-brass" data-act="pickOpen" data-kind="dealer" data-k="${k}">Wählen</button></div>`;
   const rq=hasDealer(d)?"":dreqSorted(d).map(x=>`<div class="ad-seat"><span class="ad-p"></span><span class="ad-n">${escH(pName(x.m))}<small>möchte Karten geben</small></span><button class="adm-ok" data-act="geberOk" data-k="${k}" data-m="${x.m}">Annehmen</button></div>`).join("");
   return `<div class="ad-box"><p class="tf-l sp-sub">Abend steuern</p><div class="chips ad-days">${chips}</div>
-  <div class="ad-card"><div class="ad-h"><b>${dateLabel(k)}</b><span>${used(d)} / ${SEATS}</span></div>${needLine(d)}
-  <button class="ad-play${d.play?" on":""}" data-act="admPlay" data-k="${k}" aria-pressed="${!!d.play}"><i></i><span><b>Spieltag</b><small>${d.play?"blinkt bei allen grün im Kalender":"bisher nur ein möglicher Tag"}</small></span><em>${d.play?"AN":"AUS"}</em></button>
+  <div class="ad-card"><div class="ad-h"><b>${dateLabel(k)}${two?` · Tisch ${ADM_TB}`:""}</b><span>${used(d)} / ${SEATS}</span></div>${needLine(d)}
+  <button class="ad-play${d.play?" on":""}" data-act="admPlay" data-k="${K}" aria-pressed="${!!d.play}"><i></i><span><b>Spieltag</b><small>${d.play?"blinkt bei allen grün im Kalender":"bisher nur ein möglicher Tag"}</small></span><em>${d.play?"AN":"AUS"}</em></button>
+  <div class="ad-tz"><p class="tf-l">Tische an diesem Abend</p><div class="seg"><button type="button" data-act="admTische" data-k="${K}" data-n="1" aria-pressed="${!two}">1 Tisch</button><button type="button" data-act="admTische" data-k="${K}" data-n="2" aria-pressed="${two}">2 Tische</button></div>${two?`<p class="tf-l">Welchen Tisch steuern?</p><div class="seg"><button type="button" data-act="admTb" data-n="1" aria-pressed="${ADM_TB===1}">Tisch 1 · ${used(S.days[K])}</button><button type="button" data-act="admTb" data-n="2" aria-pressed="${ADM_TB===2}">Tisch 2 · ${used(S.days[K+"#2"])}</button></div>`:""}</div>
   ${tourFields("a",d.variant,d.start,d.bv)}<button class="btn btn-brass" data-act="admTour" data-k="${k}">${d.tlock?"Ändern":"Festlegen"}</button>
   <p class="tf-l" style="margin:14px 0 4px">Kartengeber</p>${dl}${rq}
-  <p class="tf-l" style="margin:14px 0 4px">Plätze${ADM_MV!=null?` · <span style="color:var(--host)">Neuen Platz wählen</span>`:""}</p>${rows}
+  <div class="ad-nh"><p class="tf-l" style="margin:0">Plätze${ADM_MV!=null?` · <span style="color:var(--host)">Neuen Platz wählen${two?" – auch am anderen Tisch":""}</span>`:""}</p><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>${rows}
   ${w?`<p class="tf-l" style="margin:12px 0 4px">Warteliste · antippen = auf freien Platz</p><div class="ad-wl">${w}</div>`:""}
   ${started?`<p class="hc-hint">Das Turnier läuft – Plätze sind gesperrt.</p>`:""}
-  ${live?`<div class="ad-live">${tournamentBlock(d,k)}${attendanceBlock(d,k)}</div>`:`<p class="hc-hint" style="margin-top:12px">Start, Anwesenheit und Abschluss erscheinen hier am Spieltag.</p>`}
-  ${started?"":`<button class="btn btn-stop ad-cancel" data-act="admDayCancel" data-k="${k}">Abend absagen</button>`}</div></div>`;
+  ${live?`<div class="ad-live"${two?` data-tk="${k}"`:""}>${tournamentBlock(d,k)}${attendanceBlock(d,k)}</div>`:`<p class="hc-hint" style="margin-top:12px">Start, Anwesenheit und Abschluss erscheinen hier am Spieltag.</p>`}
+  ${started?"":`<button class="btn btn-stop ad-cancel" data-act="admDayCancel" data-k="${K}">Abend absagen</button>`}</div></div>`;
 }
 function admStats(){
   const mon=curMon, played=Object.keys(S.days).filter(k=>k.startsWith(mon)&&S.days[k].result&&S.days[k].result.done);
@@ -1667,14 +1713,16 @@ function admStats(){
 const pName=m=>nm(m)===String(m+1).padStart(3,"0")?no(m):`${no(m)} ${escH(nm(m))}`;
 function admDealerReqs(){
   const reqs=[], set=[], open=[];
-  dates.forEach(dt=>{const k=key(dt),d=S.days[k];if(!d||(d.result&&d.result.done)||isClosed(k))return;open.push(k);
-    if(hasDealer(d)) set.push({k,m:d.dealer}); else dreqSorted(d).forEach((x,i)=>reqs.push({k,x,first:i===0}))});
+  dates.forEach(dt=>{const K=key(dt),B=S.days[K];if(!B||isClosed(K))return;if(!(B.result&&B.result.done))open.push(K);
+    tKeys(K).forEach(k=>{const d=S.days[k];if(d.result&&d.result.done)return;   // bei zwei Tischen steht jeder Tisch für sich in der Liste
+      if(hasDealer(d)) set.push({k,m:d.dealer}); else dreqSorted(d).forEach((x,i)=>reqs.push({k,x,first:i===0}))})});
+  const tLab=k=>andT(S.days[k])?` · Tisch ${tno(k)}`:"";
   const row=(l,sub,btns)=>`<div class="sg-row" style="margin-top:8px"><div class="grow"><b>${l}</b><span>${sub}</span></div><div style="display:flex;gap:6px;flex:0 0 auto">${btns}</div></div>`;
   return admSec("geber","Kartengeber",reqs.length?`${reqs.length} offen`:"",`<div id="admgeber"></div>
   <p class="tf-l" style="margin:12px 0 0">Anfragen (nach Zeit)</p>
-  ${reqs.length?reqs.map(r=>row(bdDay(r.k),`${pName(r.x.m)} · ${whenTxt(r.x.at).replace(" um "," ")}${r.first?" · zuerst":""}`,`<button class="adm-ok" data-act="geberOk" data-k="${r.k}" data-m="${r.x.m}">Annehmen</button><button class="adm-no" data-act="geberNo" data-k="${r.k}" data-m="${r.x.m}">Ablehnen</button>`)).join(""):`<p class="empty" style="margin:6px 0 0">Keine offenen Anfragen.</p>`}
+  ${reqs.length?reqs.map(r=>row(bdDay(r.k)+tLab(r.k),`${pName(r.x.m)} · ${whenTxt(r.x.at).replace(" um "," ")}${r.first?" · zuerst":""}`,`<button class="adm-ok" data-act="geberOk" data-k="${r.k}" data-m="${r.x.m}">Annehmen</button><button class="adm-no" data-act="geberNo" data-k="${r.k}" data-m="${r.x.m}">Ablehnen</button>`)).join(""):`<p class="empty" style="margin:6px 0 0">Keine offenen Anfragen.</p>`}
   <p class="tf-l" style="margin:14px 0 0">Eingeteilt</p>
-  ${set.length?set.map(r=>row(dateLabel(r.k),`${pName(r.m)}`,`<button class="btn btn-line sg-take" data-act="clearDealer" data-k="${r.k}">Austragen</button>`)).join(""):`<p class="empty" style="margin:6px 0 0">Noch niemand eingeteilt.</p>`}
+  ${set.length?set.map(r=>row(dateLabel(r.k)+tLab(r.k),`${pName(r.m)}`,`<button class="btn btn-line sg-take" data-act="clearDealer" data-k="${r.k}">Austragen</button>`)).join(""):`<p class="empty" style="margin:6px 0 0">Noch niemand eingeteilt.</p>`}
   <div class="adm-box"><p class="tf-l" style="margin:0 0 6px">Eintragen</p>
   <div class="adm-line"><select id="admgday" class="adm-in" aria-label="Abend">${open.map(k=>`<option value="${k}">${bdDay(k)}</option>`).join("")}</select><input id="dealerin" class="adm-in" inputmode="numeric" placeholder="Nr. 901" aria-label="Nummer des Kartengebers" autocomplete="off"><button class="adm-sm" data-act="admSetDealer">Eintragen</button></div><button class="adm-sm pk-open" data-act="pickOpen" data-kind="dealerSec">Aus der Liste wählen</button></div>
   <div class="adm-box"><p class="tf-l" style="margin:0 0 6px">Anfragen</p>
@@ -1738,7 +1786,7 @@ function admPlayers(){
 // Abgeschlossene Abende bleiben, wie sie waren. Gibt zurück, wie viel geändert wurde.
 function clearMember(m){
   let n=0; const ohne=a=>{const b=a.filter(x=>(x&&typeof x==="object"?x.m:x)!==m);n+=a.length-b.length;return b};
-  Object.keys(S.days).forEach(k=>{const d=S.days[k]; if(!d||(d.result&&d.result.done)) return;
+  Object.keys(S.days).flatMap(k=>t2Of(S.days[k])?[k,k+"#2"]:[k]).forEach(k=>{const d=S.days[k]; if(!d||(d.result&&d.result.done)) return;
     const vor=n;
     d.players=ohne(solo(d));
     d.hosts=(d.hosts||[]).filter(h=>{
@@ -1798,7 +1846,8 @@ const needLine=d=>{if(d.result||d.play)return "";const u=used(d);return u&&u<7?`
 let MOVE_TO=null;
 function moveSheet(d,k){
   if(!MOVE_TO||MOVE_TO.k!==k) return "";
-  const r=roleOf(d,S.me), i=MOVE_TO.i;
+  const r=roleOf(d,S.me), i=MOVE_TO.i, an=!r?sitztAnd(d,S.me):null;
+  if(an&&an.r==="player"&&!d.result&&!startedDay(k,d)&&!takenSeats(d).includes(i)) return `<div class="form seatsheet mvsheet"><p>Von Tisch ${3-tno(k)} an Tisch ${tno(k)} wechseln, auf Platz ${i+1}?</p><button class="btn btn-guest" data-act="mvTisch"><b>ICH</b> wechsle</button><button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
   if(!r||!["player","host","guest"].includes(r.r)||d.result||startedDay(k,d)||takenSeats(d).includes(i)){MOVE_TO=null;return ""}
   const plus=r.r==="host"&&r.h.gseat!=null;
   return `<div class="form seatsheet mvsheet"><p>Auf Platz ${i+1} wechseln?</p><button class="btn btn-guest" data-act="mvMe"><b>ICH</b> wechsle</button>${plus?`<button class="btn btn-host" data-act="mvPlus">Mein <b>+1</b> wechselt</button>`:""}<button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
@@ -1817,7 +1866,9 @@ let BD_OPEN=false;
 function myGames(m){
   const out=[];
   for(const dt of dates){
-    const k=key(dt), d=S.days[k]; if(!d||(d.result&&d.result.done)||isClosed(k)) continue;
+    let k=key(dt), d=S.days[k]; if(!d||isClosed(k)) continue;
+    {const o=t2Of(d), r2=o?roleOf(o,m):null; if(r2&&r2.r!=="wait"){k+="#2";d=o}}   // sitzt an Tisch 2: dann zählt dieser Tisch
+    if(d.result&&d.result.done) continue;
     const r=roleOf(d,m);
     if(r){
       if(r.r==="host") out.push({k,d,seat:`Platz ${r.h.seat+1}`,gseat:r.h.gseat,st:"",c:"ok"});
@@ -1827,13 +1878,13 @@ function myGames(m){
       else if(r.r==="wait") out.push({k,d,seat:"",st:`Warteliste ${d.wait.indexOf(m)+1}`,c:"wt"});
     }
     else if(d.interest&&d.interest.includes(m)) out.push({k,d,seat:"",st:"Vorgemerkt ☆",c:"mk"});
-    else if(dinvHas(d,m)) out.push({k,d,seat:"",st:"Anfrage",c:"wt"});
-    else if(d.dreq&&dreqHas(d,m)) out.push({k,d,seat:"",st:"Geber angefragt",c:"wt"});
+    else if(dinvHas(d,m)||(andT(d)&&dinvHas(andT(d),m))) out.push({k,d,seat:"",st:"Anfrage",c:"wt"});
+    else if((d.dreq&&dreqHas(d,m))||(andT(d)&&dreqHas(andT(d),m))) out.push({k,d,seat:"",st:"Geber angefragt",c:"wt"});
   }
   return out;
 }
 function bdDay(k){
-  const dt=new Date(k+"T00:00"), t0=key(dates[0]), t1=dates[1]?key(dates[1]):"";
+  k=bk(k); const dt=new Date(k+"T00:00"), t0=key(dates[0]), t1=dates[1]?key(dates[1]):"";
   return k===t0?"Heute":k===t1?"Morgen":`${WD[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}.`;
 }
 const CARDS=v=>v===1?[["A","♥","#C8102E"],["A","♠","#111"],["8","♥","#C8102E"],["8","♠","#111"]]:[["A","♦","#C8102E"],["A","♣","#111"]];
@@ -1896,6 +1947,8 @@ function render(){
   save();tickCD();
 }
 
+// Zwei Tische: ein Tipp in einen Tisch macht ihn zum gewählten Tisch – offene Formulare des anderen gehen zu
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tk]"),tk=b&&b.dataset.tk;if(tk&&tk!==S.sel&&S.days[tk]){S.sel=tk;openForm=null;pick={mine:null,guest:null};MOVE_TO=null;GE_OPEN=null}},true);
 document.addEventListener("keydown",e=>{const tcx=e.target.closest&&(e.target.closest("[data-tcenter]")||e.target.closest("[data-dchair]"));if(tcx&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tcx.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}const sp=e.target.closest&&e.target.closest("[data-seat]");if(sp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sp.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 document.addEventListener("click",e=>{
   const vt=e.target.closest&&e.target.closest("[data-vote]");
@@ -1928,7 +1981,7 @@ document.addEventListener("click",e=>{
     if(hasDealer(d)&&!(ME&&ME.admin)){toast(d.dealer===S.me?"Du bist an diesem Abend Kartengeber.":isGeber(S.me)?`Kartengeber: ${no(d.dealer)} ${nm(d.dealer)}`:`Kartengeber: ${no(d.dealer)} ${nm(d.dealer)}`);return}
     if(!isGeber(S.me)){if(ME.admin){DCH_OPEN=DCH_OPEN===k?null:k;render();if(DCH_OPEN){const c=document.getElementById("dchpanel");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})}return}toast("Hier sitzt der Kartengeber, sobald einer eingeteilt ist.");return}
     if((d.result&&d.result.done)||startedDay(k,d)){toast("Dieser Abend hat schon begonnen.");return}
-    const r0=roleOf(d,S.me); if(r0&&r0.r!=="wait"){toast("Du sitzt an diesem Abend schon am Tisch. Erst absagen.");return}
+    const r0=roleOf(d,S.me); if((r0&&r0.r!=="wait")||sitztAnd(d,S.me)){toast("Du sitzt an diesem Abend schon am Tisch. Erst absagen.");return}
     const q=dreq(d), i=q.findIndex(x=>x.m===S.me);
     if(i>=0){if(!confirm("Deine Anfrage als Kartengeber zurückziehen?"))return;q.splice(i,1);toast("Anfrage zurückgezogen")}
     else{q.push({m:S.me,at:Date.now()});log(`${no(S.me)} ${nm(S.me)} möchte am ${dateLabel(k)} Karten geben`);toast("Du bist nominiert – der Vorstand entscheidet")}
@@ -1939,6 +1992,7 @@ document.addEventListener("click",e=>{
     const k=S.sel,d=S.days[k],i=+sp.dataset.seat;
     if(startedDay(k,d)){toast("Dieser Abend hat schon begonnen.");return}
     if(takenSeats(d).includes(i)){toast("Der Platz ist schon besetzt");return}
+    if(andT(d)&&players(andT(d)).includes(GSEAT)){toast("Dieser Gast sitzt schon am anderen Tisch");return}
     const g=gById(GSEAT)||{n:"Gast"};
     solo(d).push({m:GSEAT,seat:i}); d.wait=d.wait.filter(x=>x!==GSEAT);
     log(`${g.n} (Gast) sitzt am ${dateLabel(k)} auf Platz ${i+1} – eingetragen vom Vorstand`);
@@ -1953,6 +2007,9 @@ document.addEventListener("click",e=>{
       toast(o.m===S.me?`Platz ${si+1}: das bist du.${live?" Zum Wechseln tippe auf einen freien Platz.":""}`:`Platz ${si+1}: ${who}${o.w==="g"?`${who?" · ":""}+1 von ${o.h.m===S.me?"dir":nm(o.h.m)}`:""}`);
       return;
     }
+    const an=!r0||r0.r==="wait"?sitztAnd(d,S.me):null;   // sitzt schon am anderen Tisch: Wechsel anbieten (nur ICH allein), sonst erklären
+    if(an){if(live&&an.r==="player"){MOVE_TO=MOVE_TO&&MOVE_TO.k===S.sel&&MOVE_TO.i===si?null:{k:S.sel,i:si};openForm=null;render();const ms=document.querySelector(".mvsheet");if(ms&&ms.scrollIntoView)ms.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+      toast(`Du bist an diesem Abend schon an Tisch ${tnoOf(andT(d))}. Erst dort absagen.`);return}
     if(live&&r0&&(r0.r==="player"||r0.r==="host"||r0.r==="guest")){MOVE_TO=MOVE_TO&&MOVE_TO.k===S.sel&&MOVE_TO.i===si?null:{k:S.sel,i:si};openForm=null;render();const ms=document.querySelector(".mvsheet");if(ms&&ms.scrollIntoView)ms.scrollIntoView({block:"nearest",behavior:"smooth"});return}
     let why="Dieser Platz ist schon besetzt.";
     if(d.result&&d.result.done) why="Dieser Abend ist schon vorbei.";
@@ -2097,6 +2154,7 @@ document.addEventListener("click",e=>{
     if(ACT_PICK!==kk+":"+m){ACT_PICK=kk+":"+m;render();return}
     ACT_PICK=null; if(!dd) return;
     if(hasDealer(dd)&&dd.dealer===m){render();return}
+    {const ra=sitztAnd(dd,m);if(ra){toast(ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon an Tisch ${tnoOf(andT(dd))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);render();return}}
     dd.wait=dd.wait.filter(x=>x!==m); dd.interest=(dd.interest||[]).filter(x=>x!==m); dd.dealer=m;
     log(`${no(m)} ${nm(m)} ist Kartengeber am ${dateLabel(kk)} – zugesagt vom Vorstand`); toast(`Kartengeber: ${no(m)} ${nm(m)}`); pushNow(); render(); return;
   }
@@ -2183,8 +2241,9 @@ document.addEventListener("click",e=>{
     toast("Sachprämien gespeichert");render();return;
   }
   if(t.dataset.cal){calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+t.dataset.cal),1);render();return}
-  if(t.dataset.day){OV_M=null;ADM_MV=null;S.sel=t.dataset.day;{const dd=new Date(t.dataset.day+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}openForm=null;if(t.dataset.goto)S.tab="kalender";render();if(t.dataset.goto)window.scrollTo(0,0);else if(t.classList.contains("cal-d")){const ev=document.getElementById("event");if(ev)ev.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}return}
+  if(t.dataset.day){OV_M=null;ADM_MV=null;S.sel=t.dataset.day;{const dd=new Date(bk(t.dataset.day)+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}openForm=null;if(t.dataset.goto)S.tab="kalender";render();if(t.dataset.goto)window.scrollTo(0,0);else if(t.classList.contains("cal-d")){const ev=document.getElementById("event");if(ev)ev.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}return}
   const k=t.dataset.k||S.sel,d=S.days[k],a=t.dataset.act;
+  if(d&&["host","guest","solo","plusone","hostform","guestform","wait"].includes(a)&&sitztAnd(d,S.me)){toast(`Du bist an diesem Abend schon an Tisch ${tnoOf(andT(d))}. Erst dort absagen.`);return}
   if(a==="hostform"){openForm=openForm==="host"?null:"host";pick={mine:null,guest:null};render();return}
   if(a==="guestform"){openForm=openForm==="guest"?null:"guest";render();return}
   if(a==="host"){
@@ -2192,7 +2251,7 @@ document.addEventListener("click",e=>{
     if(pick.mine==null||pick.guest==null){toast("Bitte zuerst zwei rote Plätze am Tisch wählen");return}
     if(takenSeats(d).includes(pick.mine)||takenSeats(d).includes(pick.guest)){toast("Einer der Plätze ist schon vergeben");pick={mine:null,guest:null};render();return}
     const gIn=document.getElementById("fguest"), gv=gIn?gIn.value.trim():GNUM_VAL, gn=gv?byNum(+gv):null;
-    if(gv&&(gn==null||gn===S.me||(roleOf(d,gn)&&roleOf(d,gn).r!=="wait"))){toast(gn==null?"Diese Nummer gibt es nicht.":gn===S.me?"Das ist deine eigene Nummer.":`${nm(gn)} hat an diesem Abend schon einen Platz.`);return}
+    if(gv&&(gn==null||gn===S.me||((roleOf(d,gn)&&roleOf(d,gn).r!=="wait")||sitztAnd(d,gn)))){toast(gn==null?"Diese Nummer gibt es nicht.":gn===S.me?"Das ist deine eigene Nummer.":`${nm(gn)} hat an diesem Abend schon einen Platz.`);return}
     const first=!active(d);
     
     d.hosts.push({m:S.me,seat:pick.mine,gseat:pick.guest,guests:gn!=null?[gn]:[-(S.me+1)],release:false});
@@ -2220,7 +2279,7 @@ document.addEventListener("click",e=>{
     if(d.votes) delete d.votes[S.me];
     promote(k); toast("Abgesagt"); render(); return;
   }
-  if(a==="addGuest"){if(!(document.getElementById("myguest")||{}).value?.trim()){GE_OPEN=null;render();return}const H=d.hosts.find(x=>x.m===+(t.dataset.hm??S.me)), r={h:H},v=document.getElementById("myguest").value.trim(),gn=byNum(+v);if(gn==null||!H||gn===H.m||(roleOf(d,gn)&&roleOf(d,gn).r!=="wait")){toast(gn==null?"Diese Nummer gibt es nicht.":gn===S.me?"Das ist deine eigene Nummer.":`${nm(gn)} hat an diesem Abend schon einen Platz.`);return}d.wait=d.wait.filter(x=>x!==gn);r.h.guests=[gn];news(d,gn,`${nm(S.me)} hat dich als +1 eingetragen.`);GE_OPEN=null;log(`${no(gn)} ${nm(gn)} ist als Gast von ${nm(S.me)} reserviert`);toast("+1 eingetragen");render();return}
+  if(a==="addGuest"){if(!(document.getElementById("myguest")||{}).value?.trim()){GE_OPEN=null;render();return}const H=d.hosts.find(x=>x.m===+(t.dataset.hm??S.me)), r={h:H},v=document.getElementById("myguest").value.trim(),gn=byNum(+v);if(gn==null||!H||gn===H.m||((roleOf(d,gn)&&roleOf(d,gn).r!=="wait")||sitztAnd(d,gn))){toast(gn==null?"Diese Nummer gibt es nicht.":gn===S.me?"Das ist deine eigene Nummer.":`${nm(gn)} hat an diesem Abend schon einen Platz.`);return}d.wait=d.wait.filter(x=>x!==gn);r.h.guests=[gn];news(d,gn,`${nm(S.me)} hat dich als +1 eingetragen.`);GE_OPEN=null;log(`${no(gn)} ${nm(gn)} ist als Gast von ${nm(S.me)} reserviert`);toast("+1 eingetragen");render();return}
   if(a==="release"){const r=roleOf(d,S.me);r.h.guests=r.h.guests.filter(x=>!isNewG(x));r.h.release=true;log(`${nm(S.me)} gibt den Gastplatz an die Warteliste frei`);promote(k);toast("Platz von deinem +1 freigegeben");render();return}
   if(a==="setDealer"){
     if(!(ME&&ME.admin)){toast("Den Kartengeber legt der Vorstand fest");return}
@@ -2279,11 +2338,25 @@ document.addEventListener("click",e=>{
   if(a==="pickNames"){PICK_NAMES=!PICK_NAMES;pickShow();render();return}
   if(a==="admDaySel"){ADM_DAY=k;S.sel=k;ADM_MV=null;{const dd=new Date(k+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}render();return}
   if(a==="admTour"){if(!(ME&&ME.admin))return;const bv=readBlinds("a");if(bv===false)return;d.variant=+document.getElementById("avar").value;d.start=document.getElementById("astart").value;if(bv){d.bv=bv;delete d.blind}d.tlock={by:"admin",at:Date.now()};d.sugg={};newsAll(d,`Es wird ${VARIANTS[d.variant]} gespielt · Beginn ${d.start} Uhr${bvOk(d)?" · "+blindOf(d):""}.`);log(`Turnier am ${dateLabel(k)} vom Vorstand festgelegt: ${turnierTxt(d)}`);toast("Festgelegt");render();return}
-  if(a==="admMove"){const i=+t.dataset.s;ADM_MV=ADM_MV===i?null:i;render();return}
+  if(a==="admTische"){   // Vorstand: ein Tisch oder zwei Tische an diesem Abend
+    if(!(ME&&ME.admin)||!d) return; const K=bk(k), B=S.days[K], n=+t.dataset.n, t2=t2Of(B);
+    if(n===2&&!t2){if(B.result){toast("Das Turnier läuft schon – jetzt geht kein zweiter Tisch mehr");return}
+      B.t2={variant:B.variant,bv:B.bv,blind:B.blind,hosts:[],players:[],dealer:null,result:null}; ADM_TB=2; ADM_MV=null;
+      log(`Zweiter Tisch am ${dateLabel(K)} aufgemacht (Vorstand)`); promote(K+"#2"); toast("Zweiter Tisch ist offen")}
+    else if(n===1&&t2){if(used(t2)||hasDealer(t2)||t2.result){toast("An Tisch 2 sitzt noch jemand – erst umsetzen oder vom Tisch nehmen");return}
+      delete B.t2; ADM_TB=1; ADM_MV=null; if(bk(S.sel)===K) S.sel=K; log(`${dateLabel(K)}: wieder ein Tisch (Vorstand)`); toast("Wieder ein Tisch")}
+    render(); return}
+  if(a==="admTb"){ADM_TB=+t.dataset.n===2?2:1;render();return}
+  if(a==="admMove"){const i=+t.dataset.s;ADM_MV=ADM_MV===i&&ADM_MVK===ADM_DAY?null:i;ADM_MVK=ADM_DAY;render();return}   // ADM_MVK merkt sich den Tisch, von dem umgesetzt wird
   if(a==="admWaitSeat"){if(!(ME&&ME.admin)||!d||d.result)return;const m=+t.dataset.m,i=seatMap(d).findIndex(x=>!x);if(i<0){toast("Kein Platz mehr frei");return}d.wait=d.wait.filter(x=>x!==m);solo(d).push({m,seat:i});news(d,m,`Der Vorstand hat dich von der Warteliste auf Platz ${i+1} gesetzt.`);log(`${no(m)} ${nm(m)} wurde vom Vorstand auf Platz ${i+1} gesetzt (${dateLabel(k)})`);toast(`${nm(m)} sitzt auf Platz ${i+1}`);render();return}
   if(a==="admMoveTo"||a==="admSeatDel"||a==="admSeatAdd"){
     if(!(ME&&ME.admin)||!d||d.result) return; const M=seatMap(d);
-    if(a==="admMoveTo"){const o=M[ADM_MV],to=+t.dataset.s;if(!o||M[to]){ADM_MV=null;render();return}
+    if(a==="admMoveTo"){const src=ADM_MVK&&S.days[ADM_MVK]&&bk(ADM_MVK)===bk(k)?S.days[ADM_MVK]:d, o=seatMap(src)[ADM_MV],to=+t.dataset.s;if(!o||M[to]||src.result){ADM_MV=null;render();return}
+      if(src!==d){   // an den anderen Tisch: geht nur für Spieler, die allein sitzen
+        if(o.w!=="p"){toast("Wer mit +1 sitzt, wechselt den Tisch nicht einzeln: erst vom Tisch nehmen, dann am anderen Tisch neu setzen");return}
+        keepUndo(); src.players=solo(src).filter(x=>x!==o.p); if(src.votes)delete src.votes[o.m]; solo(d).push({m:o.m,seat:to});
+        news(d,o.m,`Der Vorstand hat dich an Tisch ${tno(k)} auf Platz ${to+1} umgesetzt.`); log(`${nm(o.m)} wurde vom Vorstand an Tisch ${tno(k)}, Platz ${to+1} gesetzt (${dateLabel(k)})`);
+        const von=ADM_MVK; ADM_MV=null; promote(von); toast(`An Tisch ${tno(k)}, Platz ${to+1} umgesetzt`); render(); return}
       if(o.w==="p")o.p.seat=to;else if(o.w==="h")o.h.seat=to;else o.h.gseat=to;news(d,o.m,`Der Vorstand hat dich auf Platz ${to+1} umgesetzt.`);
       log(`${nm(o.m)} wurde von Platz ${ADM_MV+1} auf Platz ${to+1} gesetzt`);toast(`Auf Platz ${to+1} umgesetzt`);ADM_MV=null;render();return}
     if(a==="admSeatDel"){const o=M[+t.dataset.s];if(!o)return;if(!sure(t,`${nm(o.m)} vom Tisch nehmen (Platz ${+t.dataset.s+1})?`,"Ja, vom Tisch nehmen"))return;keepUndo();
@@ -2295,7 +2368,7 @@ document.addEventListener("click",e=>{
     const i=+t.dataset.s,el=document.getElementById("ads"+i),pm=t.dataset.m!=null,n=pm?byNum(+t.dataset.m+1):byNum(parseInt((el&&el.value)||"",10));
     if(pm)pickClose();
     if(n==null){toast("Diese Nummer gibt es nicht");return}
-    const r=roleOf(d,n);if(r&&r.r!=="wait"){toast(`${nm(n)} sitzt schon am Tisch`);return}
+    const r=roleOf(d,n),ra=sitztAnd(d,n);if((r&&r.r!=="wait")||ra){toast(`${nm(n)} sitzt schon ${ra?"an Tisch "+tnoOf(andT(d)):"am Tisch"}`);return}
     if(M[i]){toast("Der Platz ist schon besetzt");return}
     d.wait=d.wait.filter(x=>x!==n);d.interest=d.interest.filter(x=>x!==n);solo(d).push({m:n,seat:i});news(d,n,`Der Vorstand hat dich auf Platz ${i+1} gesetzt.`);
     log(`${no(n)} ${nm(n)} wurde vom Vorstand auf Platz ${i+1} gesetzt (${dateLabel(k)})`);toast(`${nm(n)} sitzt auf Platz ${i+1}`);render();return}
@@ -2314,11 +2387,16 @@ document.addEventListener("click",e=>{
     const why=askVal(t,`Abend am ${dateLabel(k)} absagen? Grund (kann leer bleiben):`,"",'maxlength="80" autocomplete="off" placeholder="z. B. zu wenig Spieler"',"Abend absagen");
     if(why==null) return;
     keepUndo(); const x=why.trim().slice(0,80);
-    S.closed.days[k]=true; delete d.play; newsAll(d,x?`Dieser Abend fällt aus: ${x}`:"Dieser Abend fällt aus.");
+    S.closed.days[k]=true; delete d.play; newsAll(d,x?`Dieser Abend fällt aus: ${x}`:"Dieser Abend fällt aus."); if(t2Of(d))players(t2Of(d)).forEach(m=>news(d,m,x?`Dieser Abend fällt aus: ${x}`:"Dieser Abend fällt aus."));
     log(`Abend am ${dateLabel(k)} abgesagt${x?": "+x:""}`); ADM_DAY=null; ADM_MV=null;
     toast("Abend abgesagt – alle Angemeldeten sehen einen Hinweis"); render(); return;
   }
   if(a==="mvNo"){MOVE_TO=null;render();return}
+  if(a==="mvTisch"){   // von einem Tisch an den anderen wechseln (nur wer allein sitzt)
+    const mv=MOVE_TO, o=andT(d), an=o?roleOf(o,S.me):null; MOVE_TO=null;
+    if(!mv||mv.k!==k||!an||an.r!=="player"||roleOf(d,S.me)||d.result||startedDay(k,d)||takenSeats(d).includes(mv.i)){toast("Der Platz ist nicht mehr frei");render();return}
+    keepUndo(); o.players=solo(o).filter(x=>x!==an.p); if(o.votes)delete o.votes[S.me]; solo(d).push({m:S.me,seat:mv.i});
+    log(`${nm(S.me)} wechselt am ${dateLabel(k)} an Tisch ${tno(k)}, Platz ${mv.i+1}`); promote(bk(k)+(tno(k)===2?"":"#2")); toast(`Du sitzt jetzt an Tisch ${tno(k)}, Platz ${mv.i+1}`); render(); return}
   if(a==="mvMe"||a==="mvPlus"){
     const r=roleOf(d,S.me), mv=MOVE_TO; MOVE_TO=null;
     if(!mv||mv.k!==k||!r||d.result||startedDay(k,d)||takenSeats(d).includes(mv.i)){toast("Der Platz ist nicht mehr frei");render();return}
@@ -2358,7 +2436,7 @@ document.addEventListener("click",e=>{
     d.dinv=dinv(d).filter(x=>x.m!==S.me);
     if(a==="geberInvYes"){
       if(hasDealer(d)||startedDay(k,d)){toast("Für diesen Abend gibt es schon einen Kartengeber");render();return}
-      const r0=roleOf(d,S.me); if(r0&&r0.r!=="wait"){toast("Du sitzt an diesem Abend schon am Tisch. Erst absagen.");render();return}
+      const r0=roleOf(d,S.me); if((r0&&r0.r!=="wait")||sitztAnd(d,S.me)){toast("Du sitzt an diesem Abend schon am Tisch. Erst absagen.");render();return}
       d.wait=d.wait.filter(x=>x!==S.me); d.interest=d.interest.filter(x=>x!==S.me);
       d.dealer=S.me; d.dinv=[]; log(`${no(S.me)} ${nm(S.me)} hat zugesagt: Kartengeber am ${dateLabel(k)}`); toast("Zugesagt – du gibst die Karten");
     } else { log(`${no(S.me)} ${nm(S.me)} hat die Kartengeber-Anfrage für ${dateLabel(k)} abgesagt`); toast("Abgesagt"); }
@@ -2385,8 +2463,8 @@ document.addEventListener("click",e=>{
     if(!(ME&&ME.admin)) return; const m=+t.dataset.m;
     if(a==="geberOk"){
       if(hasDealer(d)){toast("Es gibt schon einen Kartengeber");render();return}
-      const r0=roleOf(d,m); if(r0&&r0.r!=="wait"){toast(`${no(m)} sitzt an diesem Abend schon am Tisch`);return}
-      d.wait=d.wait.filter(x=>x!==m); d.interest=d.interest.filter(x=>x!==m);
+      const r0=roleOf(d,m), ra=sitztAnd(d,m); if((r0&&r0.r!=="wait")||ra){toast(ra&&ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon an Tisch ${tnoOf(andT(d))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);return}
+      d.wait=d.wait.filter(x=>x!==m); d.interest=d.interest.filter(x=>x!==m); {const o=andT(d);if(o)o.dreq=dreq(o).filter(x=>x.m!==m)}
       d.dealer=m; log(`${no(m)} ${nm(m)} ist Kartengeber am ${dateLabel(k)} – zugesagt vom Vorstand`); toast(`Kartengeber: ${no(m)} ${nm(m)}`);
     } else { d.dreq=dreq(d).filter(x=>x.m!==m); toast("Anfrage abgelehnt"); }
     render(); return;
@@ -2450,7 +2528,7 @@ Danach kann sich niemand mehr anmelden oder absagen.`,"Ja, starten"))return;d.re
 
 /* ================= Gemeinsamer Speicher: laden, speichern, aktuell halten ================= */
 let snap=null, pushing=false, pending=false;
-document.addEventListener("click",()=>{snap=ME?sharedJSON():null;U0=ME?Object.fromEntries(Object.entries(S.days).map(([k,d])=>[k,used(d)])):null},true);
+document.addEventListener("click",()=>{snap=ME?sharedJSON():null;U0=ME?Object.fromEntries(Object.keys(S.days).flatMap(tKeys).map(k=>[k,used(S.days[k])])):null},true);
 document.addEventListener("keydown",()=>{snap=ME?sharedJSON():null},true);
 function afterAction(){ runCheck(); if(snap!=null&&sharedJSON()!==snap){snap=null;pushNow()} else snap=null }
 document.addEventListener("click",()=>setTimeout(afterAction,0));
