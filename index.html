@@ -593,7 +593,7 @@ details.adm-x[data-sec]>summary h3{text-shadow:none!important;color:#f3e3c3!impo
 .pl-g i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .pl-leer{margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .hc-hint.pl-hint{margin:14px 0 0}
-.evf-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.evf-evtl{background:rgba(47,140,255,.16);border:1.5px solid var(--mark);color:#DCEBFF;font-weight:700}.evf-evtl span{color:var(--mark);font-size:17px}.evf-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pl-nb{display:block;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .pl-ts{margin-top:10px;border-top:1px solid var(--line)}
 .pl-t{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
@@ -1773,7 +1773,7 @@ function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B||!A
    kurzen Text – der Vorstand wählt dort WhatsApp und den Spieler. Danach wird der Spieler als „eingeladen“ abgehakt. */
 const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4", EINL_LINK="https://me2room.github.io";
 // Text der Einladung für einen Spieler: kurzer Gruß, seine Nummer und der Link zur App
-const einlTxt=m=>[EINL_TXT,"","Deine Nummer: "+no(m).slice(1),EINL_LINK].join(String.fromCharCode(10));
+const einlTxt=m=>["Deine Nr. "+no(m).slice(1)+" 👍 👎",EINL_LINK].join(String.fromCharCode(10));
 let EINL_FILE=null, EINL_LADE=null;
 function einlLaden(){   // Video vorab holen: „Teilen“ muss direkt beim Tippen starten, da ist keine Zeit mehr zum Laden
   if(EINL_FILE||EINL_LADE||typeof File!=="function") return;
@@ -2075,7 +2075,7 @@ function evFlyer(k,probe){
   const vs=[...new Set(T.map(x=>x.variant===1?1:0))];
   const kn=r||isGeber(S.me)?`<button type="button" class="btn btn-brass evf-go" data-ev="go">Zum Tisch</button>`
     :(frei?`<button type="button" class="btn btn-brass evf-go" data-ev="join">Teilnehmen</button>`:`<button type="button" class="btn btn-brass evf-go" data-ev="wait">Auf die Warteliste</button>`)
-     +`<div class="evf-2"><button type="button" class="btn btn-line" data-ev="go">Nur ansehen</button><button type="button" class="btn btn-line" data-ev="no">Ich kann nicht</button></div>`;   // „Ich kann nicht“ = klare Absage (wie „Off“)
+     +`<button type="button" class="btn evf-evtl" data-ev="evtl"><span aria-hidden="true">★</span> evtl. – vielleicht komme ich</button><div class="evf-2"><button type="button" class="btn btn-line" data-ev="go">Nur ansehen</button><button type="button" class="btn btn-line" data-ev="no">Ich kann nicht</button></div>`;   // „Ich kann nicht“ = klare Absage (wie „Off“)
   const ph=EV_FOTOS.length?`<div class="evf-ph"><img src="${EV_FOTOS[EV_FI]}" alt="So sieht es bei uns aus" onerror="this.parentNode.style.display='none'">${EV_FOTOS.length>1?`<button type="button" class="evf-pn l" data-evp="-1" aria-label="Voriges Bild">‹</button><button type="button" class="evf-pn r" data-evp="1" aria-label="Nächstes Bild">›</button><div class="evf-pd">${EV_FOTOS.map((_,i)=>`<i class="${i===EV_FI?"on":""}"></i>`).join("")}</div>`:""}</div>`:"";
   return `<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung${ev.t?": "+escH(ev.t):""}">${ph}<div class="evf-k">Einladung</div>${ev.t?`<h2 class="evf-t">${escH(ev.t)}</h2>`:""}
   <div class="evf-w"><b>${dateLabel(k)}</b><span>${d.start} Uhr</span></div>
@@ -2141,6 +2141,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const k=EV_SHOW, d=S.days[k], was=b.dataset.ev, probe=EV_PROBE; evHide();
   if(probe){toast("So sieht der Flyer aus");return}
   if(!d) return; evMark(evId(k,d)); if(was==="x") return;
+  if(was==="evtl"&&!roleOf(d,S.me)&&!sitztAnd(d,S.me)&&!isGeber(S.me)){   // „evtl.“ im Flyer: wie der Stern am Tisch – Platz am Wartelistentisch, sonst nur vorgemerkt
+    const o=t2Of(d), f=o&&!o.result?freeSeatList(o):[]; let tk=k;
+    if(f.length){solo(o).push({m:S.me,seat:f[0]});tk=k+"#2";toast("Du sitzt am Wartelistentisch – ohne feste Zusage")}
+    else{const I=d.interest||(d.interest=[]);if(!I.includes(S.me))I.push(S.me);toast("Vorgemerkt – keine feste Zusage")}
+    OV_M=null;ADM_MV=null;openForm=null;pick={mine:null,guest:null};S.sel=tk;S.tab="kalender";render();
+    const el=document.querySelector(tno(tk)===2?".ev2":"#event");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"});return}
   if(was==="no"){   // „Ich kann nicht“: wirkt wie der Knopf „Off“ – der Tag ist für diesen Spieler aus und zählt beim Vorstand als Absage
     const r=roleOf(d,S.me); if((r&&r.r!=="wait")||sitztAnd(d,S.me)){toast("Du hast an diesem Tag einen Platz. Erst absagen.");return}
     (d.off||(d.off=[])).includes(S.me)||d.off.push(S.me); d.interest=d.interest.filter(x=>x!==S.me); d.wait=d.wait.filter(x=>x!==S.me);
