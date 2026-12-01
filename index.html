@@ -1050,6 +1050,28 @@ body.chat-full .hd-nr{display:none}
 .rm-chat b{font:700 20px/1 "Zilla Slab",Georgia,serif}
 .rm-chat span{font:600 13px Figtree,system-ui,sans-serif;opacity:.8}
 .rm-chat.neu{border-color:#3BEA62;box-shadow:0 0 10px rgba(59,234,98,.7)}.rm-chat.neu span{color:#7CFF9A;opacity:1}
+/* Tisch: Kalender klein, daneben Freunde einladen */
+.fr-row{display:flex;gap:8px;margin:0 0 8px}
+.fr-row .kal-btn{flex:0 0 auto;margin:0;width:auto;padding:10px 12px;font-size:13px}
+.fr-row .fr-btn{flex:1;margin:0;padding:10px 12px;border-radius:12px;border:1.5px solid #3BEA62;background:rgba(59,234,98,.12);color:#C9FFD6;font:700 14.5px Figtree,system-ui,sans-serif;cursor:pointer}
+/* Gast-Zugang: Gäste sehen keinen Chip (Spiel-Raum/Chat), keine Rangliste, kein „Freunde einladen“ */
+body.gast .hd-re,body.gast nav.tabs button[data-tab="rang"],body.gast .fr-btn{display:none!important}
+.fr-sheet{position:fixed;inset:0;z-index:260;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.fr-sheet.show{display:flex}
+.fr-box{width:100%;max-width:430px;box-sizing:border-box;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;background:#17120c;border-top:2px solid #3BEA62;display:flex;flex-direction:column;gap:10px;color:#F4EEDF}
+.fr-box h3{margin:0;font:700 20px/1.1 "Zilla Slab",Georgia,serif}
+.fr-p{margin:0;font:500 13.5px/1.4 Figtree,system-ui,sans-serif;opacity:.9}
+.fr-nr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fr-nr span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:12px;border:1.5px solid rgba(59,234,98,.6);background:rgba(59,234,98,.1);font:600 12px Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.fr-nr b{font:700 30px/1 "Zilla Slab",Georgia,serif;letter-spacing:2px;color:#C9FFD6}
+.fr-txt{margin:0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font:500 13px/1.45 Figtree,system-ui,sans-serif;white-space:pre-wrap;word-break:break-word}
+.fr-go{padding:13px;border-radius:12px;border:0;background:#25D366;color:#06270f;font:800 15.5px Figtree,system-ui,sans-serif;cursor:pointer}
+.gl{display:flex;flex-direction:column;gap:6px}
+.gl-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font:600 13.5px Figtree,system-ui,sans-serif}
+.gl-r b{font:700 16px "Zilla Slab",serif;color:var(--brass)}
+.gl-r span{display:flex;flex-direction:column;min-width:0}.gl-r small{color:var(--muted);font-weight:500;font-size:11.5px}
+.gl-r em{font:700 11px Figtree,system-ui,sans-serif;font-style:normal;white-space:nowrap}
+.gl-a{color:#7CFF9A}.gl-w{color:#FFC062}.gl-x{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1131,7 +1153,8 @@ const ini=m=>nm(m).split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
 const no=m=>isListG(m)?"Gast":isNewG(m)?"#0000":"#"+String((+m||0)+1).padStart(3,"0");
 const MAXNR=888;                                  // Spieler-Nummern 001 bis 888
 const GEBER_MIN=901, GEBER_MAX=930, GEBER_SOLL=20;   // Kartengeber-Konten 901 bis 930 (20 gebraucht, höchstens 30)
-const isGeber=m=>m!=null&&m+1>=GEBER_MIN;
+const isGeber=m=>m!=null&&m+1>=GEBER_MIN&&m+1<=GEBER_MAX;
+const GAST_MIN=9000, istGast=m=>m!=null&&m+1>=GAST_MIN;   // Gast-Zugang: Nummern ab 9000, 24 Stunden (SQL 20)
 const byGeber=n=>(Number.isInteger(n)&&n>=GEBER_MIN&&n<=GEBER_MAX&&MEM[n-1])?n-1:null;
 const isOff=(d,m)=>!!(d&&d.off&&d.off.includes(m));
 const dreq=d=>{const q=d.dreq||(d.dreq=[]);for(let i=0;i<q.length;i++)if(typeof q[i]==="number")q[i]={m:q[i],at:0};return q};
@@ -1623,7 +1646,6 @@ function tischTeil(k,ti,two){
   if(active(d)){
     h+=`<div class="tablewrap hoch">${tableSVG(d)}</div>`;
     h+=`<div class="count" style="margin-bottom:6px;font-size:13px">${ti===1&&!d.frei?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
-    if(hasDealer(d)&&(isGeber(S.me)||(ME&&ME.admin))) h+=`<p class="dealerline">Kartengeber: <b>${no(d.dealer)} ${nm(d.dealer)}</b></p>`;
     h+=seatSheet(d)+moveSheet(d,k);
     const wc=`<div class="waitcount" aria-label="${d.wait.length} auf der Warteliste"><span>Warteliste</span><b>${d.wait.length}</b></div>`;
     const smallCancel=mine&&mine.r!=="wait"&&!startedDay(k,d)&&!(locked&&locked.done);
@@ -1648,7 +1670,7 @@ function tischTeil(k,ti,two){
     const txt=mine.r==="host"?"Du sitzt am Tisch (ICH +1)":mine.r==="player"?`Du sitzt auf Platz ${mine.p.seat+1}`:mine.r==="guest"?`Du sitzt am Tisch (+1 von ${nm(mine.h.m)})`:mine.r==="dealer"?"Du bist an diesem Abend Kartengeber":`Du stehst auf der Warteliste, Platz ${d.wait.indexOf(S.me)+1}`;
     if(mine.r==="wait") h+=`<p class="empty" style="color:var(--ink);font-weight:600;margin:0">${txt}.</p>`;
     if(GE_OPEN&&GE_OPEN.k===k) h+=`<div class="ge-row"><input id="myguest" class="search" inputmode="numeric" placeholder="+1 Nr." aria-label="Nummer von deinem +1"><button class="btn btn-guest" data-act="addGuest" data-hm="${GE_OPEN.hm}">Speichern</button></div><p class="hc-hint" id="myguestname" style="margin:4px 0 0"></p>`;
-    if(["host","player","guest"].includes(mine.r)) h+=`<button class="btn btn-line kal-btn" data-act="kalEintrag" data-k="${k}"><span aria-hidden="true">📅</span> In meinen Kalender – Erinnerung 2 Std. vorher</button>`;
+    h+=`<div class="fr-row"><button class="btn fr-btn" data-act="freundEinl" data-k="${k}">Freunde einladen</button></div>`;
     if(mine.r==="wait"||!active(d)) h+=`<button class="btn btn-stop" data-act="leave">${mine.r==="wait"?"Austragen":"Absagen"}</button>`;
   }else{
     if(openForm!=="seat"&&openForm!=="host") h+=freeSeatList(d).length?"":`<p class="empty" style="margin:0">${frei2?`Dieser Tisch ist voll – ${tan(2-ti)} ist noch Platz.`:"Alle Plätze sind belegt."}</p>`;
@@ -1871,7 +1893,7 @@ let QRSVG=null;
 // Übersicht für den Chef: Abende, Spieler, beliebte Tage
 let ADM_OPEN={}, WIPE_ASK=false;
 // Nummern der Vorstands-Bereiche (0 = Kalender), damit man sie beim Reden schnell benennen kann
-const ADM_NR={kal:0,plan:1,acal:2,spieler:3,geber:4};
+const ADM_NR={kal:0,plan:1,acal:2,spieler:3,geber:4,gast:5};
 // kleines Bild je Bereich, steht zwischen Titel und Nummer
 const ADM_IC={
  plan:`<svg viewBox="0 0 40 22" aria-hidden="true"><circle cx="10" cy="11" r="8.5" fill="rgba(59,234,98,.15)" stroke="#3BEA62" stroke-width="2"/><path d="M6 11.5l3 3 5.5-6.5" fill="none" stroke="#3BEA62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="11" r="8.5" fill="rgba(255,90,110,.15)" stroke="#FF5A6E" stroke-width="2"/><path d="M26.5 7.5l7 7M33.5 7.5l-7 7" stroke="#FF5A6E" stroke-width="2.4" stroke-linecap="round"/></svg>`,
@@ -2164,7 +2186,16 @@ function clearMember(m){
 }
 // die vier Vorstands-Bereiche stehen im Reiter „Admin“: 1 Zu- und Absagen, 2 Tisch & Spiele – Lücke – 3 Spieler, 4 Kartengeber
 function admTisch(){return ""}
-function admBereiche(){return ME&&ME.admin&&ADMIN?`<div class="adm-paar">${admPlan()}${admCal()}</div><div class="adm-paar adm-p2">${admPlayers()}${admDealerReqs()}</div>`:""}
+function admBereiche(){return ME&&ME.admin&&ADMIN?`<div class="adm-paar">${admPlan()}${admCal()}</div><div class="adm-paar adm-p2">${admPlayers()}${admDealerReqs()}</div>${admGaeste()}`:""}
+/* Vorstand: Liste der Gast-Einladungen (wer hat wen eingeladen). Wird beim Öffnen des Reiters geholt, höchstens alle 30 Sekunden. */
+let GASTL={t:0,list:null,busy:false};
+function admGaeste(){
+  if(!GASTL.busy&&Date.now()-GASTL.t>30000&&TOKEN){GASTL.busy=true;rpc("m2r_guest_list",{p_token:TOKEN}).then(r=>{GASTL={t:Date.now(),list:r&&r.ok?r.list:[],busy:false};if(S.tab==="verwaltung")render()}).catch(()=>{GASTL={t:Date.now(),list:GASTL.list,busy:false}})}
+  const L=GASTL.list; if(!L) return "";
+  const d2=x=>{const d=new Date(x);return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};
+  const row=g=>{const st=!g.until?`<em class="gl-w">noch nicht angemeldet</em>`:new Date(g.until)>new Date()?`<em class="gl-a">aktiv bis ${d2(g.until)}</em>`:`<em class="gl-x">abgelaufen</em>`;
+    return `<div class="gl-r"><b>${g.nr}</b><span>${g.nick?escH(g.nick):"–"}<small>von ${String(g.by||0).padStart(3,"0")} · ${d2(g.at)}</small></span>${st}</div>`};
+  return admSec("gast","Gäste",`${L.length}`,L.length?`<p class="hc-hint">Wer hat wen eingeladen – die neuesten oben.</p><div class="gl">${L.map(row).join("")}</div>`:`<p class="hc-hint">Noch hat niemand einen Freund eingeladen.</p>`)}
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   const admins=(ADMIN||[]).filter(x=>x.admin).sort((a,b)=>a.nr-b.nr);
@@ -2342,6 +2373,7 @@ function render(){
   if(!ME) return;
   if(S.tab==="poker") S.tab="verwaltung";
   if(!["kalender","rang","profil"].concat(ME.admin?["verwaltung"]:[]).includes(S.tab)) S.tab="kalender";
+  document.body.classList.toggle("gast",istGast(S.me)); if(istGast(S.me)&&S.tab==="rang") S.tab="kalender";
   v.innerHTML=actBar()+ovSheet()+({kalender:viewKalender,rang:viewRang,profil:viewProfil,poker:viewPoker,regeln:viewRegeln,verwaltung:viewVerwaltung}[S.tab]||viewKalender)();
   m2vMount();
   document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -2835,6 +2867,8 @@ document.addEventListener("click",e=>{
     delete B.evoff;B.ev={t:t1,x:x1,at:(B.ev&&B.ev.at)||Date.now()};toast("Flyer gespeichert");render();return}
   if(a==="tnNames"){TN_ON=!TN_ON;render();return}
   if(a==="admT2Frei"){if(!(ME&&ME.admin))return;const t2=t2Of(S.days[bk(k)]);if(!t2)return;if(t2.frei){delete t2.frei;toast("Wieder evtl.-Tisch (blau)")}else{t2.frei=true;log(`evtl.-Tisch am ${dateLabel(bk(k))} als Tisch 2 freigeschaltet (Vorstand)`);toast("Freigeschaltet – das ist jetzt Tisch 2")}render();return}
+  if(a==="freundEinl"){   // kurzer Zweizeiler zum Weiterschicken (WhatsApp o. ä.); speichert nichts
+    const K=bk(k), B=S.days[K]; if(!B||istGast(S.me)) return; frOpen(K); return}
   if(a==="kalEintrag"){   // Termin als Kalender-Datei: das Handy fragt dann, ob es ihn eintragen soll (Erinnerung 2 Stunden vorher)
     const K=bk(k), B=S.days[K]; if(!B) return; const p2=n=>String(n).padStart(2,"0"), st=new Date(startTs(K,B)), en=new Date(st.getTime()+4*3600000);
     const z=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`, r=roleOf(d,S.me), pl=r?(r.r==="player"?r.p.seat:r.r==="host"?r.h.seat:r.h.gseat)+1:0;
@@ -3132,7 +3166,7 @@ function kwWurf(i){
 }
 function showLogin(msg){
   document.getElementById("login").classList.add("show");
-  L().innerHTML=`  <form class="form" id="lf" autocomplete="off"><input id="lnr" class="search big" inputmode="numeric" maxlength="4" placeholder="Deine Nummer" aria-label="Deine Nummer" autocomplete="off" name="m2r-nr-x" required>
+  L().innerHTML=`  <form class="form" id="lf" autocomplete="off"><input id="lnr" class="search big" inputmode="numeric" maxlength="5" placeholder="Deine Nummer" aria-label="Deine Nummer" autocomplete="off" name="m2r-nr-x" required>
   <input id="lpin" class="search big" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="PIN, 4 Ziffern" autocomplete="one-time-code" required>
   <p class="err" id="lerr">${msg||""}</p><button class="btn btn-host" id="lbtn">Anmelden</button></form><button type="button" class="lg-hint" id="pinq">PIN vergessen?</button><p class="lg-say" id="pinsay" aria-live="polite"></p>
   <div class="kw"><div class="kw-ww"><button type="button" class="kw-w" id="kw0" aria-label="Würfel 1 – antippen zum Würfeln"></button><button type="button" class="kw-w" id="kw1" aria-label="Würfel 2 – antippen zum Würfeln"></button></div><button type="button" class="wr-btn" id="lwr">Würfel-Raum</button></div>`;
@@ -3144,7 +3178,8 @@ function showLogin(msg){
     const nr=parseInt(document.getElementById("lnr").value,10), pin=document.getElementById("lpin").value.trim(), err=document.getElementById("lerr"), b=document.getElementById("lbtn");
     const demo=wrDemoNr(nr);   // Demo-Nummern 1001–1005: nur Würfel-Raum, der grüne Knopf macht damit nichts
     if(demo&&!zumWr){err.textContent="Demo-Nummern gehen nur in den Würfel-Raum (roter Knopf).";return}
-    if(!demo&&!(nr>=1&&nr<=GEBER_MAX)){err.textContent="Bitte deine Nummer eingeben, z. B. 008.";return}
+    if(!demo&&!((nr>=1&&nr<=GEBER_MAX)||nr>=GAST_MIN)){err.textContent="Bitte deine Nummer eingeben, z. B. 008.";return}
+    if(nr>=GAST_MIN&&zumWr){err.textContent="Gast-Nummern gehen nur in die App (grüner Knopf).";return}
     if(!/^\d{4}$/.test(pin)){err.textContent="Die PIN hat 4 Ziffern.";return}
     if(demo){await wrDemoLogin(nr,pin,err,[b,bw]);return}
     b.disabled=bw.disabled=true; err.textContent="";
@@ -3882,6 +3917,19 @@ function raumOpen(){let r=document.getElementById("raum");if(!r){r=document.crea
   <div class="rm-doors">${tuer("wuerfel","rot","🎲","Würfel","Würfeln zu zweit")}${tuer("duell","gruen","⚔️","1 : 1","Duell gegen einen Spieler")}${tuer("tisch","blau","♠︎","Tisch","Platz nehmen, gegen andere spielen",true)}</div>
   <button type="button" class="rm-chat${neu?" neu":""}" data-rm="chat"><b>Chat</b><span>${neu?"Neue Nachricht":"Mit allen schreiben"}</span></button></div>`;
   r.classList.add("show");if(typeof evHide==="function")evHide()}
+/* Freunde einladen: ein Tipp erzeugt eine Gast-Nummer (ab 9000) mit PIN; danach kann man die Nachricht verschicken. */
+function frText(K,g){const B=S.days[K],st=new Date(startTs(K,B)),nl=String.fromCharCode(10);
+  return st.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})+", "+B.start+" Uhr"+nl+"https://me2room.github.io"+(g?nl+"Gast-Nummer: "+g.nr+nl+"PIN: "+g.pin+nl+"(gilt 24 Stunden)":"")}
+function frSenden(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}}
+function frOpen(K){let f=document.getElementById("frSheet");if(!f){f=document.createElement("div");f.id="frSheet";f.className="fr-sheet";document.body.appendChild(f);
+  f.addEventListener("click",e=>{if(e.target===f||e.target.closest("[data-fr=x]")){f.classList.remove("show");return}
+    if(e.target.closest("[data-fr=send]"))frSenden(f._txt||"")})}
+  const zeig=(kopf,inhalt,txt,knopf)=>{f._txt=txt;f.innerHTML=`<div class="fr-box"><h3>${kopf}</h3>${inhalt}${txt?`<pre class="fr-txt">${escH(txt)}</pre><button type="button" class="btn fr-go" data-fr="send">${knopf}</button>`:""}<button type="button" class="btn btn-line" data-fr="x">Schließen</button></div>`;f.classList.add("show")};
+  zeig("Freund einladen",`<p class="fr-p">Einen Moment – die Gast-Nummer wird erzeugt …</p>`,"","");
+  rpc("m2r_guest_new",{p_token:TOKEN}).then(r=>{
+    if(r&&r.ok){zeig("Freund einladen",`<div class="fr-nr"><span>Gast-Nummer<b>${r.nr}</b></span><span>PIN<b>${r.pin}</b></span></div><p class="fr-p">Dein Freund meldet sich damit an, wählt eine eigene PIN und kann 24 Stunden lang den Tisch sehen und Platz nehmen.${r.left!=null?` Du kannst heute noch ${r.left} ${r.left===1?"Freund":"Freunde"} einladen.`:""}</p>`,frText(K,r),"Jetzt verschicken")}
+    else zeig("Freund einladen",`<p class="fr-p">${escH((r&&r.msg)||"Die Gast-Nummer konnte nicht erzeugt werden.")}</p>`,frText(K,null),"Ohne Gast-Nummer verschicken")
+  }).catch(()=>zeig("Freund einladen",`<p class="fr-p">Die Gast-Nummer konnte gerade nicht erzeugt werden.</p>`,frText(K,null),"Ohne Gast-Nummer verschicken"))}
 function raumClose(){const r=document.getElementById("raum");if(r)r.classList.remove("show")}
 </script>
 </body>
