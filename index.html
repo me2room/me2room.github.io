@@ -999,6 +999,12 @@ body.chat-full .hd-nr{display:none}
 .hd-mid .sh.win,.hd-mid .sh.r.win{opacity:1;transform:scale(1.5);text-shadow:none;filter:drop-shadow(0 0 6px #FFD86B) drop-shadow(0 0 16px #FF8A00);animation:shWin2 1.1s ease-in-out infinite alternate}
 .hd-mid .sh.win{color:#FFE9EC}.hd-mid .sh.r.win{color:#FF6F82}
 @keyframes shWin2{to{transform:scale(1.75)}}
+/* Knopf Verspätung (orange) links neben Absagen */
+#event .ptitle .hd-spaet{position:relative;display:inline-flex;align-items:center;margin-left:auto;border-color:#FFAA2E;color:#FFAA2E;white-space:nowrap}
+#event .ptitle .hd-spaet+.hd-cancel{margin-left:6px}
+#event .ptitle .hd-spaet.on{background:#FFAA2E;color:#1a1004}
+.hd-spaet select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+#event .ptitle .hd-cancel{padding:6px 9px}
 </style>
 </head>
 <body>
@@ -1150,6 +1156,9 @@ const tnoOf=d=>d&&d._b?2:1;
 const ankZeiten=B=>{const [h,mi]=String(B.start||"19:00").split(":").map(Number), a=[];for(let i=1;i<=6;i++){const t=h*60+mi+i*30;a.push(String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0"))}return a};
 const ankOf=(B,m)=>(B&&B.ank&&B.ank[m])||"";
 const ankTxt=(B,m)=>{const v=ankOf(B,m);return v==="p"?"pünktlich":v?"kommt "+v+" Uhr":""};
+/* Knopf „Verspätung“ neben „Absagen“ (nur wer sitzt): pünktlich ist selbstverständlich, gewählt wird nur eine spätere Uhrzeit. */
+const spaetBtn=(k,mine)=>{if(!mine||!["host","player","guest"].includes(mine.r))return "";const K=bk(k),B=S.days[K];if(!B)return "";const v0=ankOf(B,S.me),v=v0==="p"?"":v0,Z=ankZeiten(B);if(v&&!Z.includes(v))Z.push(v);
+  return `<label class="btn-cancel hd-cancel hd-spaet${v?" on":""}">${v?v+" Uhr":"Verspätung"}<select data-ank="${K}" data-m="${S.me}" aria-label="Verspätung"><option value=""${v?"":" selected"}>Keine Verspätung – ich bin pünktlich</option>${Z.map(z=>`<option value="${z}"${v===z?" selected":""}>Ich komme später: ${z} Uhr</option>`).join("")}</select></label>`};
 const ankSel=(K,m,klein)=>{const B=S.days[K], v=ankOf(B,m), Z=ankZeiten(B);if(v&&v!=="p"&&!Z.includes(v))Z.push(v);
   return `<label class="ank${klein?" kl":""}${v?(v==="p"?" p":" s"):""}"><span>${klein?"Ankunft":"Ich komme"}</span><select data-ank="${K}" data-m="${m}" aria-label="Ankunft"><option value=""${v?"":" selected"}>– bitte wählen –</option><option value="p"${v==="p"?" selected":""}>pünktlich um ${B.start} Uhr</option>${Z.map(z=>`<option value="${z}"${v===z?" selected":""}>später: ${z} Uhr</option>`).join("")}</select></label>`};
 const wlT=d=>!!(d&&d._b&&!d.frei);   // Tisch 2 ist noch evtl.-Tisch (blau), nicht als Spieltisch freigeschaltet
@@ -1562,7 +1571,7 @@ function tischTeil(k,ti,two){
   if(ti===0){
     // die Kopfzeile gilt für den ganzen Abend; „Absagen“ gehört zu dem Tisch, an dem man sitzt
     const kH=an&&!mine?bk(k)+"#2":k, dH=S.days[kH], mH=kH===k?mine:an, o=two?andT(d):null, tn=tableNeon(k,o&&d.result&&d.result.done&&active(o)&&!(o.result&&o.result.done)?o:d), tk=two?` data-tk="${kH}"`:"";
-    h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${tn?`<div class="tn-kopf">${tn}</div>`:""}${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${ME&&ME.admin&&(d.off||[]).length?`<p class="offlist">Off: ${d.off.map(m=>pName(m)).join(", ")}</p>`:""}`;
+    h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${tn?`<div class="tn-kopf">${tn}</div>`:""}${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`${spaetBtn(kH,mH)}<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${ME&&ME.admin&&(d.off||[]).length?`<p class="offlist">Off: ${d.off.map(m=>pName(m)).join(", ")}</p>`:""}`;
   }else h+=`<section class="panel ev2${wlT(d)?(used(d)?" blau":""):used(d)>=7?" go":used(d)>=3?" warm":""}" data-tk="${k}">`;
   const adm=!!(ME&&ME.admin&&ADMIN), tnSw=adm?`<button type="button" class="chip ar-eye tn-sw" data-act="tnNames" aria-pressed="${TN_ON}" aria-label="Namen am Tisch zeigen"><b class="ar-sw${TN_ON?" y":""}"><i></i></b>${TN_ON?"ON":"OFF"}</button>`:"";   // Vorstand: Namen am Tisch ein- und ausblenden
   if(two) h+=`<p class="tb-t"><b${ti===1&&!d.frei?' class="tb-ev"':""}>${ti===1&&d.frei?"Tisch 2":ti===1?"★ evtl.-Tisch":tnm(ti+1)}</b><span>${used(d)} von ${SEATS}${tnSw}</span></p>`;
@@ -1594,7 +1603,6 @@ function tischTeil(k,ti,two){
     const txt=mine.r==="host"?"Du sitzt am Tisch (ICH +1)":mine.r==="player"?`Du sitzt auf Platz ${mine.p.seat+1}`:mine.r==="guest"?`Du sitzt am Tisch (+1 von ${nm(mine.h.m)})`:mine.r==="dealer"?"Du bist an diesem Abend Kartengeber":`Du stehst auf der Warteliste, Platz ${d.wait.indexOf(S.me)+1}`;
     if(mine.r==="wait") h+=`<p class="empty" style="color:var(--ink);font-weight:600;margin:0">${txt}.</p>`;
     if(GE_OPEN&&GE_OPEN.k===k) h+=`<div class="ge-row"><input id="myguest" class="search" inputmode="numeric" placeholder="+1 Nr." aria-label="Nummer von deinem +1"><button class="btn btn-guest" data-act="addGuest" data-hm="${GE_OPEN.hm}">Speichern</button></div><p class="hc-hint" id="myguestname" style="margin:4px 0 0"></p>`;
-    if(["host","player","guest"].includes(mine.r)) h+=ankSel(bk(k),S.me);
     if(["host","player","guest"].includes(mine.r)) h+=`<button class="btn btn-line kal-btn" data-act="kalEintrag" data-k="${k}"><span aria-hidden="true">📅</span> In meinen Kalender – Erinnerung 2 Std. vorher</button>`;
     if(mine.r==="wait"||!active(d)) h+=`<button class="btn btn-stop" data-act="leave">${mine.r==="wait"?"Austragen":"Absagen"}</button>`;
   }else{
