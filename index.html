@@ -393,7 +393,7 @@ details.setup .hc-body{padding:0 0 14px}
 .pz-card{position:relative;overflow:hidden;min-height:92px;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
   background:radial-gradient(120% 120% at 100% 100%,rgba(242,179,94,.16),rgba(20,18,16,.9) 60%);box-shadow:inset 0 0 0 1px rgba(242,179,94,.28)}
 .pz-card .pz-art{position:absolute;right:-6px;bottom:-8px;width:74px;height:74px;opacity:.9;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.pz-card b{position:relative;font-size:13px;line-height:1.25;font-weight:700;max-width:60%;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.pz-card b small{display:block;margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.25;opacity:.88}.pz-card b{position:relative;font-size:13px;line-height:1.25;font-weight:700;max-width:60%;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .pz-place{position:relative;font:700 18px/1 "Zilla Slab",serif;color:var(--brass)}
 .pz-top{box-shadow:inset 0 0 0 1.5px var(--brass),0 0 18px -8px #F2B35E}
 .pz-1{grid-column:1/-1;min-height:110px;background:radial-gradient(120% 140% at 100% 100%,rgba(242,179,94,.28),rgba(20,18,16,.92) 60%)}
@@ -581,13 +581,67 @@ details.adm-x[open]>summary{border-bottom:1px solid rgba(217,169,84,0.3)}
 details.adm-x[data-sec]>summary h3{text-shadow:none!important;color:#f3e3c3!important}
 .ad-box{margin-top:6px}.ad-days{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ad-chip{white-space:nowrap}.ad-chip b{color:var(--host)}
 .ad-card{margin-top:8px;padding:12px;border:1px solid rgba(217,169,84,0.4);border-radius:14px;background:rgba(0,0,0,.25)}
+/* Ab- und Zusagen-Planer (Vorstand) · zweiter Knopf im Event-Flyer */
+.pl-satz{margin:2px 0 10px;font-size:16px;line-height:1.45}
+.pl-satz b{color:var(--brass);font-weight:800}
+.pl-ks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pl-k{padding:8px 2px;border-radius:12px;border:1px solid var(--line);border-top:3px solid currentColor;background:rgba(0,0,0,.25);text-align:center}
+.pl-k b{display:block;font:700 24px/1.1 "Zilla Slab",serif;font-variant-numeric:tabular-nums}
+.pl-k span{display:block;font-size:10px;line-height:1.2;color:var(--muted)}
+.pl-ja,.ad-p.pl-ja{color:#3BEA62}.pl-of,.ad-p.pl-of{color:#FF4545}.pl-ei,.ad-p.pl-ei{color:#FFAA2E}.pl-vl,.ad-p.pl-vl{color:#5AA2FF}.pl-ab,.ad-p.pl-ab{color:#7d828b}.pl-sl,.ad-p.pl-sl{color:#9aa0a8}
+.tf-l.pl-g{display:flex;align-items:center;gap:6px;margin:16px 0 4px}
+.pl-g i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.pl-leer{margin:0;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hc-hint.pl-hint{margin:14px 0 0}
+.evf-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl-nb{display:block;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pl-ts{margin-top:10px;border-top:1px solid var(--line)}
+.pl-t{display:grid;gap:5px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pl-t>b{font:700 11px Figtree,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--brass)}
+.pl-t>span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.pl-t small{flex:0 0 96px;font:700 11px Figtree,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+section.panel:has(>details[data-sec="plan"]){padding:0;overflow:hidden}
+details.adm-x[data-sec="plan"]>.adm-b{margin:0;padding:14px 18px 18px}
+details.adm-x[data-sec="plan"]>summary{margin:0;height:60px;padding:0 14px 0 18px;gap:12px;border-radius:0;--acc:255,170,46;background:linear-gradient(90deg,rgba(var(--acc),.13),rgba(var(--acc),0) 65%),linear-gradient(180deg,rgba(22,22,24,.86),rgba(12,12,14,.9));box-shadow:inset 4px 0 0 rgba(var(--acc),.85)}
+details.adm-x[data-sec="plan"]>summary h3{display:flex;align-items:center;gap:10px;margin:0;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 8px rgba(255,255,255,.25)}
+details.adm-x[data-sec="plan"]>summary .badge{background:none;border:0;padding:0;font:800 15px/1 "Zilla Slab",serif;color:#FFD9A0;text-shadow:0 0 4px #FFB347,0 0 12px #FFAA2E,0 2px 0 #000}
+details.adm-x[data-sec="plan"]>summary .adm-arr{width:36px;height:36px;border:2.5px solid #FFC46B;background:rgba(0,0,0,.25);box-shadow:0 0 8px #FFAA2E,0 0 18px rgba(255,170,46,.55),inset 0 0 8px rgba(255,170,46,.45)}
+details.adm-x[data-sec="plan"]>summary .adm-arr::before{border-color:#FFE2B0;filter:drop-shadow(0 0 3px #FFAA2E)}
+details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-top:0;border-top:0}
+/* Kalender oben: Knöpfe des Vorstands (Tag wählen · Tag auf/zu · Spieltag an/aus) */
+.ac-mode.cal-adm{justify-content:center;margin:10px 0 8px}
+.ac-mode.cal-adm>span{flex:1 0 100%;text-align:center}
+.ac-mode.cal-adm .chip{padding:6px 9px;font-size:12px;white-space:nowrap}
+.ac-hint.cal-warn{margin:0 0 10px;padding:7px 10px;border:1px solid #FFAA2E;border-radius:10px;color:#FFC46B;text-align:center}
+.ac-hint.cal-zu{color:#ffb3bd;text-align:center}
+/* Planer: Farben nach Stand (rot = noch fragen, orange = eingeladen, blau = vielleicht, grün = zugesagt, dunkel = abgesagt), Knopf-Reihe, Schlummern */
+.pl-r.r-ja{box-shadow:inset 3px 0 0 #3BEA62;background:rgba(59,234,98,.07)}
+.pl-r.r-of{box-shadow:inset 3px 0 0 #FF4545;background:rgba(255,69,69,.09)}
+.pl-r.r-ei{box-shadow:inset 3px 0 0 #FFAA2E;background:rgba(255,170,46,.09)}
+.pl-r.r-vl{box-shadow:inset 3px 0 0 #5AA2FF;background:rgba(90,162,255,.08)}
+.pl-r.r-ab{box-shadow:inset 3px 0 0 #3a3d43;background:rgba(0,0,0,.55)}
+.pl-r.r-ab .ad-n,.pl-r.r-sl .ad-n{color:#8b9099}
+.pl-r.r-sl{box-shadow:inset 3px 0 0 #3a3d43;background:rgba(0,0,0,.35)}
+.pl-r{padding-right:6px}
+.ad-p.pl-of,.ad-p.pl-ei{font-size:11px}
+.pl-bt{grid-column:1/-1;display:flex;gap:5px;margin:0 0 2px 8px}
+.pl-bt .btn{flex:1 1 auto;min-width:0;padding:7px 3px;font-size:11.5px}
+.ad-seat .btn.pl-zz{flex:0 0 auto;padding:5px 7px;font-size:13px;line-height:1.1}
+.pl-bt .pl-einl.on{border-color:#FFAA2E;color:#FFE1AE;background:rgba(255,170,46,.16)}
+.ar-zz{font-size:12px}
+.sl-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.sl-w .btn{margin:0;padding:10px 4px;display:grid;gap:2px;font-size:15px}
+.sl-w .btn small{font-size:11px;font-weight:600;opacity:.8}
+.sl-w2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.sl-w2 .btn{margin:0;text-align:center;text-decoration:none}
+.sl-txt{margin:0 0 10px;font-size:14px}
 .ad-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ad-h span{color:var(--muted);font-size:13px}
 .ad-seat{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .ad-seat.free{grid-template-columns:24px minmax(0,1fr) 58px auto}.ad-seat.mv{background:rgba(255,170,46,.12);border-radius:8px}
 .ad-p{font:700 14px "Zilla Slab",serif;color:var(--brass);text-align:center}
 .ad-n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.ad-n small{display:block;color:var(--muted);font-size:11px}.ad-seat.free .ad-n{color:var(--muted);font-style:italic}
 .ad-seat .btn{padding:6px 9px;font-size:12px;margin:0;white-space:nowrap}.ad-in{margin:0!important;padding:6px 4px!important;font-size:16px!important;text-align:center}
-.tb-t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 0;font:700 13px Figtree,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}.tb-t span{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}#event .tb-t+.tablewrap.hoch{margin-top:0}.ev2.warm{box-shadow:inset 0 0 0 1.5px #FFAA2E,0 0 24px -8px #FFAA2E!important}.ev2.go{box-shadow:inset 0 0 0 1.5px #3BEA62,0 0 24px -8px #3BEA62!important}.ad-tz{margin:12px 0 4px}.ad-tz .tf-l{margin:10px 0 4px}.ad-tz .seg button{padding:8px 6px;font-size:13px}.ad-nh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}.ad-wl{display:flex;flex-wrap:wrap;gap:5px}.ad-w b{color:var(--guest)}.ad-w{font:inherit;font-size:12px;color:inherit;background:none;cursor:pointer;padding:4px 9px;border:1px solid var(--line);border-radius:999px}
+.tb-t{display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 0;font:700 13px Figtree,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}.tb-t span{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:0;text-transform:none}#event .tb-t+.tablewrap.hoch{margin-top:0}.ev2.blau{box-shadow:inset 0 0 0 1.5px #3B8CFF,0 0 24px -8px #3B8CFF!important}.ev2.warm{box-shadow:inset 0 0 0 1.5px #FFAA2E,0 0 24px -8px #FFAA2E!important}.ev2.go{box-shadow:inset 0 0 0 1.5px #3BEA62,0 0 24px -8px #3BEA62!important}.evf{position:fixed;left:0;top:0;right:0;bottom:0;z-index:290;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.8);padding:18px}.evf.show{display:flex}.evf-box{position:relative;box-sizing:border-box;width:100%;max-width:360px;max-height:100%;overflow:auto;text-align:center;padding:26px 20px 14px;border-radius:22px;color:#f3e3c3;background:radial-gradient(120% 80% at 50% 0%,#2e2110 0%,#151517 55%,#0c0c0e 100%);border:1.5px solid var(--brass);box-shadow:0 0 0 4px rgba(217,169,84,.12),0 0 34px -6px rgba(217,169,84,.75),0 24px 60px rgba(0,0,0,.85);animation:evfIn .45s cubic-bezier(.2,1.2,.3,1)}@keyframes evfIn{from{transform:scale(.86) translateY(18px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.evf-box{animation:none}}.evf-ph{position:relative;margin:-26px -20px 16px;aspect-ratio:16/9;background:#000;overflow:hidden}.evf-ph img{display:block;width:100%;height:100%;object-fit:cover}.evf-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(21,21,23,0),#19150f);pointer-events:none}.evf-pn{position:absolute;top:50%;z-index:1;width:36px;height:36px;margin-top:-18px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font:400 22px/1 Figtree,system-ui,sans-serif;cursor:pointer}.evf-pn.l{left:8px}.evf-pn.r{right:8px}.evf-pd{position:absolute;left:0;right:0;bottom:9px;z-index:1;display:flex;justify-content:center;gap:6px}.evf-pd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}.evf-pd i.on{background:var(--brass);box-shadow:0 0 6px var(--brass)}.evf-k{margin:0 0 10px;font:700 11px Figtree,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}.evf-t{margin:-2px 0 14px;font:700 38px/1.05 "Zilla Slab",serif;letter-spacing:.02em;color:#FFE9B8;text-shadow:0 0 2px #fff,0 0 10px #FFC860,0 0 24px rgba(255,170,46,.85),0 2px 0 #5a3a12;overflow-wrap:anywhere}.evf-w{display:inline-flex;flex-direction:column;gap:2px;padding:10px 20px;border-radius:14px;border:1px solid rgba(217,169,84,.55);background:rgba(0,0,0,.35)}.evf-w b{font:700 19px Figtree,system-ui,sans-serif;color:#fff}.evf-w span{font:800 22px "Zilla Slab",serif;color:#3BEA62;text-shadow:0 0 8px rgba(59,234,98,.7)}.evf-g{margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;font:600 15px Figtree,system-ui,sans-serif}.evf-g>span{display:inline-flex;align-items:center;gap:8px}.evf-g .mcards{min-width:0;margin:0}.evf-logo{margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;font:700 27px "Zilla Slab",serif;color:#FF4660;animation:evfGl 1.6s ease-in-out infinite}@keyframes evfGl{0%,100%{text-shadow:0 0 4px rgba(255,70,96,.45)}50%{text-shadow:0 0 2px #fff,0 0 12px #FF4660,0 0 26px rgba(255,70,96,.85)}}.evf-chip{position:relative;flex:0 0 34px;width:34px;height:34px;perspective:220px}.evf-chip i{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#C8102E;border:2.5px solid #fff;box-shadow:0 0 10px rgba(255,60,90,.8);color:#fff;font:700 19px/1 "Zilla Slab",serif;font-style:normal;text-shadow:none;-webkit-backface-visibility:hidden;backface-visibility:hidden;animation:evfFl 3.6s ease-in-out infinite}.evf-chip i.h{font-size:16px;animation-name:evfFh}@keyframes evfFl{0%,35%{transform:rotateY(0)}50%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}@keyframes evfFh{0%,35%{transform:rotateY(180deg)}50%,85%{transform:rotateY(360deg)}100%{transform:rotateY(540deg)}}@media(prefers-reduced-motion:reduce){.evf-logo,.evf-chip i{animation:none}.evf-chip i.h{display:none}}.evf-x2{margin:12px 0 0;font:500 14px/1.4 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}.evf-f{margin:14px 0 0;font:600 14px Figtree,system-ui,sans-serif;color:var(--muted)}.evf-f b{color:#FFAA2E;font-size:17px}.evf-i{margin:14px 0 0;padding:9px 12px;border-radius:12px;background:rgba(59,234,98,.12);border:1px solid rgba(59,234,98,.55);font:700 14px Figtree,system-ui,sans-serif;color:#CFFFDB}.evf-b{display:grid;gap:8px;margin-top:18px}.evf-b .btn{width:100%;margin:0}.evf-b .evf-go{font-size:17px;padding:14px}.evf-x{margin-top:8px;background:none;border:0;color:var(--muted);font:600 13px Figtree,system-ui,sans-serif;padding:10px 16px;cursor:pointer;text-decoration:underline}.ad-ev{margin:12px 0 4px}.ad-ev .tf{margin-top:8px}.ad-ev .btn-pair{margin-top:8px}.tb-t .tn-sw{margin-left:8px;vertical-align:middle}.count .tn-sw{margin-left:auto}.tnl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:2px 2px 10px;text-align:left}.tnl-r{display:flex;gap:8px;align-items:baseline;min-width:0}.tnl-p{flex:0 0 16px;text-align:right;font:700 13px "Zilla Slab",serif;color:var(--brass)}.tnl-n{min-width:0;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tnl-n small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis}.tnl-leer{margin:2px 2px 10px;font-size:13px;color:var(--muted)}.pl-einl.on{border-color:#3BEA62;color:#CFFFDB;background:rgba(59,234,98,.14)}.pl-r .btn{padding:6px 7px}.ad-anz{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0}.ad-anz .seg{flex:0 0 190px}.ad-anz .seg button{padding:7px 4px;font-size:13px}.ad-sek{margin:10px 0 0;padding:10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}.ad-sek>h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font:700 11px Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}.ad-sek .ad-play{margin:0 0 8px}.ad-sek .ad-ev{margin:0}.ad-sek .ad-ev>.ad-play:only-child{margin:0}.ad-sek .need{margin:0 0 8px}.ad-sek .ad-seat:first-of-type{border-top:0}.ad-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}.ad-tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 8px;border-radius:14px 14px 0 0;border:1.5px solid rgba(217,169,84,.5);border-bottom:0;background:rgba(0,0,0,.35);color:var(--ink);font:700 13.5px Figtree,system-ui,sans-serif;cursor:pointer;opacity:.6}.ad-tab b{font:800 18px "Zilla Slab",serif}.ad-tab small{font-size:10.5px;font-weight:600;opacity:.85}.ad-tab.t2{border-color:rgba(59,140,255,.6)}.ad-tab.on{opacity:1;background:var(--brass);color:#1b1b1b}.ad-tab.t2.on{background:#3B8CFF;color:#fff}.ad-tisch{padding:0 10px 10px;border:1.5px solid var(--brass);border-radius:0 0 14px 14px}.ad-tisch.t2{border-color:#3B8CFF;box-shadow:0 0 20px -8px #3B8CFF}.ad-tisch.solo{margin-top:10px;border-radius:14px;border-color:rgba(217,169,84,.45)}.ad-tisch .ad-live{margin-top:10px}.ad-tz{margin:12px 0 4px}.ad-tz .tf-l{margin:10px 0 4px}.ad-tz .seg button{padding:8px 6px;font-size:13px}.ad-nh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px}.ad-wl{display:flex;flex-wrap:wrap;gap:5px}.ad-w b{color:var(--guest)}.ad-w{font:inherit;font-size:12px;color:inherit;background:none;cursor:pointer;padding:4px 9px;border:1px solid var(--line);border-radius:999px}
 .need{margin:0 0 8px;text-align:center;font-size:13px;color:var(--muted)}.need b{color:var(--guest)}
 .newsbox{border-color:var(--guest)!important}.newsbox .nw-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.newsbox h3{margin:0;font-size:17px}
 .nw-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;font-size:14px;line-height:1.35}button.nw-row{cursor:pointer}.nw-row b{color:var(--guest);margin-right:6px;white-space:nowrap}
@@ -911,18 +965,21 @@ function monthCal(sel){
   const y=calMonth.getFullYear(),mo=calMonth.getMonth(),first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate();
   const lead=(first.getDay()+6)%7, minM=new Date(today.getFullYear(),today.getMonth(),1), maxM=new Date(today.getFullYear(),today.getMonth()+2,1);
   let h=`<div class="cal"><div class="cal-h"><button class="cal-nav" data-cal="-1" ${calMonth<=minM?"disabled":""} aria-label="Voriger Monat">‹</button><b>${MONL[mo]} ${y}</b><button class="cal-nav" data-cal="1" ${calMonth>=maxM?"disabled":""} aria-label="Nächster Monat">›</button></div>`;
+  // Vorstand: derselbe Kalender schaltet auch Tage auf/zu und setzt Spieltage (früher ein zweiter Kalender in „Tisch & Spiele“)
+  const mk=`${y}-${pad(mo+1)}`, adm=!!(ME&&ME.admin&&ADMIN), tap=adm?ADM_TAP:"wahl", werk=tap!=="wahl", mZu=adm&&!!S.closed.months[mk];
+  if(adm) h+=`<div class="ac-mode cal-adm"><span>Antippen heißt:</span>${[["wahl","Tag wählen"],["zu","Tag auf / zu"],["play","Spieltag an / aus"]].map(([m,l])=>`<button type="button" class="chip" data-act="admTap" data-m="${m}" aria-pressed="${tap===m}">${l}</button>`).join("")}</div>${werk?`<p class="ac-hint cal-warn">${tap==="zu"?"Jetzt schaltet jedes Antippen einen Tag aus oder wieder ein.":"Jetzt macht jedes Antippen den Tag zum Spieltag – oder nimmt das zurück."} Danach wieder auf „Tag wählen“ stellen.</p>`:""}`;
   h+=`<div class="cal-g">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<span class="cal-wd">${w}</span>`).join("")}`;
   for(let i=0;i<lead;i++) h+=`<span></span>`;
   for(let n=1;n<=days;n++){
-    const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k];
-    if(!d||isClosed(k)){h+=`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
+    const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k], alt=k<key(today), fest=alt&&!!(d&&d.result&&d.result.done), wt=werk&&!fest;   // fest = vergangen und gespielt: lässt sich nicht schalten
+    if(!d||isClosed(k)){h+=adm&&d&&!fest?`<button class="cal-d ac-d ac-zu${alt?" ac-alt":""}" data-act="admDayTog" data-k="${k}" aria-label="${dateLabel(k)}: ausgeschaltet – sieht kein Spieler"><span class="cal-n">${n}</span></button>`:`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
     const o=t2Of(d), ps=d.hosts.length+(o?o.hosts.length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
     let dots="";for(let i=0;i<SEATS;i++)dots+=`<i class="${i<ps?"h":i<ps+gs?"g":""}"></i>`;
     const run=u>=7, done=eveDone(d), myr=roleOf(d,S.me)||sitztAnd(d,S.me), fut=k>=key(dates[0])||isLive(k,d), rah=done||!fut?"":(d.play||d.result)?" c-play":" c-plan";
     const my=(myr||(d.interest||[]).includes(S.me))?(u>=7?" my my-h":u>=3?" my my-g":" my my-w"):"";
-    h+=`<button class="cal-d${my}${run?" run":""}${isOff(d,S.me)?" nope":""}${u>=7?" c-go":u>=3?" c-warm":""}${rah}${k===sel?" sel":""}${k===key(today)?" today":""}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${dateLabel(k)}: ${u} von ${o?SEATS*2:SEATS} Plätzen belegt${rah===" c-play"?", Spieltag":rah?", in Planung":""}${done?", beendet":""}"><span class="cal-n">${n}</span><span class="cal-dots">${dots}</span>${d.interest.length?`<span class="cal-mk" title="${d.interest.length} vorgemerkt">${d.interest.length}</span>`:""}</button>`;
+    h+=`<button class="cal-d${my}${run?" run":""}${isOff(d,S.me)?" nope":""}${u>=7?" c-go":u>=3?" c-warm":""}${rah}${k===sel?" sel":""}${k===key(today)?" today":""}${wt?" ac-d ac-auf"+(alt?" ac-alt":""):""}" ${wt?`data-act="admDayTog" data-k="${k}"`:`data-day="${k}"`} aria-pressed="${k===sel}" aria-label="${dateLabel(k)}: ${u} von ${o?SEATS*2:SEATS} Plätzen belegt${rah===" c-play"?", Spieltag":rah?", in Planung":""}${done?", beendet":""}"><span class="cal-n">${n}</span><span class="cal-dots">${dots}</span>${d.interest.length?`<span class="cal-mk" title="${d.interest.length} vorgemerkt">${d.interest.length}</span>`:""}</button>`;
   }
-  h+=`</div><p class="cal-lg"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-o"></i>frei</span><span><i class="lg" style="background:var(--mark)"></i>vorgemerkt</span><span><i class="lg lg-my"></i>dein Abend</span><span><i class="lg lg-plan"></i>in Planung</span><span><i class="lg lg-play"></i>Spieltag</span></p></div>`;
+  h+=`</div><p class="cal-lg"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-o"></i>frei</span><span><i class="lg" style="background:var(--mark)"></i>vorgemerkt</span><span><i class="lg lg-my"></i>dein Abend</span><span><i class="lg lg-plan"></i>in Planung</span><span><i class="lg lg-play"></i>Spieltag</span>${adm?`<span><i class="lg" style="background:#E5283F"></i>zu – sieht keiner</span>`:""}</p>${mZu?`<p class="ac-hint cal-zu">Dieser Monat ist zu – kein Spieler sieht ihn.</p>`:""}${adm&&tap==="zu"?`<p class="ac-hint">Blasse Tage sind vorbei. Antippen schaltet sie aus – dann sind sie im Kalender weg.</p>`:""}${adm&&(tap==="zu"||mZu)?`<div style="text-align:right"><button class="adm-sm" data-act="admMonTog" data-m="${mk}">${mZu?"Monat öffnen":"Monat schließen"}</button></div>`:""}</div>`;
   return h;
 }
 // Ranglisten laufen pro Monat (Schlüssel "JJJJ-MM")
@@ -941,7 +998,7 @@ const APP_V=5;   // App-Version: muss mindestens so hoch sein wie m2r_app_min() 
    unsichtbar für Listen und fürs Speichern. Was für den ganzen Abend gilt (Uhrzeit, Warteliste, Vormerken, Off, Spieltag,
    Hinweise), reicht Tisch 2 an Tisch 1 weiter. */
 const bk=k=>String(k).slice(0,10), tno=k=>String(k).endsWith("#2")?2:1;
-const EVE=["start","wait","interest","off","remind","news","play","att","closed"];
+const EVE=["start","wait","interest","off","nein","einl","remind","news","play","att","closed"];
 function bindT2(t,b){
   Object.defineProperty(t,"_b",{value:b,enumerable:false,writable:true,configurable:true});
   EVE.forEach(f=>{delete t[f];Object.defineProperty(t,f,{get(){return this._b[f]},set(v){this._b[f]=v},enumerable:false,configurable:true})});
@@ -952,6 +1009,8 @@ const t2Of=b=>{const t=b&&b.t2;return t&&typeof t==="object"?(t._b===b?t:bindT2(
 function aliasT2(){Object.keys(S.days).forEach(k=>Object.defineProperty(S.days,k+"#2",{get(){return t2Of(S.days[k])||undefined},enumerable:false,configurable:true}))}
 const andT=d=>d?(d._b||t2Of(d)):null;   // der andere Tisch desselben Abends
 const tnoOf=d=>d&&d._b?2:1;
+// Tisch 2 heißt für alle „Wartelistentisch“ (dort sitzt, wer „evtl.“ tippt); Tisch 1 bleibt „Tisch 1“
+const tnm=n=>+n===2?"Wartelistentisch":"Tisch "+n, tan=(n,gross)=>(+n===2?(gross?"Am":"am")+" Wartelistentisch":(gross?"An":"an")+" Tisch "+n);
 const sitztAnd=(d,m)=>{const o=andT(d);if(!o)return null;const r=roleOf(o,m);return r&&r.r!=="wait"?r:null};   // sitzt (oder gibt) schon am anderen Tisch
 const usedAll=d=>used(d)+(t2Of(d)?used(t2Of(d)):0);
 const tKeys=K=>t2Of(S.days[K])?[K,K+"#2"]:[K];   // die Tische eines Abends
@@ -1030,7 +1089,7 @@ function myNews(){const a=[];Object.entries(S.days).forEach(([k,d])=>(d.news||[]
 function newsBox(){const a=myNews();if(!a.length)return "";
   return `<section class="panel newsbox"><div class="nw-h"><h3>Neu für dich</h3><button class="adm-sm" data-act="newsOk">OK, gelesen</button></div>${a.slice(0,6).map(n=>{const txt=`<b>${shortDay(n.k)}</b>${escH(n.x)}`;return isClosed(n.k)?`<div class="nw-row">${txt}</div>`:`<button type="button" class="nw-row" data-day="${n.k}">${txt}</button>`}).join("")}</section>`}
 let U0=null;
-function runCheck(){if(!U0)return;const b0=U0;U0=null;Object.keys(S.days).flatMap(tKeys).forEach(k=>{const d=S.days[k],b=b0[k],u=used(d),wo=andT(d)?`An Tisch ${tno(k)}: `:"";if(b==null||d.result||isClosed(k))return;if(b<7&&u>=7)newsAll(d,wo+"Jetzt sind 7 dabei.");else if(b>=7&&u<7)newsAll(d,wo+"Achtung: Es sind wieder weniger als 7 dabei.")})}
+function runCheck(){if(!U0)return;const b0=U0;U0=null;Object.keys(S.days).flatMap(tKeys).forEach(k=>{const d=S.days[k],b=b0[k],u=used(d),wo=andT(d)?`${tan(tno(k),1)}: `:"";if(b==null||d.result||isClosed(k))return;if(b<7&&u>=7)newsAll(d,wo+"Jetzt sind 7 dabei.");else if(b>=7&&u<7)newsAll(d,wo+"Achtung: Es sind wieder weniger als 7 dabei.")})}
 var UNDO=null, UNDO_ARM=0, ASK=null;
 function toast(x){if(UNDO&&UNDO_ARM&&Date.now()-UNDO_ARM<800){UNDO_ARM=0;return toastUndo(x)}const t=document.getElementById("toast");t.textContent=x;t.classList.remove("act");t.classList.add("show");clearTimeout(t._);t._=setTimeout(()=>t.classList.remove("show"),2600)}
 // Rückgängig: Stand vor der Aktion merken, die nächste Meldung bekommt 6 Sekunden lang den Knopf
@@ -1056,7 +1115,7 @@ function promote(k){
   }
   while(d.wait.length&&!startedDay(k,d)){
     const f=freeSeatList(d); if(!f.length) break;
-    const m=d.wait.shift(); solo(d).push({m,seat:f[0]}); news(d,m,`Du bist von der Warteliste nachgerückt: ${andT(d)?`Tisch ${tno(k)}, `:""}Platz ${f[0]+1}.`);
+    const m=d.wait.shift(); solo(d).push({m,seat:f[0]}); news(d,m,`Du bist von der Warteliste nachgerückt: ${andT(d)?`${tnm(tno(k))}, `:""}Platz ${f[0]+1}.`);
     log(`${nm(m)} ist automatisch von der Warteliste auf Platz ${f[0]+1} nachgerückt`);
   }
 }
@@ -1073,7 +1132,7 @@ function award(k){
   // Gastgeber: 10 Punkte, +5 wenn der eigene Gast wirklich da war (Gastgeber-Rangliste)
   d.hosts.forEach(h=>{st0(h.m);S.stats[h.m].hosted=(S.stats[h.m].hosted||0)+1});
   {const o=andT(d); if(!o||!active(o)||(o.result&&o.result.done)) d.wait.forEach(m=>{st0(m);S.stats[m].nights++})}   // Warteliste zählt einmal pro Abend, beim letzten Tisch
-  log(`${andT(d)?`Tisch ${tno(k)}: `:""}Turnier beendet – Sieger ${nm(order[n-1])}. Punkte für ${Math.min(n,10)} Spieler und ${d.hosts.length} Gastgeber gutgeschrieben`);
+  log(`${andT(d)?`${tnm(tno(k))}: `:""}Turnier beendet – Sieger ${nm(order[n-1])}. Punkte für ${Math.min(n,10)} Spieler und ${d.hosts.length} Gastgeber gutgeschrieben`);
 }
 // Anwesenheits-Bonus: 1 Punkt fürs Dabeisein
 const bonusFor=a=>(a&&a.in)?BONUS_MAX:0;
@@ -1150,7 +1209,7 @@ function tableSVG(d){
   if(openForm==="seat"&&pick.mine!=null) seats[pick.mine]={pick:"h"};
   if(picking){if(pick.mine!=null)seats[pick.mine]={pick:"h"};if(pick.guest!=null)seats[pick.guest]={pick:"g"}}
   let s=`<svg viewBox="-10 -4 380 250" onclick="" role="img" aria-label="Tisch mit ${used(d)} von ${SEATS} Plätzen belegt${hasDealer(d)?", Geber "+no(d.dealer):""}"><defs><linearGradient id="rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A36"/><stop offset=".45" stop-color="#6B4027"/><stop offset=".75" stop-color="#7A5A48"/><stop offset="1" stop-color="#4A2E1C"/></linearGradient><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="plankG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5232"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#3f2716"/></linearGradient><filter id="burn" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1" stdDeviation=".3" flood-color="#3a200c"/><feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#FFBE64" flood-opacity=".55"/></filter><linearGradient id="flipG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#1a1a1a"/><stop offset=".5" stop-color="#121212"/><stop offset="1" stop-color="#202020"/></linearGradient></defs>`;
-  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-14}" fill="var(--rim)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-19}" ry="${ry-19}" fill="none" stroke="${used(d)>=7?"#3BEA62":used(d)>=3?"#FFAA2E":"var(--ringled)"}" stroke-width="3" opacity=".95"${used(d)>=3?' filter="url(#gl)"':""}/>`;
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-14}" fill="var(--rim)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-19}" ry="${ry-19}" fill="none" stroke="${d._b?(used(d)?"#3B8CFF":"var(--ringled)"):used(d)>=7?"#3BEA62":used(d)>=3?"#FFAA2E":"var(--ringled)"}" stroke-width="3" opacity=".95"${(d._b?used(d)>=1:used(d)>=3)?' filter="url(#gl)"':""}/>`;
   s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx-24}" ry="${ry-24}" fill="var(--cloth)"/><rect x="${cx-84}" y="${cy-38}" width="168" height="76" rx="38" fill="none" stroke="var(--ringled)" stroke-width="2" opacity=".35"/>`;
   s+=dealerSVG(cx,cy,ry,hasDealer(d)?d.dealer:null,used(d));
   // feste Platznummern 1–10 dezent am Tischrand (der Geberstuhl hat keine)
@@ -1166,7 +1225,7 @@ function tableSVG(d){
     if(free) s+=`<g class="seat seat-f"${tap}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/><circle class="halo" cx="${x}" cy="${y}" r="23" fill="var(--stop)"/><circle class="fcore" cx="${x}" cy="${y}" r="17" fill="var(--stop)"/>${(picking||canSeat)&&!st?`<circle cx="${x}" cy="${y}" r="20.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>`:""}<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--stop-ink)">frei</text></g>`;
     else if(st.pick){const hh=st.pick==="h";s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${tap}><circle class="pickglow" cx="${x}" cy="${y}" r="24" fill="${hh?"var(--host)":"var(--guest)"}" opacity=".45" filter="url(#pg)"/>${chipSVG(x,y,hh?"var(--host)":"var(--guest)",hh?"var(--host-ink)":"var(--guest-ink)",hh?"Du":"+1")}</g>`}
     else if(st.res) s+=`<g class="seat seat-g" opacity=".8" data-seatx="${i}" style="cursor:pointer">${chipSVG(x,y,"var(--guest)","var(--guest-ink)","+1")}</g>`;
-    else{const hh=st.k==="h",pp=st.k==="p",ge=st.k==="g"&&st.h&&(st.h.m===S.me||(ME&&ME.admin))&&!startedDay(S.sel,d);s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${ge?` data-gedit="${i}" data-hm="${st.h.m}" role="button" style="cursor:pointer"`:` data-seatx="${i}" style="cursor:pointer"`}${out.includes(st.m)?` opacity=".35"`:""}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/>${chipSVG(x,y,hh?"var(--host)":"var(--guest)",hh?"var(--host-ink)":"var(--guest-ink)",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me})}</g>`}
+    else{const hh=st.k==="h",pp=st.k==="p",ge=st.k==="g"&&st.h&&(st.h.m===S.me||(ME&&ME.admin))&&!startedDay(S.sel,d);s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${ge?` data-gedit="${i}" data-hm="${st.h.m}" role="button" style="cursor:pointer"`:` data-seatx="${i}" style="cursor:pointer"`}${out.includes(st.m)?` opacity=".35"`:""}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/>${d._b?chipSVG(x,y,"var(--mark)","#fff","",{me:st.m===S.me}):chipSVG(x,y,hh?"var(--host)":"var(--guest)",hh?"var(--host-ink)":"var(--guest-ink)",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me})}</g>`}
   });
   return s+"</svg>";
 }
@@ -1224,7 +1283,7 @@ function dealerCheck(v,d){
   const g=byGeber(+v);
   if(g==null) return {ok:false,msg:"Keine gültige Kartengeber-Nummer (901–930)"};
   if(players(d).includes(g)) return {ok:false,msg:`${no(g)} ${nm(g)} sitzt schon als Spieler am Tisch`};
-  {const o=andT(d);if(o&&(players(o).includes(g)||(hasDealer(o)&&o.dealer===g))) return {ok:false,msg:`${no(g)} ${nm(g)} ist an diesem Abend schon an Tisch ${tnoOf(o)}`}}
+  {const o=andT(d);if(o&&(players(o).includes(g)||(hasDealer(o)&&o.dealer===g))) return {ok:false,msg:`${no(g)} ${nm(g)} ist an diesem Abend schon ${tan(tnoOf(o))}`}}
   return {ok:true,g,msg:`${no(g)} ${nm(g)}`};
 }
 
@@ -1317,36 +1376,9 @@ function ovSheet(){
   if(OV_M==null||!(ME&&ME.admin)) return "";
   const m=OV_M, nr=m+1, x=(ADMIN||[]).find(y=>y.nr===nr), g=myGames(m);
   const lab=(d)=>{const r=roleOf(d,m);return r?({host:"ICH +1",guest:"+1",player:"ICH",dealer:"Kartengeber",wait:"Warteliste"}[r.r]||""):(d.interest||[]).includes(m)?"vorgemerkt":""};
-  return `<div class="ov-sheet" data-act="ovClose"><div class="ov-box" onclick="event.stopPropagation()"><div class="ov-h"><b>${String(nr).padStart(3,"0")}${nm(m)!==String(nr).padStart(3,"0")?" "+escH(nm(m)):""} <span class="tf-l" style="margin-left:6px">Angemeldet</span></b><button class="ov-x" data-act="ovClose" aria-label="Schließen">×</button></div>
+  return `<div class="ov-sheet" data-act="ovClose"><div class="ov-box"><div class="ov-h"><b>${String(nr).padStart(3,"0")}${nm(m)!==String(nr).padStart(3,"0")?" "+escH(nm(m)):""} <span class="tf-l" style="margin-left:6px">Angemeldet</span></b><button class="ov-x" data-act="ovClose" aria-label="Schließen">×</button></div>
   ${g.length?g.map(z=>`<button class="ov-g" data-day="${z.k}" data-goto="1">${bdDay(z.k)} · ${z.d.start} Uhr · <b class="${(r=>r==="ICH +1"?"ov-t":r==="ICH"?"ov-d":"")(lab(z.d))}">${lab(z.d)}</b></button>`).join(""):`<p class="empty" style="margin:0">Zurzeit nirgends angemeldet.</p>`}
   ${x?`<div style="margin-top:10px;border-top:1px solid rgba(243,227,195,.35);padding-top:2px">${admRow(x)}</div>`:""}</div></div>`;
-}
-function adminActivity(){
-  const nt=m=>{const nr=String(m+1).padStart(3,"0"), n=nm(m);return n===nr?nr:`${nr} ${escH(n)}`};
-  const nn=m=>m>=0?`<button class="wt-m" data-act="ovMember" data-m="${m}">${nt(m)}</button>`:escH(nm(m));
-  const L=a=>a.map(nn).join(", ");
-  const chip=c=>`<i class="wt-chip" style="--c:${c}"></i>`;
-  let out="";
-  dates.flatMap(dt=>S.days[key(dt)]?tKeys(key(dt)):[]).forEach(k=>{const d=S.days[k], t2=tno(k)===2; if(!d||isClosed(k)||(d.result&&d.result.done)) return;   // bei zwei Tischen: eine Tafel je Tisch
-    const V=d.votes||{}, vh=[],vo=[]; Object.keys(V).forEach(m=>{if(V[m]==="h")vh.push(+m);else if(V[m]==="o")vo.push(+m)});
-    const hosts=d.hosts||[], solo_=(d.players||[]).map(p=>p.m), inter=t2?[]:d.interest||[], wait=t2?[]:d.wait||[], dq=dreqSorted(d).map(x=>x.m);   // Vormerken und Warteliste gelten für den Abend: stehen bei Tisch 1
-    if(!hosts.length&&!solo_.length&&!inter.length&&!wait.length&&!dq.length&&!hasDealer(d)&&!Object.keys(V).length) return;
-    const u0=used(d), dot=u0>=SEATS?"":`<span class="bd-live"><span class="lv-dot ${u0>=7?"lv-g":u0>=3?"lv-o":"lv-r"}"></span></span>`;
-    const c=voteCount(d), pc=(x,n)=>n?Math.round(x/n*100)+"%":"–";
-    const row=(ic,lab,val,n)=>`<tr><th>${ic}${lab?`<span>${lab}</span>`:""}</th><td class="wt-n">${n||0}</td><td>${val||'<span class="wt-none">–</span>'}</td></tr>`;
-    const hostN=hosts.reduce((a,h)=>a+1+((h.guests||[]).length||(h.gseat!=null?1:0)),0);
-    const cand=[...new Set([...(hasDealer(d)?[d.dealer]:[]),...dq])];
-    const reqBtns=cand.map(m=>{const p=ACT_PICK===k+":"+m, ok=hasDealer(d)&&d.dealer===m;return `<button class="wt-req${ok?" ok":p?" on":""}" data-act="actGeber" data-k="${k}" data-m="${m}">${nt(m)}${p&&!ok?" · bestätigen?":""}</button>`}).join(" ");
-    out+=`<table class="wtab"><caption><div class="wt-cap">${dot}<span class="bd-num${u0>=SEATS?" bd-full":""}"><b class="lv-n">${bdDay(k)} <span class="bd-tm">${d.start} Uhr</span></b></span>${vtBadge(d)}<small>${andT(d)?`Tisch ${tno(k)} · `:""}${u0} / ${SEATS}</small></div></caption><tbody>
-      ${row(chip("#2BD94F")+'<b class="wt-p1">+1</b>',"",hosts.map(h=>`${nn(h.m)}${(h.guests||[]).length?" + "+L(h.guests):h.gseat!=null?" +1 offen":""}`).join(", "),hostN)}
-      ${row(chip("#FFAA2E"),"",L(solo_),solo_.length)}
-      ${t2?"":row('<i class="wt-star">★</i>',"vorgemerkt",L(inter),inter.length)}
-      ${t2?"":row('<i class="wt-wait">⏳</i>',"Warteliste",L(wait),wait.length)}
-      ${row('<i class="wt-geber">Geber</i>',"",reqBtns,cand.length)}
-      <tr><th><span>Spiel</span></th><td class="wt-n"></td><td>${VARIANTS[d.variant===1?1:0]}${d.tlock?" · steht fest":""}</td></tr>
-      ${d.tlock?row("✔","Spiel fest",VARIANTS[d.variant]):""}
-    </tbody></table>`});
-  return `<section class="panel act-admin"><details class="adm-x" data-sec="act"${ADM_OPEN.act?" open":""}><summary><h3>Überblick</h3><span class="adm-arr" aria-hidden="true">⌄</span></summary><div class="adm-b">${out||`<p class="empty" style="margin:0">Noch keine Aktivitäten.</p>`}</div></details></section>`;
 }
 function viewKalender(){
   if(isClosed(S.sel)){const f=dates.find(dt=>!isClosed(key(dt)));if(f)S.sel=key(f)}
@@ -1360,10 +1392,17 @@ function viewKalender(){
   tks.forEach((k,ti)=>{h+=tischAn(k,k===akt,()=>tischTeil(k,ti,tks.length>1))});
   h+=`<section class="panel cdbar"><span class="cd-lbl">Start in</span><span class="cd hd-cd" id="cd" data-t="${startTs(K,B)}" data-done="${eveDone(B)?1:0}" role="timer"><span class="cd-v" id="cdv">–</span></span><button type="button" class="offbtn" data-act="dayOff" title="An diesem Tag kann ich nicht">Off</button></section>`;
   h+=monthCal(K);
-  if(ME&&ME.admin) h+=adminActivity();
   tks.forEach(k=>{if(ME&&ME.admin&&DCH_OPEN===k) h+=adminDealerPanel(S.days[k],k)});
   h+=admTisch();
   return h;
+}
+// Vorstand: wer sitzt wo – Nummer, Spitzname und der eingetragene Name; ein +1 ohne Nummer heißt einfach „Gast“
+let TN_ON=false;
+function tischNamen(d){
+  const L=seatMap(d).map((o,i)=>o?{o,i}:null).filter(Boolean); if(!L.length) return `<p class="tnl-leer">Noch sitzt niemand an diesem Tisch.</p>`;
+  return `<div class="tnl">${L.map(({o,i})=>{const gast=isNewG(o.m), x=!gast&&ADMIN?ADMIN.find(a=>a.nr===o.m+1):null, nr=gast?"":no(o.m).slice(1);
+    const nick=gast?(isListG(o.m)?nm(o.m):"Gast"):x?(x.nickname&&x.nickname!==nr?x.nickname:""):(nm(o.m)!==nr?nm(o.m):""), real=x&&x.real_name?x.real_name:"", zu=o.w==="g"?`+1 von ${no(o.h.m).slice(1)}`:"";
+    return `<div class="tnl-r"><span class="tnl-p">${i+1}</span><span class="tnl-n">${nr?`<b>${nr}</b> `:""}${escH(nick)}${real||zu?`<small>${escH([real,zu].filter(Boolean).join(" · "))}</small>`:""}</span></div>`}).join("")}</div>`;
 }
 // Rendert einen Tisch so, als wäre er der gewählte Tag. Offene Formulare zeigt nur der zuletzt angetippte Tisch.
 function tischAn(k,aktiv,fn){const s=S.sel,o=openForm,p=pick;S.sel=k;if(!aktiv){openForm=null;pick={mine:null,guest:null}}try{return fn()}finally{S.sel=s;if(!aktiv){openForm=o;pick=p}}}
@@ -1375,23 +1414,24 @@ function tischTeil(k,ti,two){
     // die Kopfzeile gilt für den ganzen Abend; „Absagen“ gehört zu dem Tisch, an dem man sitzt
     const kH=an&&!mine?bk(k)+"#2":k, dH=S.days[kH], mH=kH===k?mine:an, o=two?andT(d):null, tn=tableNeon(k,o&&d.result&&d.result.done&&active(o)&&!(o.result&&o.result.done)?o:d), tk=two?` data-tk="${kH}"`:"";
     h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${tn?`<div class="tn-kopf">${tn}</div>`:""}${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${ME&&ME.admin&&(d.off||[]).length?`<p class="offlist">Off: ${d.off.map(m=>pName(m)).join(", ")}</p>`:""}`;
-  }else h+=`<section class="panel ev2${used(d)>=7?" go":used(d)>=3?" warm":""}" data-tk="${k}">`;
-  if(two) h+=`<p class="tb-t"><b>Tisch ${ti+1}</b><span>${used(d)} von ${SEATS}</span></p>`;
+  }else h+=`<section class="panel ev2${used(d)?" blau":""}" data-tk="${k}">`;
+  const adm=!!(ME&&ME.admin&&ADMIN), tnSw=adm?`<button type="button" class="chip ar-eye tn-sw" data-act="tnNames" aria-pressed="${TN_ON}" aria-label="Namen am Tisch zeigen"><b class="ar-sw${TN_ON?" y":""}"><i></i></b>${TN_ON?"ON":"OFF"}</button>`:"";   // Vorstand: Namen am Tisch ein- und ausblenden
+  if(two) h+=`<p class="tb-t"><b>${tnm(ti+1)}</b><span>${used(d)} von ${SEATS}${tnSw}</span></p>`;
   if(active(d)){
     h+=`<div class="tablewrap hoch">${tableSVG(d)}</div>`;
-    h+=`<div class="count" style="margin-bottom:6px;font-size:13px"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-f"></i>Frei</span></div>`;
+    h+=`<div class="count" style="margin-bottom:6px;font-size:13px">${ti===1?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
     if(hasDealer(d)&&(isGeber(S.me)||(ME&&ME.admin))) h+=`<p class="dealerline">Kartengeber: <b>${no(d.dealer)} ${nm(d.dealer)}</b></p>`;
     h+=seatSheet(d)+moveSheet(d,k);
     const wc=`<div class="waitcount" aria-label="${d.wait.length} auf der Warteliste"><span>Warteliste</span><b>${d.wait.length}</b></div>`;
     const smallCancel=mine&&mine.r!=="wait"&&!startedDay(k,d)&&!(locked&&locked.done);
   }else{
-    h+=`<div class="tablewrap hoch">${tableSVG(d)}</div><div class="count" style="margin-bottom:6px;font-size:13px"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-f"></i>Frei</span></div>`;
+    h+=`<div class="tablewrap hoch">${tableSVG(d)}</div><div class="count" style="margin-bottom:6px;font-size:13px">${ti===1?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
     h+=seatSheet(d)+moveSheet(d,k);
   }
   h+=`<div class="actions">`;
   const started=startedDay(k,d);
   if(locked&&locked.done){ /* Turnier beendet */ }
-  else if(an&&!mine){h+=`<p class="empty" style="margin:0">Du ${an.r==="dealer"?"gibst die Karten":"sitzt"} an Tisch ${2-ti}.</p>`}
+  else if(an&&!mine){h+=`<p class="empty" style="margin:0">Du ${an.r==="dealer"?"gibst die Karten":"sitzt"} ${tan(2-ti)}.</p>`}
   else if(ti>0&&mine&&mine.r==="wait"){ /* die Warteliste steht schon bei Tisch 1 */ }
   else if(started){
     if(!active(d)) h+=`<p class="empty">An diesem Abend läuft kein Turnier.</p>`;
@@ -1405,7 +1445,7 @@ function tischTeil(k,ti,two){
     if(GE_OPEN&&GE_OPEN.k===k) h+=`<div class="ge-row"><input id="myguest" class="search" inputmode="numeric" placeholder="+1 Nr." aria-label="Nummer von deinem +1"><button class="btn btn-guest" data-act="addGuest" data-hm="${GE_OPEN.hm}">Speichern</button></div><p class="hc-hint" id="myguestname" style="margin:4px 0 0"></p>`;
     if(mine.r==="wait"||!active(d)) h+=`<button class="btn btn-stop" data-act="leave">${mine.r==="wait"?"Austragen":"Absagen"}</button>`;
   }else{
-    if(openForm!=="seat"&&openForm!=="host") h+=freeSeatList(d).length?"":`<p class="empty" style="margin:0">${frei2?`Dieser Tisch ist voll – an Tisch ${2-ti} ist noch Platz.`:"Alle Plätze sind belegt."}</p>`;
+    if(openForm!=="seat"&&openForm!=="host") h+=freeSeatList(d).length?"":`<p class="empty" style="margin:0">${frei2?`Dieser Tisch ist voll – ${tan(2-ti)} ist noch Platz.`:"Alle Plätze sind belegt."}</p>`;
     if(active(d)&&!freeSeatList(d).length&&!frei2&&ti===0) h+=`<button class="btn btn-main" data-act="wait">Auf die Warteliste eintragen</button>`;
 
   }
@@ -1429,7 +1469,7 @@ const rankList=(mon=curMon)=>{const P=MP(mon);return Object.keys(P).map(Number).
 const prankList=(mon=curMon)=>{const P=MPP(mon);return Object.keys(P).map(Number).sort((a,b)=>P[b]-P[a]||(S.stats[b]?.hosted||0)-(S.stats[a]?.hosted||0))};
 const PRIZE_PLACES=10;
 const fill10=a=>Array.from({length:PRIZE_PLACES},(_,i)=>(a&&a[i])||"");
-const DEF_PRIZES=["Pokerkoffer 500 Clay-Chips im Alukoffer","Restaurant-Gutschein 50 €","Premium-Whisky 12 Jahre","Profi-Pokerkarten Plastik (2 Decks)","Kino für 2 inkl. Snacks","Dealer-Button Metall mit Gravur","Card Guard aus Metall","Pokerbuch Profi-Strategie","Elektrischer Kartenmischer","Poker-Kappe mit Logo"];
+const DEF_PRIZES=["100 € Gutschein oder JBL Flip 7 Bluetooth-Box","90 € Gutschein oder Pokerkoffer mit 1000 Chips","80 € Gutschein oder Pokermatte 180 x 90 cm","70 € Gutschein oder Victorinox Taschenmesser Swiss Champ","60 € Gutschein oder Sony Kopfhörer WH-CH720N","50 € Gutschein oder Alu-Pokerkoffer mit 500 Chips","40 € Gutschein oder JBL Go 5 Bluetooth-Box","30 € Gutschein oder Anker Powerbank 10000 mAh","20 € Gutschein oder Emsa Thermobecher 0,5 l","10 € Gutschein oder Bicycle Pokerkarten 2er-Pack"];   // Vorschlag: Wert fällt von 100 € auf 10 €; jeder wählt Gutschein oder Sachprämie
 const prizesOf=mon=>{const p=S.prizes[mon]||{};const has=Array.isArray(p.s)&&p.s.some(Boolean);return {s:fill10(has?p.s:[]),p:fill10(p.p)}};
 // eigene kleine Bilder zu den Preisen (selbst gezeichnet)
 const PRZ_ART={
@@ -1443,9 +1483,17 @@ const PRZ_ART={
  buch:`<path d="M10 16h20a4 4 0 0 1 4 4v34a3 3 0 0 0-3-3H10z" fill="#1F6FE0" stroke="#0F3F8A" stroke-width="2"/><path d="M54 16H38a4 4 0 0 0-4 4v34a3 3 0 0 1 3-3h17z" fill="#2C7EF0" stroke="#0F3F8A" stroke-width="2"/><text x="20" y="38" font-size="12" fill="#fff" text-anchor="middle">♣</text>`,
  mischer:`<rect x="8" y="30" width="48" height="22" rx="5" fill="#2B2B2F" stroke="#777" stroke-width="2"/><rect x="14" y="18" width="14" height="14" rx="2" fill="#fff" stroke="#999"/><rect x="36" y="18" width="14" height="14" rx="2" fill="#fff" stroke="#999"/><circle cx="32" cy="42" r="4" fill="#3BEA62"/>`,
  kappe:`<path d="M12 40a20 20 0 0 1 40 0z" fill="#C8102E" stroke="#7A0A1C" stroke-width="2"/><path d="M40 40h18a4 4 0 0 1-4 5H40z" fill="#7A0A1C"/><text x="31" y="35" font-size="12" fill="#fff" text-anchor="middle">♠</text>`,
+ box:`<rect x="8" y="22" width="48" height="24" rx="12" fill="#1F6FE0" stroke="#0E3F8A" stroke-width="2"/><circle cx="23" cy="34" r="7" fill="#0E2A55" stroke="#9CC3FF" stroke-width="1.5"/><circle cx="42" cy="34" r="5" fill="#0E2A55" stroke="#9CC3FF" stroke-width="1.5"/>`,
+ hoerer:`<path d="M14 40v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#C9CED6" stroke-width="4"/><rect x="9" y="36" width="11" height="18" rx="5" fill="#2B2B2F" stroke="#888" stroke-width="2"/><rect x="44" y="36" width="11" height="18" rx="5" fill="#2B2B2F" stroke="#888" stroke-width="2"/>`,
+ akku:`<rect x="17" y="12" width="30" height="44" rx="6" fill="#2B2B2F" stroke="#888" stroke-width="2"/><path d="M34 21l-8 14h6l-2 12 8-15h-6z" fill="#F2C14E"/>`,
+ becher:`<path d="M20 21h24l-3 34H23z" fill="#2E5FA8" stroke="#16335F" stroke-width="2"/><rect x="18" y="14" width="28" height="8" rx="3" fill="#C9CED6" stroke="#888"/><rect x="24" y="31" width="16" height="10" rx="2" fill="#16335F" opacity=".6"/>`,
+ messer:`<path d="M18 36l22-19 4 4-13 15z" fill="#D9DEE5" stroke="#8A9099" stroke-width="1.5"/><rect x="10" y="34" width="44" height="14" rx="7" fill="#C8102E" stroke="#7A0A1C" stroke-width="2"/><path d="M29 41h6M32 38v6" stroke="#fff" stroke-width="2.4"/>`,
+ matte:`<rect x="6" y="20" width="52" height="28" rx="14" fill="#141416" stroke="#D9A954" stroke-width="2.5"/><rect x="18" y="28" width="28" height="12" rx="6" fill="none" stroke="#D9A954" stroke-width="1.2" opacity=".7"/><text x="32" y="38" font-size="9" fill="#D9A954" text-anchor="middle">♠</text>`,
  geschenk:`<rect x="12" y="26" width="40" height="28" rx="3" fill="#C8102E"/><rect x="10" y="20" width="44" height="9" rx="2" fill="#E0324A"/><rect x="29" y="20" width="6" height="34" fill="#F2C14E"/><path d="M32 20c-6-10-16-6-10 0M32 20c6-10 16-6 10 0" stroke="#F2C14E" stroke-width="3" fill="none"/>`
 };
-const przKind=t=>{t=(t||"").toLowerCase();return /koffer|chips/.test(t)?"koffer":/restaurant|essen|dinner|grill/.test(t)?"essen":/whisky|wein|flasche|gin|rum|sekt|champ/.test(t)?"whisky":/karten(?!misch)|deck/.test(t)?"karten":/kino|popcorn|film/.test(t)?"kino":/button/.test(t)?"button":/guard|kartenschutz/.test(t)?"guard":/buch/.test(t)?"buch":/misch/.test(t)?"mischer":/kappe|cap|mütze/.test(t)?"kappe":"geschenk"};
+const przKind=t=>{t=(t||"").toLowerCase();return /koffer|chips/.test(t)?"koffer":/matte/.test(t)?"matte":/lautsprecher|bluetooth-box/.test(t)?"box":/kopfhörer|headset/.test(t)?"hoerer":/powerbank|akku/.test(t)?"akku":/becher|thermo/.test(t)?"becher":/messer|multitool/.test(t)?"messer":/restaurant|essen|dinner|grill/.test(t)?"essen":/whisky|wein|flasche|gin|rum|sekt|champ/.test(t)?"whisky":/karten(?!misch)|deck/.test(t)?"karten":/kino|popcorn|film/.test(t)?"kino":/button/.test(t)?"button":/guard|kartenschutz/.test(t)?"guard":/buch/.test(t)?"buch":/misch/.test(t)?"mischer":/kappe|cap|mütze/.test(t)?"kappe":"geschenk"};
+// Prämie mit Wahl („… Gutschein oder …“): vorn der Gutschein, hinten die Sachprämie
+const przTeile=x=>{x=String(x||"");const i=x.indexOf(" oder ");return i>0?[x.slice(0,i),x.slice(i+6)]:[x,""]};
 const przSVG=(t,c="")=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true">${PRZ_ART[przKind(t)]}</svg>`;
 let rankTab="spieler", rankMon=curMon;
 const escH=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1477,7 +1525,7 @@ const BAR_BG=(()=>{
   s+=`<rect x="0" y="${H-4}" width="${W}" height="4" fill="#FF2D4A"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 })();
-const PRZ_IDEAS=["z. B. Pokerkoffer 500 Clay-Chips im Alukoffer","z. B. Restaurant-Gutschein 50 €","z. B. Premium-Whisky 12 Jahre","z. B. Profi-Pokerkarten Plastik (2 Decks)","z. B. Kino für 2 inkl. Snacks","z. B. Dealer-Button Metall mit Gravur","z. B. Card Guard aus Metall","z. B. Pokerbuch Profi-Strategie","z. B. Elektrischer Kartenmischer","z. B. Poker-Kappe mit Logo"];
+const PRZ_IDEAS=DEF_PRIZES.map(x=>"z. B. "+x);
 function scoreCard(){
   const m=S.me, list=rankList(), pos=list.indexOf(m), pts=MP(curMon)[m]||0;
   return `<section class="pcard" aria-label="Deine Punkte: ${pts}, ${pos>=0?"Platz "+(pos+1):"noch kein Platz"} in der Rangliste">
@@ -1495,7 +1543,7 @@ function viewRang(){
   h+=list.length?list.slice(0,10).map(row).join(""):`<p class="empty" style="margin:12px 0 0">Noch keine Punkte im ${monLabel(mon)}.</p>`;
   if(myPos>=10) h+=`<div class="rk-gap">⋯</div>`+row(S.me,myPos);
   h+=`${past?`<p class="rk-foot">Endstand ${monLabel(mon)}</p>`:""}</section>`;
-  if(pr.some(Boolean)) h+=`<section class="panel pz-panel"><div class="rk-head"><h3 style="margin:0">🎁 Sachprämien</h3><span class="hc-date">${monLabel(mon)}</span></div><div class="pz-grid">${pr.map((x,i)=>x?`<div class="pz-card${i<3?" pz-top pz-"+(i+1):""}">${przSVG(x,"pz-art")}<span class="pz-place">${i<3?medal[i]:i+1+"."}</span><b>${escH(x)}</b></div>`:"").join("")}</div></section>`;
+  if(pr.some(Boolean)) h+=`<section class="panel pz-panel"><div class="rk-head"><h3 style="margin:0">🎁 Sachprämien</h3><span class="hc-date">${monLabel(mon)}</span></div><div class="pz-grid">${pr.map((x,i)=>x?`<div class="pz-card${i<3?" pz-top pz-"+(i+1):""}">${przSVG(przTeile(x)[1]||x,"pz-art")}<span class="pz-place">${i<3?medal[i]:i+1+"."}</span><b>${escH(przTeile(x)[0])}${przTeile(x)[1]?`<small>oder ${escH(przTeile(x)[1])}</small>`:""}</b></div>`:"").join("")}</div></section>`;
   else if(!past) h+=`<section class="panel pz-panel"><div class="rk-head"><h3 style="margin:0">🎁 Sachprämien</h3><span class="hc-date">${monLabel(mon)}</span></div><p class="empty" style="margin:10px 0 0">Die Sachprämien für ${monLabel(mon)} trägt der Vorstand noch ein.</p></section>`;
   h+=`<details class="panel rules"><summary>♣ So gibt es Punkte</summary><div class="rk-rules">${PLACE_PTS.map((p,i)=>`<span><small>${i+1}.</small><b>${p}</b></span>`).join("")}</div><p class="rk-note">Plus <b>1 Punkt</b> fürs Dabeisein – auch im Wartebereich bei Super Nintendo, PlayStation, VR-Brille oder Gesellschaftsspielen.</p></details>`;
   if(admin&&!past) h+=`<details class="panel rules"><summary>🎁 Sachprämien eintragen</summary><div class="hc-body" style="padding:0 0 12px">${pr.map((x,i)=>`<label class="prz-row"><span>${i+1}.</span><input class="search" id="prz${i}" placeholder="${PRZ_IDEAS[i]}" value="${escH(x)}" maxlength="60"></label>`).join("")}<button type="button" class="btn btn-line" data-act="przFill">Beispiele einsetzen</button><button class="btn btn-brass" data-act="savePrizes" data-pl="0">Sachprämien speichern</button></div></details>`;
@@ -1631,32 +1679,17 @@ function pickShow(){
     .sort((a,b)=>(rq.has(b.nr-1)-rq.has(a.nr-1))||a.nr-b.nr);
   const item=x=>{const m=x.nr-1,nick=x.nickname?escH(x.nickname):"",real=x.real_name&&!ADM_HIDE?escH(x.real_name):"",w=rq.has(m);   // echte Namen nur, wenn der Schalter „Namen“ in den Listen auf ON steht
     return `<button type="button" class="pk-i${w?" w":""}" ${seat?`data-act="admSeatAdd" data-k="${P.k}" data-s="${P.s}" data-m="${m}"`:`data-act="admDayDealer" data-k="${P.k}" data-nr="${x.nr}"`}><b>${N3(x)}</b>${PICK_NAMES?`<span>${nick||real}${nick&&real?`<small>${real}</small>`:""}</span>`:""}${w?`<em>${seat?"Warteliste":"möchte geben"}</em>`:""}</button>`};
-  askShow(`<div class="pk-h"><p>${seat?`Platz ${P.s+1} – wen setzen?`:"Kartengeber wählen"}<small>${bdDay(P.k)}</small></p><button type="button" class="chip ar-eye" data-act="pickNames" aria-pressed="${PICK_NAMES}">Namen<b class="ar-sw${PICK_NAMES?" y":""}"><i></i></b>${PICK_NAMES?"ON":"OFF"}</button></div>
+  askShow(`<div class="pk-h"><p>${seat?`Platz ${P.s+1} – wen setzen?`:"Kartengeber wählen"}<small>${bdDay(P.k)}</small></p><button type="button" class="chip ar-eye" data-act="pickNames" aria-pressed="${PICK_NAMES}" aria-label="Namen zeigen"><b class="ar-sw${PICK_NAMES?" y":""}"><i></i></b>${PICK_NAMES?"ON":"OFF"}</button></div>
   <div class="pk-l${PICK_NAMES?"":" nr"}">${list.map(item).join("")||`<p class="empty">Niemand zur Auswahl.</p>`}</div>
   <button type="button" class="btn btn-line pk-x" data-ask="no">Schließen</button>`);
 }
-let ADM_CAL=null, ADM_TAP="zu";
+let ADM_TAP="wahl";   // was ein Tipp im Kalender für den Vorstand heißt: „wahl“ = Tag wählen, „zu“ = Tag auf/zu, „play“ = Spieltag an/aus
 function setPlay(k,on){const d=S.days[k];if(!d)return;
   if(on){d.play=true;newsAll(d,"Der Vorstand hat diesen Tag als Spieltag angesetzt.")}else delete d.play;
   log(`${dateLabel(k)}: ${on?"als Spieltag angesetzt":"kein Spieltag mehr"} (Vorstand)`);
   toast(on?`${dateLabel(k)} ist Spieltag – blinkt grün`:`${dateLabel(k)}: kein Spieltag mehr`)}
-function admCal(){
-  const m0=new Date(today.getFullYear(),today.getMonth(),1), mx=new Date(today.getFullYear(),today.getMonth()+2,1);
-  if(!ADM_CAL||ADM_CAL<m0||ADM_CAL>mx) ADM_CAL=m0;
-  const y=ADM_CAL.getFullYear(), mo=ADM_CAL.getMonth(), mk=`${y}-${pad(mo+1)}`, mClosed=!!S.closed.months[mk];
-  const days=new Date(y,mo+1,0).getDate(), lead=(new Date(y,mo,1).getDay()+6)%7;
-  let g=["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<span class="cal-wd">${w}</span>`).join("");
-  for(let i=0;i<lead;i++) g+=`<span></span>`;
-  for(let n=1;n<=days;n++){const k=`${mk}-${pad(n)}`, d=S.days[k], alt=k<key(today), cl=isClosed(k);
-    const past=!d||(alt&&!!(d.result&&d.result.done));   // vergangene Tage lassen sich aus- und einschalten, solange an ihnen nicht gespielt wurde
-    g+=past?`<span class="cal-d off"><span class="cal-n">${n}</span></span>`:`<button class="cal-d ac-d ${cl?"ac-zu":"ac-auf"}${cl||alt?"":d.play?" c-play":" c-plan"}${alt?" ac-alt":""}" data-act="admDayTog" data-k="${k}"${alt?` aria-label="${dateLabel(k)}, vergangener Tag, ${cl?"ausgeschaltet":"sichtbar"}"`:""}><span class="cal-n">${n}</span></button>`}
-  return admSec("acal","Tisch &amp; Spiele",mClosed?"Monat zu":"",`<div class="cal-h"><button class="cal-nav" data-act="admCalNav" data-d="-1" ${ADM_CAL<=m0?"disabled":""} aria-label="Voriger Monat">‹</button><b>${MONL[mo]} ${y}</b><button class="cal-nav" data-act="admCalNav" data-d="1" ${ADM_CAL>=mx?"disabled":""} aria-label="Nächster Monat">›</button></div>
-  <div class="ac-mode"><span>Antippen heißt:</span><button class="chip" data-act="admTap" data-m="zu" aria-pressed="${ADM_TAP==="zu"}">Tag auf / zu</button><button class="chip" data-act="admTap" data-m="play" aria-pressed="${ADM_TAP==="play"}">Spieltag an / aus</button></div>
-  <div class="cal-g">${g}</div>
-  <p class="cal-lg"><span><i class="lg lg-plan"></i>offen · in Planung</span><span><i class="lg lg-play"></i>Spieltag – blinkt bei allen</span><span><i class="lg" style="background:#E5283F"></i>zu – sieht keiner</span></p>
-  <p class="ac-hint">Blasse Tage sind vorbei. Antippen schaltet sie aus – dann sind sie im Kalender weg.</p>
-  <div style="text-align:right"><button class="adm-sm" data-act="admMonTog" data-m="${mk}">${mClosed?"Monat öffnen":"Monat schließen"}</button></div>${admDay()}${admStats()}`);
-}
+// „Tisch & Spiele“: Abend steuern und die Monats-Übersicht. Tage auf/zu und Spieltage schaltet der Vorstand im Kalender oben.
+function admCal(){return admSec("acal","Tisch &amp; Spiele","",`${admDay()}${admStats()}`)}
 
 // Admin: einen Abend steuern (Spiel, Blinds, Plätze)
 let ADM_DAY=null, ADM_MV=null, ADM_MVK=null, ADM_TB=1;   // ADM_TB: welchen Tisch die Karte „Abend steuern“ zeigt (1 oder 2)
@@ -1686,16 +1719,122 @@ function admDay(){
     :`<div class="ad-seat free pk"><span class="ad-p">🃏</span><span class="ad-n">noch keiner</span><input class="search ad-in" id="addealer" inputmode="numeric" placeholder="Nr." maxlength="3" aria-label="Nummer des Kartengebers"><button class="btn btn-line" data-act="admDayDealer" data-k="${k}">Setzen</button><button class="btn btn-brass" data-act="pickOpen" data-kind="dealer" data-k="${k}">Wählen</button></div>`;
   const rq=hasDealer(d)?"":dreqSorted(d).map(x=>`<div class="ad-seat"><span class="ad-p"></span><span class="ad-n">${escH(pName(x.m))}<small>möchte Karten geben</small></span><button class="adm-ok" data-act="geberOk" data-k="${k}" data-m="${x.m}">Annehmen</button></div>`).join("");
   return `<div class="ad-box"><p class="tf-l sp-sub">Abend steuern</p><div class="chips ad-days">${chips}</div>
-  <div class="ad-card"><div class="ad-h"><b>${dateLabel(k)}${two?` · Tisch ${ADM_TB}`:""}</b><span>${used(d)} / ${SEATS}</span></div>${needLine(d)}
+  <div class="ad-anz"><span class="tf-l">Tische an diesem Abend</span><div class="seg"><button type="button" data-act="admTische" data-k="${K}" data-n="1" aria-pressed="${!two}">1 Tisch</button><button type="button" data-act="admTische" data-k="${K}" data-n="2" aria-pressed="${two}">2 Tische</button></div></div>
+  <div class="ad-card"><div class="ad-h"><b>${dateLabel(K)}</b><span>${usedAll(S.days[K])} / ${two?SEATS*2:SEATS}</span></div>
+  <section class="ad-sek"><h4>Der Abend</h4>${needLine(S.days[K])}
   <button class="ad-play${d.play?" on":""}" data-act="admPlay" data-k="${K}" aria-pressed="${!!d.play}"><i></i><span><b>Spieltag</b><small>${d.play?"blinkt bei allen grün im Kalender":"bisher nur ein möglicher Tag"}</small></span><em>${d.play?"AN":"AUS"}</em></button>
-  <div class="ad-tz"><p class="tf-l">Tische an diesem Abend</p><div class="seg"><button type="button" data-act="admTische" data-k="${K}" data-n="1" aria-pressed="${!two}">1 Tisch</button><button type="button" data-act="admTische" data-k="${K}" data-n="2" aria-pressed="${two}">2 Tische</button></div>${two?`<p class="tf-l">Welchen Tisch steuern?</p><div class="seg"><button type="button" data-act="admTb" data-n="1" aria-pressed="${ADM_TB===1}">Tisch 1 · ${used(S.days[K])}</button><button type="button" data-act="admTb" data-n="2" aria-pressed="${ADM_TB===2}">Tisch 2 · ${used(S.days[K+"#2"])}</button></div>`:""}</div>
+  ${(ev=>`<div class="ad-ev"><button class="ad-play${ev?" on":""}" data-act="admEv" data-k="${K}" aria-pressed="${!!ev}"><i></i><span><b>Event-Flyer</b><small>${ev?"ploppt bei jedem Anmelden auf":"kein Flyer für diesen Abend"}</small></span><em>${ev?"AN":"AUS"}</em></button>${ev?`<label class="tf"><span class="tf-l">Überschrift (kann leer bleiben)</span><input id="evt" maxlength="30" autocomplete="off" value="${escH(ev.t||"")}"></label><label class="tf"><span class="tf-l">Text (kann leer bleiben)</span><input id="evx" maxlength="90" autocomplete="off" value="${escH(ev.x||"")}"></label><div class="btn-pair"><button class="btn btn-brass" data-act="admEvSave" data-k="${K}">Speichern</button><button class="btn btn-line" data-act="admEvShow" data-k="${K}">Ansehen</button></div>`:""}</div>`)(flyAn(S.days[K])?(S.days[K].ev||{}):null)}
+  </section>
+  ${two?`<div class="ad-tabs"><button type="button" class="ad-tab t1${ADM_TB===1?" on":""}" data-act="admTb" data-n="1" aria-pressed="${ADM_TB===1}">Tisch 1<b>${used(S.days[K])}</b><small>${ADM_TB===1?"wird gesteuert":"antippen"}</small></button><button type="button" class="ad-tab t2${ADM_TB===2?" on":""}" data-act="admTb" data-n="2" aria-pressed="${ADM_TB===2}">Wartelistentisch<b>${used(S.days[K+"#2"])}</b><small>${ADM_TB===2?"wird gesteuert":"antippen"}</small></button></div>`:""}
+  <div class="ad-tisch${two?(ADM_TB===2?" t2":" t1"):" solo"}">
+  <section class="ad-sek"><h4>Spiel und Beginn</h4>
   ${tourFields("a",d.variant,d.start,d.bv)}<button class="btn btn-brass" data-act="admTour" data-k="${k}">${d.tlock?"Ändern":"Festlegen"}</button>
-  <p class="tf-l" style="margin:14px 0 4px">Kartengeber</p>${dl}${rq}
-  <div class="ad-nh"><p class="tf-l" style="margin:0">Plätze${ADM_MV!=null?` · <span style="color:var(--host)">Neuen Platz wählen${two?" – auch am anderen Tisch":""}</span>`:""}</p><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>${rows}
-  ${w?`<p class="tf-l" style="margin:12px 0 4px">Warteliste · antippen = auf freien Platz</p><div class="ad-wl">${w}</div>`:""}
+  </section>
+  <section class="ad-sek"><h4>Kartengeber</h4>${dl}${rq}</section>
+  <section class="ad-sek"><h4><span>Plätze${ADM_MV!=null?` · <span style="color:var(--host)">Neuen Platz wählen${two?" – auch am anderen Tisch":""}</span>`:""}</span><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></h4>${rows}
+  ${w?`<p class="tf-l" style="margin:10px 0 4px">Warteliste · antippen = auf freien Platz</p><div class="ad-wl">${w}</div>`:""}
   ${started?`<p class="hc-hint">Das Turnier läuft – Plätze sind gesperrt.</p>`:""}
+  </section>
   ${live?`<div class="ad-live"${two?` data-tk="${k}"`:""}>${tournamentBlock(d,k)}${attendanceBlock(d,k)}</div>`:`<p class="hc-hint" style="margin-top:12px">Start, Anwesenheit und Abschluss erscheinen hier am Spieltag.</p>`}
+  </div>
   ${started?"":`<button class="btn btn-stop ad-cancel" data-act="admDayCancel" data-k="${K}">Abend absagen</button>`}</div></div>`;
+}
+/* ---------- Ab- und Zusagen-Planer (nur Vorstand) ----------
+   Pro Abend zum Abarbeiten von oben nach unten: Zugesagt (grün, sitzt am Tisch), Noch nicht gefragt (rot), Eingeladen (orange,
+   Abend-Feld „einl“), Vielleicht (blau: Warteliste, vorgemerkt), Abgesagt (dunkel: selbst „Off“ oder vom Vorstand eingetragen =
+   Abend-Feld „nein“), ganz unten die Schlummernden. Spieler sehen davon nichts. */
+/* Schlummern: Der Vorstand blendet einen Spieler bis zu einem Tag aus dem Planer aus („bis März kann ich nicht“) – für alle Abende.
+   Ablage: S.closed.schlaf = {Spieler: "JJJJ-MM-TT"} (letzter Schlummer-Tag). „closed“ ändert im Speicher nur der Vorstand, und
+   ältere App-Stände reichen es unverändert durch. Keine Sperre: Der Spieler nutzt die App weiter wie immer. */
+const schlafBis=m=>{const b=S.closed&&S.closed.schlaf&&S.closed.schlaf[m];return typeof b==="string"&&b>=key(today)?b:null};
+const dmy=k=>{const [y,mo,d]=String(k).split("-").map(Number);return `${d}.${mo}.${y}`};
+function schlafClean(){const o=S.closed&&S.closed.schlaf;if(!o)return;Object.keys(o).forEach(m=>{if(!(typeof o[m]==="string"&&o[m]>=key(today)))delete o[m]});if(!Object.keys(o).length)delete S.closed.schlaf}   // abgelaufene Einträge wegräumen
+function planOf(K){
+  const B=S.days[K], two=!!t2Of(B), ja=[], viel=[], ab=[], offen=[], einl=[], seen=new Set(), E=B.einl||[];
+  const unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin, zahlt=m=>!seen.has(m)&&!isGeber(m)&&MEM[m]!=null;
+  tKeys(K).forEach(k=>seatMap(S.days[k]).forEach((o,i)=>{if(!o)return;seen.add(o.m);ja.push({m:o.m,t:(two?`${tnm(tno(k))} · `:"")+`Platz ${i+1}`+(o.w==="g"?` · ${o.t}`:"")})}));
+  (B.wait||[]).forEach((m,i)=>{if(zahlt(m)){seen.add(m);viel.push({m,t:`Warteliste · Platz ${i+1}`})}});
+  (B.interest||[]).forEach(m=>{if(zahlt(m)){seen.add(m);viel.push({m,t:"vorgemerkt"})}});
+  // wer schlummert, steht nur noch da, wenn er sich selbst setzt oder vormerkt
+  (B.off||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"hat selbst abgesagt",own:true})}});
+  (B.nein||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"von dir eingetragen"})}});
+  (ADMIN||[]).filter(x=>x.nr<GEBER_MIN&&MEM[x.nr-1]!=null&&!unu(x)&&isFree(x)).sort((a,b)=>a.nr-b.nr).forEach(x=>{const m=x.nr-1;if(seen.has(m)||schlafBis(m))return;
+    if(E.includes(m))einl.push({m,t:"eingeladen · wartet auf Antwort",einl:true});else offen.push({m,t:""})});
+  const schlaf=Object.keys((S.closed&&S.closed.schlaf)||{}).map(Number).filter(m=>schlafBis(m)&&MEM[m]!=null).sort((x,y)=>x-y).map(m=>({m,t:`schlummert bis ${dmy(schlafBis(m))}`}));
+  return {two,ja,viel,ab,offen,einl,schlaf,ohne:[...offen,...einl]};
+}
+const planSatz=p=>{const a=p.ja.length,v=p.viel.length,n=p.ab.length,o=p.ohne.length,e=p.einl.length;
+  return [a?`Mit <b>${a}</b> kannst du rechnen`:"Bisher hat <b>niemand</b> fest zugesagt",v?`<b>${v}</b> ${v===1?"ist":"sind"} noch unsicher`:"",n?`<b>${n}</b> ${n===1?"hat":"haben"} abgesagt`:"",o?`<b>${o}</b> ${o===1?"hat":"haben"} sich nicht gemeldet${e?` (${e} davon eingeladen)`:""}`:"alle haben sich gemeldet"].filter(Boolean).join(" · ")+"."};
+// räumt die Einträge „vom Vorstand als abgesagt“ auf: Wer sich doch setzt, vormerkt oder auf die Warteliste geht, hat neu geantwortet
+function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B||!Array.isArray(B.nein))return;
+  const da=new Set([...tKeys(K).flatMap(k=>players(S.days[k])),...(B.wait||[]),...(B.interest||[])]), n=B.nein.filter(m=>!da.has(m));
+  if(n.length!==B.nein.length){if(n.length)B.nein=n;else delete B.nein}})}
+/* Einladung teilen: Die App verschickt nichts selbst. „Video senden“ öffnet das Teilen des Handys mit dem Einladungs-Video und dem
+   kurzen Text – der Vorstand wählt dort WhatsApp und den Spieler. Danach wird der Spieler als „eingeladen“ abgehakt. */
+const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4", EINL_LINK="https://me2room.github.io";
+// Text der Einladung für einen Spieler: kurzer Gruß, seine Nummer und der Link zur App
+const einlTxt=m=>[EINL_TXT,"","Deine Nummer: "+no(m).slice(1),EINL_LINK].join(String.fromCharCode(10));
+let EINL_FILE=null, EINL_LADE=null;
+function einlLaden(){   // Video vorab holen: „Teilen“ muss direkt beim Tippen starten, da ist keine Zeit mehr zum Laden
+  if(EINL_FILE||EINL_LADE||typeof File!=="function") return;
+  EINL_LADE=fetch(EINL_VID).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>{EINL_FILE=new File([bl],"me2room-Einladung.mp4",{type:"video/mp4"})}).catch(()=>{}).then(()=>{EINL_LADE=null})}
+function einlHaken(K,m){const B=S.days[K];if(!B||MEM[m]==null)return false;const L=B.einl||(B.einl=[]);if(L.includes(m))return false;L.push(m);render();pushNow();return true}
+function einlHilfe(K,m,warum){   // wenn das Gerät nicht teilen kann: Text ist kopiert, Video zum Speichern, von Hand abhaken
+  askShow(`<div class="pk-h"><p>Einladung an ${no(m).slice(1)} ${escH(nm(m))}<small>${warum}</small></p></div>
+  <p class="sl-txt">Text (ist kopiert): <b>${escH(einlTxt(m)).split(String.fromCharCode(10)).join("<br>")}</b></p>
+  <div class="sl-w2"><a class="btn btn-line" href="${EINL_VID}" target="_blank" rel="noopener">Video ansehen</a><a class="btn btn-line" href="${EINL_VID}" download="me2room-Einladung.mp4">Video speichern</a></div>
+  <button type="button" class="btn btn-brass pk-x" data-act="admTeilOk" data-k="${K}" data-m="${m}">Habe ich geschickt – abhaken</button>
+  <button type="button" class="btn btn-line pk-x" style="margin-top:8px" data-ask="no">Schließen</button>`)}
+async function einlTeilen(K,m){
+  const f=EINL_FILE; let mitVideo=false;
+  try{mitVideo=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(einlTxt(m)).catch(()=>{})}catch(e){}   // Text zusätzlich in die Zwischenablage: manche Handys geben ihn zusammen mit einem Video nicht weiter
+  if(!navigator.share){einlHilfe(K,m,"Dieses Gerät kann nicht teilen. Schick Video und Text bitte selbst.");return}
+  try{await navigator.share(mitVideo?{files:[f],text:einlTxt(m)}:{text:einlTxt(m)})}
+  catch(e){if(e&&e.name==="AbortError"){toast("Nicht geteilt – nichts abgehakt");return}
+    einlHilfe(K,m,"Das Teilen hat hier nicht geklappt. Schick Video und Text bitte selbst.");return}
+  einlHaken(K,m);
+  toast(mitVideo?`${nm(m)} ist als eingeladen abgehakt. Fehlt der Text? Er ist kopiert – einfach einfügen.`:`${nm(m)} ist abgehakt. Nur der Text wurde geteilt – das Video kann dein Gerät hier nicht mitschicken.`)}
+let SCHL=null, SCHL_D=false;   // Spieler, für den gerade „Schlummern“ gewählt wird · ob das Datumsfeld offen ist
+const schlafIn=n=>key(new Date(today.getFullYear(),today.getMonth()+n,today.getDate()));
+function schlShow(){const m=SCHL;if(m==null||MEM[m]==null)return;const morgen=new Date(today);morgen.setDate(morgen.getDate()+1);
+  askShow(`<div class="pk-h"><p>${no(m).slice(1)} ${escH(nm(m))} schlummern lassen<small>Steht dann bei keinem Abend mehr in „Zu- und Absagen“, bis der Tag vorbei ist. Merkt selbst nichts davon und kann sich weiter setzen.</small></p></div>
+  <div class="sl-w">${[1,3,6].map(n=>`<button type="button" class="btn btn-brass" data-act="admSchlSet" data-m="${m}" data-n="${n}">${n} ${n===1?"Monat":"Monate"}<small>bis ${dmy(schlafIn(n))}</small></button>`).join("")}</div>
+  ${SCHL_D?`<label class="tf"><span class="tf-l">Schlummert bis einschließlich</span><input class="search" type="date" id="schlbis" min="${key(morgen)}" value="${schlafIn(2)}"></label><button type="button" class="btn btn-brass pk-x" data-act="admSchlSet" data-m="${m}" data-n="0">Bis zu diesem Tag</button>`:`<button type="button" class="btn btn-line pk-x" data-act="admSchlDat">Anderes Datum wählen</button>`}
+  <button type="button" class="btn btn-line pk-x" style="margin-top:8px" data-ask="no">Abbrechen</button>`)}
+function admPlan(){
+  const ks=dates.map(key).filter(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));
+  if(!ks.length) return "";
+  const K=ks.includes(bk(S.sel))?bk(S.sel):null;
+  const chips=`<div class="chips ad-days">${ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("")}</div>`;
+  if(!K) return admSec("plan","Zu- und Absagen","",`${chips}<p class="hc-hint" style="margin-top:6px">Tippe einen Abend an – dann siehst du, wer kommt und wer nicht.</p>`);
+  const B=S.days[K], p=planOf(K);
+  if(ADM_OPEN.plan) einlLaden();
+  const echt=e=>e.m>=0&&MEM[e.m]!=null;
+  const nmB=e=>echt(e)?`<button type="button" class="ad-n pl-nb" data-act="ovMember" data-m="${e.m}">${admNm(e.m,e.t)}</button>`:`<span class="ad-n">${admNm(e.m,e.t)}</span>`;   // Name antippen = alles zu diesem Spieler
+  const schlB=e=>echt(e)?`<button class="btn btn-line pl-zz" data-act="admSchl" data-m="${e.m}" aria-label="${escH(nm(e.m))} schlummern lassen" title="Schlummern lassen">💤</button>`:"";
+  const neinB=(e,l)=>`<button class="btn btn-line" data-act="admNein" data-k="${K}" data-m="${e.m}">${l}</button>`;
+  // c = Farbe der Gruppe, z = Zeichen vor dem Namen, btn = Knöpfe rechts vom Namen, unten = Knopf-Reihe unter dem Namen
+  const grp=(c,z,titel,list,btn,leer,unten)=>`<p class="tf-l pl-g"><i class="pl-${c}"></i>${titel} · ${list.length}</p>`+(list.length?list.map(e=>`<div class="ad-seat pl-r r-${c}"><span class="ad-p pl-${c}">${z}</span>${nmB(e)}${btn?btn(e):""}${unten?`<div class="pl-bt">${unten(e)}</div>`:""}</div>`).join(""):`<p class="pl-leer">${leer}</p>`);
+  const fragB=e=>`<button class="btn btn-brass" data-act="admTeil" data-k="${K}" data-m="${e.m}">Video senden</button><button class="btn btn-line pl-einl${e.einl?" on":""}" data-act="admEinl" data-k="${K}" data-m="${e.m}" aria-pressed="${!!e.einl}">${e.einl?"✓ Eingeladen":"Eingeladen"}</button>${neinB(e,"Absage")}${schlB(e)}`;
+  // Spiel und Kartengeber je Tisch (stand früher im „Überblick“): eine Anfrage nimmt der Vorstand mit zwei Tipps an
+  const tische=tKeys(K).map(k=>{const d=S.days[k], cand=[...new Set([...(hasDealer(d)?[d.dealer]:[]),...dreqSorted(d).map(x=>x.m)])];
+    const geb=cand.map(m=>{const pk=ACT_PICK===k+":"+m, ok=hasDealer(d)&&d.dealer===m;return `<button class="wt-req${ok?" ok":pk?" on":""}" data-act="actGeber" data-k="${k}" data-m="${m}">${pName(m).slice(1)}${ok?"":pk?" · bestätigen?":" · möchte geben"}</button>`}).join(" ")||"noch keiner";
+    return `<div class="pl-t">${p.two?`<b>${tnm(tno(k))}</b>`:""}<span><small>Spiel</small>${VARIANTS[d.variant===1?1:0]}${d.tlock?" · steht fest":""}</span><span><small>Kartengeber</small>${geb}</span></div>`}).join("");
+  const kachel=(c,n,l)=>`<div class="pl-k pl-${c}"><b>${n}</b><span>${l}</span></div>`;
+  return admSec("plan","Zu- und Absagen",`${bdDay(K)} · ${p.ja.length} dabei`,`${chips}
+  <div class="ad-card pl-card"><div class="ad-h"><b>${dateLabel(K)}</b><span>${B.start} Uhr${p.two?" · 2 Tische":""}</span></div>
+  <p class="pl-satz">${planSatz(p)}</p>
+  <div class="pl-ks">${kachel("ja",p.ja.length,"Zugesagt")}${kachel("of",p.offen.length,"Nicht gefragt")}${kachel("ei",p.einl.length,"Eingeladen")}${kachel("vl",p.viel.length,"Vielleicht")}${kachel("ab",p.ab.length,"Abgesagt")}</div>
+  <div class="pl-ts">${tische}</div>
+  <div class="ad-nh"><p class="tf-l" style="margin:0"></p><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>
+  ${grp("ja","✓","Zugesagt – sitzt am Tisch",p.ja,null,"Noch sitzt niemand am Tisch.")}
+  ${grp("of","●","Noch nicht gefragt",p.offen,null,p.einl.length?"Du hast alle gefragt.":"Alle haben sich gemeldet.",fragB)}
+  ${grp("ei","●","Eingeladen – wartet auf Antwort",p.einl,null,"Noch niemand.",fragB)}
+  ${grp("vl","?","Vielleicht – Warteliste oder vorgemerkt",p.viel,e=>neinB(e,"Hat abgesagt")+schlB(e),"Niemand.")}
+  ${grp("ab","✕","Abgesagt",p.ab,e=>(e.own?"":`<button class="btn btn-line" data-act="admNeinX" data-k="${K}" data-m="${e.m}">Zurücknehmen</button>`)+schlB(e),"Bisher hat niemand abgesagt.")}
+  ${p.schlaf.length?grp("sl","💤","Schlummernde – bei allen Abenden ausgeblendet",p.schlaf,e=>`<button class="btn btn-line" data-act="admSchlAuf" data-m="${e.m}">Aufwecken</button>`,""):""}
+  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = vielleicht · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.</p></div>`);
 }
 function admStats(){
   const mon=curMon, played=Object.keys(S.days).filter(k=>k.startsWith(mon)&&S.days[k].result&&S.days[k].result.done);
@@ -1716,7 +1855,7 @@ function admDealerReqs(){
   dates.forEach(dt=>{const K=key(dt),B=S.days[K];if(!B||isClosed(K))return;if(!(B.result&&B.result.done))open.push(K);
     tKeys(K).forEach(k=>{const d=S.days[k];if(d.result&&d.result.done)return;   // bei zwei Tischen steht jeder Tisch für sich in der Liste
       if(hasDealer(d)) set.push({k,m:d.dealer}); else dreqSorted(d).forEach((x,i)=>reqs.push({k,x,first:i===0}))})});
-  const tLab=k=>andT(S.days[k])?` · Tisch ${tno(k)}`:"";
+  const tLab=k=>andT(S.days[k])?` · ${tnm(tno(k))}`:"";
   const row=(l,sub,btns)=>`<div class="sg-row" style="margin-top:8px"><div class="grow"><b>${l}</b><span>${sub}</span></div><div style="display:flex;gap:6px;flex:0 0 auto">${btns}</div></div>`;
   return admSec("geber","Kartengeber",reqs.length?`${reqs.length} offen`:"",`<div id="admgeber"></div>
   <p class="tf-l" style="margin:12px 0 0">Anfragen (nach Zeit)</p>
@@ -1735,8 +1874,8 @@ function admDealerReqs(){
 }
 const guestSeats=id=>dates.map(dt=>{const k=key(dt),d=S.days[k];if(!d||(d.result&&d.result.done))return null;const p=solo(d).find(p=>p.m===id);return p?{k,seat:p.seat}:null}).filter(Boolean);
 const admRow=(x,lose,badge)=>{const esc=escH;if(lose)return `<div class="adm-row"><div class="nrb">${String(x.nr).padStart(3,"0")}</div><div class="adm-info"><div class="adm-n" style="white-space:nowrap">${x.real_name?esc(x.real_name):String(x.nr).padStart(3,"0")} · Admin <span class="s" style="display:inline">✅ ${esc(x.nickname||"")}</span></div></div><div class="adm-btns"><button class="adm-lose" data-act="admToggle" data-on="0">Admin lösen</button></div></div>`;const N3=String(x.nr).padStart(3,"0"),unu=!x.pin&&!x.real_name&&!x.nickname&&!x.admin,op=ADM_ROW===x.nr,on=(CHAT.online||[]).includes(x.nr);
-  const btns=`${!isFree(x)?`<button class="btn btn-brass" data-act="admFree" data-nr="${x.nr}" data-on="1">Freigeben</button>`:""}<button class="btn btn-host" data-act="admInvite" data-nr="${x.nr}">Einladen</button><button class="btn btn-line" data-act="admRename" data-nr="${x.nr}">Name</button>${x.nr!==(ME&&ME.nr)?`<button class="btn btn-line" data-act="admSetPin" data-nr="${x.nr}">Neue PIN festlegen</button><button class="btn btn-line" data-act="admReset" data-nr="${x.nr}">PIN zurücksetzen</button>`:""}${isFree(x)&&!x.admin&&x.free===true?`<button class="btn btn-line" data-act="admFree" data-nr="${x.nr}" data-on="0">Sperren</button>`:""}${!unu&&!x.admin&&x.nr!==1&&x.nr!==(ME&&ME.nr)?`<button class="btn btn-line ar-clear" data-act="admClear" data-nr="${x.nr}">Auf frei stellen</button>`:""}`;
-  return `<div class="ar${op?" open":""}"><span class="ar-c">${unu&&x.nr<GEBER_MIN?"✅":""}</span>${x.nr!==(ME&&ME.nr)?`<button type="button" class="ar-nr nrb-go" data-act="admActAs" data-nr="${x.nr}" title="Als dieses Konto handeln">${N3}</button>`:`<span class="ar-nr">${N3}</span>`}<span class="ar-c">${!isFree(x)?"🔒":x.pin?`<b class="ar-chip${on?" y":""}">2</b>`:unu?"":`<svg class="ar-cl" viewBox="0 0 24 16" aria-hidden="true"><path d="M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 18 4.6 5.2 5.2 0 0 1 18.5 15z" fill="#2f8cff"/></svg>`}</span><span class="ar-t${unu?" ar-frei":""}">${x.nickname?esc(x.nickname):unu?"frei":"–"}${x.admin?` <small>★</small>`:""}</span><span class="ar-t ar-r">${x.real_name?(ADM_HIDE?"•••••":esc(x.real_name)):""}</span>${badge||""}<button type="button" class="ar-more" data-act="admMore" data-nr="${x.nr}" aria-expanded="${op}" aria-label="Optionen">⋯</button></div>${op?`<div class="ar-btns">${btns}</div>`:""}`};
+  const btns=`${!isFree(x)?`<button class="btn btn-brass" data-act="admFree" data-nr="${x.nr}" data-on="1">Freigeben</button>`:""}<button class="btn btn-host" data-act="admInvite" data-nr="${x.nr}">Einladen</button><button class="btn btn-line" data-act="admRename" data-nr="${x.nr}">Name</button>${x.nr!==(ME&&ME.nr)?`<button class="btn btn-line" data-act="admSetPin" data-nr="${x.nr}">Neue PIN festlegen</button><button class="btn btn-line" data-act="admReset" data-nr="${x.nr}">PIN zurücksetzen</button>`:""}${isFree(x)&&!x.admin&&x.free===true?`<button class="btn btn-line" data-act="admFree" data-nr="${x.nr}" data-on="0">Sperren</button>`:""}${!unu&&!x.admin&&x.nr!==1&&x.nr!==(ME&&ME.nr)?`<button class="btn btn-line ar-clear" data-act="admClear" data-nr="${x.nr}">Auf frei stellen</button>`:""}${!unu&&x.nr<GEBER_MIN?(sb=>`<button class="btn btn-line" data-act="${sb?"admSchlAuf":"admSchl"}" data-m="${x.nr-1}">${sb?`Aufwecken · schlummert bis ${dmy(sb)}`:"💤 Schlummern"}</button>`)(schlafBis(x.nr-1)):""}`;
+  return `<div class="ar${op?" open":""}"><span class="ar-c">${unu&&x.nr<GEBER_MIN?"✅":""}</span>${x.nr!==(ME&&ME.nr)?`<button type="button" class="ar-nr nrb-go" data-act="admActAs" data-nr="${x.nr}" title="Als dieses Konto handeln">${N3}</button>`:`<span class="ar-nr">${N3}</span>`}<span class="ar-c">${!isFree(x)?"🔒":x.pin?`<b class="ar-chip${on?" y":""}">2</b>`:unu?"":`<svg class="ar-cl" viewBox="0 0 24 16" aria-hidden="true"><path d="M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 18 4.6 5.2 5.2 0 0 1 18.5 15z" fill="#2f8cff"/></svg>`}</span><span class="ar-t${unu?" ar-frei":""}">${x.nickname?esc(x.nickname):unu?"frei":"–"}${x.admin?` <small>★</small>`:""}${schlafBis(x.nr-1)?` <small class="ar-zz" title="schlummert bis ${dmy(schlafBis(x.nr-1))}">💤</small>`:""}</span><span class="ar-t ar-r">${x.real_name?(ADM_HIDE?"•••••":esc(x.real_name)):""}</span>${badge||""}<button type="button" class="ar-more" data-act="admMore" data-nr="${x.nr}" aria-expanded="${op}" aria-label="Optionen">⋯</button></div>${op?`<div class="ar-btns">${btns}</div>`:""}`};
 let G_HOST=null, G_DONE=null, ADM_Q="", ADM_ROW=0, ADM_HIDE=false;
 const freeNrs=()=>(ADMIN||[]).filter(x=>x.nr>1&&x.nr<GEBER_MIN&&!x.pin&&!x.real_name&&!x.nickname).sort((a,b)=>a.nr-b.nr);
 const gHostForm=g=>{const fr=freeNrs();return `<div class="adm-box"><p class="tf-l" style="margin:0 0 6px">${escH(g.n)} wird Mitglied</p>${fr.length?`<div style="display:flex;gap:10px;align-items:center"><label class="tf" style="flex:1"><select id="ghnr" aria-label="Freie Nummer">${fr.slice(0,200).map(x=>`<option value="${x.nr}">${String(x.nr).padStart(3,"0")}</option>`).join("")}</select></label><button class="adm-btn" data-act="gHostSave">Nummer geben</button></div>`:`<p class="empty" style="margin:0">Keine freie Nummer mehr.</p>`}</div>`};
@@ -1781,7 +1920,7 @@ function admPlayers(){
     return admRow(x,false,`<b class="act-n">${g.length}</b>`)+`<div class="act-list">${g.map(z=>{const r=roleOf(z.d,x.nr-1),lab=r?({host:"ICH +1",guest:"+1",player:"ICH",dealer:"Kartengeber",wait:"Warteliste"}[r.r]||""):(z.st||"");return `<span>${bdDay(z.k)} ${z.d.start} Uhr · ${escH(lab)}</span>`}).join("")}</div>`}).join("");
   return admSec("spieler",`Spieler`,`${all.length}`,`${viewPoker()}<p class="tf-l sp-sub">Spieler</p>${newMemberBox()}<input id="admsq" class="search" style="margin:0 0 8px;width:100%;box-sizing:border-box" placeholder="Suchen: Nummer oder Name" value="${escH(ADM_SQ)}" autocomplete="off" aria-label="Spieler suchen"><div class="chips" style="margin:0 0 6px">${chips}<button class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div><div class="ar-leg">${lf("frei","✅","frei")}${lf("eingeladen",`<svg class="ar-cl" viewBox="0 0 24 16" aria-hidden="true"><path d="M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 18 4.6 5.2 5.2 0 0 1 18.5 15z" fill="#2f8cff"/></svg>`,"eingeladen")}${lf("mitglied",`<b class="ar-chip">2</b>`,"Mitglied")}${lf("online",`<b class="ar-chip y">2</b>`,"online")}${lf("gesperrt","🔒","gesperrt")}</div><div id="admrows">${rows||`<p class="empty" style="margin:6px 0 0">Niemand.</p>`}</div>`);
 }
-// Spieler, Kartengeber und Tisch & Spiele stehen für den Vorstand auf der Tisch-Seite unter dem Überblick
+// Für den Vorstand stehen auf der Tisch-Seite unter dem Kalender: Zu- und Absagen, Tisch & Spiele, Spieler, Kartengeber
 // Nummer wieder frei machen: nimmt sie von allen offenen Tischen, aus Wartelisten und aus der Rangliste, damit sie neu vergeben werden kann.
 // Abgeschlossene Abende bleiben, wie sie waren. Gibt zurück, wie viel geändert wurde.
 function clearMember(m){
@@ -1804,7 +1943,7 @@ function clearMember(m){
   [S.points,S.ppoints].forEach(o=>Object.keys(o||{}).forEach(mon=>{if(o[mon]&&typeof o[mon]==="object"&&m in o[mon]){delete o[mon][m];n++}}));
   return n;
 }
-function admTisch(){return ME&&ME.admin&&ADMIN?admPlayers()+admDealerReqs()+admCal():""}
+function admTisch(){return ME&&ME.admin&&ADMIN?admPlan()+admCal()+admPlayers()+admDealerReqs():""}
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   const admins=(ADMIN||[]).filter(x=>x.admin).sort((a,b)=>a.nr-b.nr);
@@ -1847,7 +1986,7 @@ let MOVE_TO=null;
 function moveSheet(d,k){
   if(!MOVE_TO||MOVE_TO.k!==k) return "";
   const r=roleOf(d,S.me), i=MOVE_TO.i, an=!r?sitztAnd(d,S.me):null;
-  if(an&&an.r==="player"&&!d.result&&!startedDay(k,d)&&!takenSeats(d).includes(i)) return `<div class="form seatsheet mvsheet"><p>Von Tisch ${3-tno(k)} an Tisch ${tno(k)} wechseln, auf Platz ${i+1}?</p><button class="btn btn-guest" data-act="mvTisch"><b>ICH</b> wechsle</button><button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
+  if(an&&an.r==="player"&&!d.result&&!startedDay(k,d)&&!takenSeats(d).includes(i)) return `<div class="form seatsheet mvsheet"><p>Von ${tnm(3-tno(k))} ${tan(tno(k))} wechseln, auf Platz ${i+1}?</p><button class="btn btn-guest" data-act="mvTisch"><b>ICH</b> wechsle</button><button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
   if(!r||!["player","host","guest"].includes(r.r)||d.result||startedDay(k,d)||takenSeats(d).includes(i)){MOVE_TO=null;return ""}
   const plus=r.r==="host"&&r.h.gseat!=null;
   return `<div class="form seatsheet mvsheet"><p>Auf Platz ${i+1} wechseln?</p><button class="btn btn-guest" data-act="mvMe"><b>ICH</b> wechsle</button>${plus?`<button class="btn btn-host" data-act="mvPlus">Mein <b>+1</b> wechselt</button>`:""}<button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
@@ -1911,6 +2050,55 @@ function bdRow(g,first){
   const nr=(g.seat||"").replace("Platz ",""), art=tagArt(g.k,g.d);
   return `<button type="button" class="bd-row${first?" first":""}" data-day="${g.k}" data-goto="1" aria-label="${dateLabel(g.k)}, ${g.d.start} Uhr${nr?", Platz "+nr:""}${g.st?", "+g.st:""}${art==="play"?", Spieltag":art==="plan"?", in Planung":""}"><span class="bd-num${used(g.d)>=SEATS?" bd-full":""}${art?" bd-"+art:""}"><b class="lv-n">${bdDay(g.k)} <span class="bd-tm">${g.d.start} Uhr</span></b></span><span class="bd-info">${vtBadge(g.d)}${g.c==="mk"?`<span class="seat-star" aria-label="vorgemerkt">★</span>`:""}${g.st&&g.c!=="mk"?`<span class="bd-st ${g.c}">${g.st}</span>`:""}</span></button>`;
 }
+/* ---------- Event-Flyer ----------
+   Der Vorstand schaltet ihn pro Abend an (Feld „ev“ am Abend: Überschrift t, Text x, Zeitpunkt at).
+   Er ploppt nach dem Anmelden auf, bis jemand einen Knopf gedrückt hat – das merkt sich nur das eigene Gerät. */
+const EV_KEY="me2room-flyer";
+// Flyer gibt es für jeden Spieltag von selbst; der Vorstand kann ihn pro Abend aus- oder (ohne Spieltag) einschalten
+const flyAn=d=>!!(d&&!d.evoff&&(d.ev||d.play));
+const evSeen=()=>{try{return JSON.parse(sessionStorage.getItem(EV_KEY)||"{}")||{}}catch(e){return {}}};
+const evId=(k,d)=>k+"|"+((d.ev&&d.ev.at)||0);
+function evMark(id){try{const o=evSeen();o[id]=1;const ks=Object.keys(o);ks.slice(0,Math.max(0,ks.length-20)).forEach(x=>delete o[x]);sessionStorage.setItem(EV_KEY,JSON.stringify(o))}catch(e){}}
+// der nächste Abend mit Flyer, der noch nicht begonnen hat
+function evNext(){for(const dt of dates){const k=key(dt),d=S.days[k];if(flyAn(d)&&!isClosed(k)&&!d.result&&Date.now()<startTs(k,d))return k}return null}
+const EV_FOTOS=["bilder/raum-1.jpg","bilder/raum-2.jpg","bilder/raum-3.jpg","bilder/raum-4.jpg","bilder/raum-5.jpg"];   // Bilder vom Raum, oben im Flyer zum Durchblättern
+let EV_FI=0, EV_FT=0;   // welches Bild gerade zu sehen ist · wann zuletzt von Hand geblättert wurde
+function evFoto(n,hand){const N=EV_FOTOS.length;if(!N)return;EV_FI=((n%N)+N)%N;if(hand)EV_FT=Date.now();
+  const img=document.querySelector("#evf .evf-ph img");if(!img)return;const im=new Image();im.onload=()=>{if(img.isConnected&&EV_FOTOS[EV_FI]===im.getAttribute("src"))img.src=im.src};im.src=EV_FOTOS[EV_FI];
+  document.querySelectorAll("#evf .evf-pd i").forEach((e,i)=>e.classList.toggle("on",i===EV_FI))}
+setInterval(()=>{if(EV_SHOW&&EV_FOTOS.length>1&&!document.hidden&&Date.now()-EV_FT>7000)evFoto(EV_FI+1)},4500);   // blättert von selbst weiter
+let EV_SHOW=null, EV_PROBE=null;   // EV_SHOW: Abend, dessen Flyer offen ist · EV_PROBE: Vorschau des Vorstands (nichts wird gemerkt)
+function evFlyer(k,probe){
+  const d=S.days[k], ev=probe||d.ev||{}, o=t2Of(d), T=o?[d,o]:[d], frei=T.reduce((a,x)=>a+freeSeatList(x).length,0);
+  let r=roleOf(d,S.me), tn=1; if((!r||r.r==="wait")&&o){const r2=roleOf(o,S.me);if(r2&&r2.r!=="wait"){r=r2;tn=2}}
+  const wo=o?`${tnm(tn)}, `:"", ich=!r?"":r.r==="host"?`Du bist dabei – ${wo}Platz ${r.h.seat+1}`:r.r==="player"?`Du bist dabei – ${wo}Platz ${r.p.seat+1}`:r.r==="guest"?`Du bist dabei – ${wo}Platz ${r.h.gseat+1}`:r.r==="dealer"?"Du gibst an diesem Abend die Karten":`Du stehst auf der Warteliste – Platz ${d.wait.indexOf(S.me)+1}`;
+  const vs=[...new Set(T.map(x=>x.variant===1?1:0))];
+  const kn=r||isGeber(S.me)?`<button type="button" class="btn btn-brass evf-go" data-ev="go">Zum Tisch</button>`
+    :(frei?`<button type="button" class="btn btn-brass evf-go" data-ev="join">Teilnehmen</button>`:`<button type="button" class="btn btn-brass evf-go" data-ev="wait">Auf die Warteliste</button>`)
+     +`<div class="evf-2"><button type="button" class="btn btn-line" data-ev="go">Nur ansehen</button><button type="button" class="btn btn-line" data-ev="no">Ich kann nicht</button></div>`;   // „Ich kann nicht“ = klare Absage (wie „Off“)
+  const ph=EV_FOTOS.length?`<div class="evf-ph"><img src="${EV_FOTOS[EV_FI]}" alt="So sieht es bei uns aus" onerror="this.parentNode.style.display='none'">${EV_FOTOS.length>1?`<button type="button" class="evf-pn l" data-evp="-1" aria-label="Voriges Bild">‹</button><button type="button" class="evf-pn r" data-evp="1" aria-label="Nächstes Bild">›</button><div class="evf-pd">${EV_FOTOS.map((_,i)=>`<i class="${i===EV_FI?"on":""}"></i>`).join("")}</div>`:""}</div>`:"";
+  return `<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung${ev.t?": "+escH(ev.t):""}">${ph}<div class="evf-k">Einladung</div>${ev.t?`<h2 class="evf-t">${escH(ev.t)}</h2>`:""}
+  <div class="evf-w"><b>${dateLabel(k)}</b><span>${d.start} Uhr</span></div>
+  <div class="evf-g">${vs.map(v=>`<span>${miniCards(v)}${VARIANTS[v]}</span>`).join("")}</div>
+  <div class="evf-logo" aria-label="me2room">me<span class="evf-chip" aria-hidden="true"><i>2</i><i class="h">♥</i></span>room</div>
+  ${ev.x?`<p class="evf-x2">${escH(ev.x)}</p>`:""}
+  <div class="evf-f">${frei?`Noch <b>${frei}</b> ${frei===1?"Platz":"Plätze"} frei`:"Alle Plätze sind belegt"}</div>
+  ${ich?`<div class="evf-i">${ich}</div>`:""}
+  <div class="evf-b">${kn}</div><button type="button" class="evf-x" data-ev="x">Schließen</button></div>`;
+}
+function evOpen(k,probe){EV_SHOW=k;EV_PROBE=probe||null;EV_FI=0;EV_FT=Date.now()-2000;let o=document.getElementById("evf");if(!o){o=document.createElement("div");o.id="evf";o.className="evf";document.body.appendChild(o)}o.innerHTML=evFlyer(k,EV_PROBE);o.classList.add("show")}
+function evHide(){EV_SHOW=null;EV_PROBE=null;const o=document.getElementById("evf");if(o){o.classList.remove("show");o.innerHTML=""}}
+// läuft nach jedem Neuzeichnen: offenen Flyer aktuell halten, sonst prüfen, ob einer fällig ist
+function evCheck(){
+  if(!ME) return;
+  if(EV_SHOW){const d=S.days[EV_SHOW], o=document.getElementById("evf");if(!d||(!EV_PROBE&&!flyAn(d))){evHide();return}
+    if(o){o.innerHTML=evFlyer(EV_SHOW,EV_PROBE);const b=o.querySelector(".evf-box");if(b)b.style.animation="none"}return}
+  const k=evNext(); if(!k) return; const d=S.days[k];
+  if(evSeen()[evId(k,d)]||isOff(d,S.me)) return;
+  const a=document.activeElement, ask=document.getElementById("ask"), lg=document.getElementById("login"); let chat=false; try{chat=CHAT.open}catch(e){}
+  if(openForm||chat||(ask&&ask.classList.contains("show"))||(lg&&lg.classList.contains("show"))||(a&&["INPUT","SELECT","TEXTAREA"].includes(a.tagName)&&a.getClientRects().length>0&&!a.closest("#login"))) return;   // nicht mitten ins Tippen platzen (das PIN-Feld der schon geschlossenen Anmeldung zählt nicht)
+  evOpen(k);
+}
 function boardNext(){
   const el=document.getElementById("live"); if(!el) return;
   const list=myGames(S.me), more=list.length-1;
@@ -1944,9 +2132,35 @@ function render(){
   ["fguest","myguest"].forEach(id=>{const el=document.getElementById(id);if(!el)return;const out=document.getElementById(id+"name");el.oninput=()=>{if(id==="fguest")GNUM_VAL=el.value.trim();const v=el.value.trim(),g=byNum(+v);if(v==="000"){out.innerHTML=`Neuer Interessent: Namen eintragen und senden. Die nächste freie Nummer wird automatisch vergeben.<input id="${id}new" class="search" placeholder="Vor- und Nachname" autocomplete="name" style="margin-top:8px"><button class="btn btn-brass" style="margin-top:8px;width:100%" data-act="newLead" data-field="${id}">Senden</button>`;document.getElementById(id+"new").focus();return}out.textContent=v?(g==null?"Diese Nummer gibt es nicht":`${no(g)} ${nm(g)}`):""}});
   const di=document.getElementById("dealerin");
   if(di){const out=document.getElementById("dealerinname");di.oninput=()=>{const c=dealerCheck(di.value.trim(),S.days[S.sel]);out.textContent=c.msg;out.style.color=c.ok?"var(--ink)":""}}
+  evCheck();
   save();tickCD();
 }
 
+// Event-Flyer: „Teilnehmen“, „Nur ansehen“, „Ich kann nicht“, „Zum Tisch“, „Auf die Warteliste“, „Schließen“
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ev]");if(!b||!EV_SHOW)return;
+  const k=EV_SHOW, d=S.days[k], was=b.dataset.ev, probe=EV_PROBE; evHide();
+  if(probe){toast("So sieht der Flyer aus");return}
+  if(!d) return; evMark(evId(k,d)); if(was==="x") return;
+  if(was==="no"){   // „Ich kann nicht“: wirkt wie der Knopf „Off“ – der Tag ist für diesen Spieler aus und zählt beim Vorstand als Absage
+    const r=roleOf(d,S.me); if((r&&r.r!=="wait")||sitztAnd(d,S.me)){toast("Du hast an diesem Tag einen Platz. Erst absagen.");return}
+    (d.off||(d.off=[])).includes(S.me)||d.off.push(S.me); d.interest=d.interest.filter(x=>x!==S.me); d.wait=d.wait.filter(x=>x!==S.me);
+    [d,t2Of(d)].forEach(x=>{if(x&&x.dreq)x.dreq=dreq(x).filter(y=>y.m!==S.me)});
+    toast("Abgesagt – der Tag steht jetzt auf „Off“. „On“ holt ihn zurück."); render(); return}
+  const o=t2Of(d), r2=o?roleOf(o,S.me):null; let tk=k;   // an welchen Tisch es geht: wo man sitzt, sonst wo noch Platz ist
+  if((r2&&r2.r!=="wait")||(was!=="go"&&!roleOf(d,S.me)&&!freeSeatList(d).length&&o&&freeSeatList(o).length)) tk=k+"#2";
+  let sag=was==="join"?"Tippe einen roten Platz an – dann bist du dabei":"";
+  if(was==="wait"&&!roleOf(d,S.me)&&!sitztAnd(d,S.me)&&!isGeber(S.me)){
+    if(freeSeatList(d).length||(o&&freeSeatList(o).length)) sag="Gerade ist ein Platz frei geworden – tippe ihn an";
+    else{d.wait.push(S.me);log(`${nm(S.me)} kommt in den Wartebereich`);sag=`Du stehst auf Platz ${d.wait.length} der Warteliste`}}
+  OV_M=null;ADM_MV=null;openForm=null;pick={mine:null,guest:null};S.sel=tk;{const dd=new Date(bk(k)+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}S.tab="kalender";render();
+  const el=document.querySelector(tno(tk)===2?".ev2":"#event");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"});
+  if(sag)toast(sag);
+});
+// Spieler-Karte des Vorstands: ein Tipp daneben schließt sie; × und die Knöpfe in der Karte laufen über die normale Klick-Behandlung
+document.addEventListener("click",e=>{if(OV_M!=null&&e.target.classList&&e.target.classList.contains("ov-sheet")){OV_M=null;render()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-evp]");if(b&&EV_SHOW)evFoto(EV_FI+(+b.dataset.evp),true)});
+{let x0=null;document.addEventListener("touchstart",e=>{x0=e.target.closest&&e.target.closest(".evf-ph")?e.touches[0].clientX:null},{passive:true});
+ document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)evFoto(EV_FI+(dx<0?1:-1),true)},{passive:true})}
 // Zwei Tische: ein Tipp in einen Tisch macht ihn zum gewählten Tisch – offene Formulare des anderen gehen zu
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tk]"),tk=b&&b.dataset.tk;if(tk&&tk!==S.sel&&S.days[tk]){S.sel=tk;openForm=null;pick={mine:null,guest:null};MOVE_TO=null;GE_OPEN=null}},true);
 document.addEventListener("keydown",e=>{const tcx=e.target.closest&&(e.target.closest("[data-tcenter]")||e.target.closest("[data-dchair]"));if(tcx&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tcx.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}const sp=e.target.closest&&e.target.closest("[data-seat]");if(sp&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sp.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
@@ -2009,7 +2223,7 @@ document.addEventListener("click",e=>{
     }
     const an=!r0||r0.r==="wait"?sitztAnd(d,S.me):null;   // sitzt schon am anderen Tisch: Wechsel anbieten (nur ICH allein), sonst erklären
     if(an){if(live&&an.r==="player"){MOVE_TO=MOVE_TO&&MOVE_TO.k===S.sel&&MOVE_TO.i===si?null:{k:S.sel,i:si};openForm=null;render();const ms=document.querySelector(".mvsheet");if(ms&&ms.scrollIntoView)ms.scrollIntoView({block:"nearest",behavior:"smooth"});return}
-      toast(`Du bist an diesem Abend schon an Tisch ${tnoOf(andT(d))}. Erst dort absagen.`);return}
+      toast(`Du bist an diesem Abend schon ${tan(tnoOf(andT(d)))}. Erst dort absagen.`);return}
     if(live&&r0&&(r0.r==="player"||r0.r==="host"||r0.r==="guest")){MOVE_TO=MOVE_TO&&MOVE_TO.k===S.sel&&MOVE_TO.i===si?null:{k:S.sel,i:si};openForm=null;render();const ms=document.querySelector(".mvsheet");if(ms&&ms.scrollIntoView)ms.scrollIntoView({block:"nearest",behavior:"smooth"});return}
     let why="Dieser Platz ist schon besetzt.";
     if(d.result&&d.result.done) why="Dieser Abend ist schon vorbei.";
@@ -2036,7 +2250,7 @@ document.addEventListener("click",e=>{
     t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
   if(t.dataset.fv!=null){const hid=document.getElementById(t.dataset.fvt+"var");if(hid)hid.value=t.dataset.fv;t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
   if(t.dataset.act==="bdTog"){BD_OPEN=!BD_OPEN;boardNext();return}
-  if(t.dataset.tab){S.tab=t.dataset.tab;openForm=null;render();window.scrollTo(0,0);return}
+  if(t.dataset.tab){S.tab=t.dataset.tab;openForm=null;ADM_TAP="wahl";render();window.scrollTo(0,0);return}
   if(t.id==="logout"){if(!t.classList.contains("go")){t.classList.add("go");setTimeout(()=>{t.click();t.classList.remove("go")},480);return}rpc("m2r_chat_bye",{p_token:TOKEN}).catch(()=>{});CHAT.open=false;rpc("m2r_logout",{p_token:TOKEN}).catch(()=>{});setToken(null);ME=null;showLogin();return}
   if(t.dataset.act==="admAdd"){
     const name=document.getElementById("admname").value.trim(), nv=document.getElementById("admnr").value.trim();
@@ -2127,7 +2341,7 @@ document.addEventListener("click",e=>{
       .then(()=>render()).catch(e=>{t.disabled=false;toast(e.message||"Keine Verbindung")});
     return;
   }
-  if(t.dataset.act==="admCalNav"){const d=+t.dataset.d;ADM_CAL=new Date(ADM_CAL.getFullYear(),ADM_CAL.getMonth()+d,1);render();return}
+  if(t.dataset.act==="admDayTog"&&ADM_TAP==="wahl"){toast("Dieser Tag ist zu. Stell über dem Kalender auf „Tag auf / zu“ – dann öffnet ein Tipp ihn wieder.");return}
   if(t.dataset.act==="admTap"){ADM_TAP=t.dataset.m;render();return}
   if(t.dataset.act==="admPlay"||(t.dataset.act==="admDayTog"&&ADM_TAP==="play")){
     if(!(ME&&ME.admin)) return;
@@ -2154,7 +2368,7 @@ document.addEventListener("click",e=>{
     if(ACT_PICK!==kk+":"+m){ACT_PICK=kk+":"+m;render();return}
     ACT_PICK=null; if(!dd) return;
     if(hasDealer(dd)&&dd.dealer===m){render();return}
-    {const ra=sitztAnd(dd,m);if(ra){toast(ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon an Tisch ${tnoOf(andT(dd))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);render();return}}
+    {const ra=sitztAnd(dd,m);if(ra){toast(ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon ${tan(tnoOf(andT(dd)))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);render();return}}
     dd.wait=dd.wait.filter(x=>x!==m); dd.interest=(dd.interest||[]).filter(x=>x!==m); dd.dealer=m;
     log(`${no(m)} ${nm(m)} ist Kartengeber am ${dateLabel(kk)} – zugesagt vom Vorstand`); toast(`Kartengeber: ${no(m)} ${nm(m)}`); pushNow(); render(); return;
   }
@@ -2176,6 +2390,30 @@ document.addEventListener("click",e=>{
   }
   if(t.dataset.act==="admMore"){const nr=+t.dataset.nr;ADM_ROW=ADM_ROW===nr?0:nr;render();return}
   if(t.dataset.act==="admHide"){ADM_HIDE=!ADM_HIDE;render();return}
+  if(t.dataset.act==="admEinl"){   // Vorstand: Spieler als „eingeladen“ abhaken (noch mal tippen nimmt es zurück)
+    if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), B=S.days[K], m=+t.dataset.m; if(!B||MEM[m]==null) return;
+    const L=B.einl||(B.einl=[]), i=L.indexOf(m); if(i<0)L.push(m);else{L.splice(i,1);if(!L.length)delete B.einl}
+    toast(i<0?`${nm(m)} ist als eingeladen abgehakt`:`${nm(m)}: Haken entfernt`); render(); return}
+  if(t.dataset.act==="admTeil"||t.dataset.act==="admTeilOk"){   // Vorstand: Einladung (Video + Text) über das Teilen des Handys schicken, danach als eingeladen abhaken
+    if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), m=+t.dataset.m; if(!S.days[K]||MEM[m]==null) return;
+    if(t.dataset.act==="admTeilOk"){askHide();if(einlHaken(K,m))toast(`${nm(m)} ist als eingeladen abgehakt`);return}
+    if(!EINL_FILE&&EINL_LADE){toast("Das Video lädt noch – tippe in ein paar Sekunden nochmal");return}
+    einlTeilen(K,m);return}
+  if(t.dataset.act==="admSchl"){if(!(ME&&ME.admin))return;SCHL=+t.dataset.m;SCHL_D=false;schlShow();return}   // Vorstand: Spieler schlummern lassen
+  if(t.dataset.act==="admSchlDat"){SCHL_D=true;schlShow();return}
+  if(t.dataset.act==="admSchlSet"||t.dataset.act==="admSchlAuf"){
+    if(!(ME&&ME.admin)) return; const m=+t.dataset.m; if(MEM[m]==null) return;
+    if(t.dataset.act==="admSchlAuf"){if(S.closed.schlaf){delete S.closed.schlaf[m];if(!Object.keys(S.closed.schlaf).length)delete S.closed.schlaf}toast(`${nm(m)} ist wieder wach`);render();return}
+    const n=+t.dataset.n, bis=n>0?schlafIn(n):((document.getElementById("schlbis")||{}).value||"");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(bis)||bis<=key(today)){toast("Bitte einen Tag in der Zukunft wählen");return}
+    keepUndo(); (S.closed.schlaf||(S.closed.schlaf={}))[m]=bis; SCHL=null; askHide();
+    toast(`${nm(m)} schlummert bis ${dmy(bis)}`); render(); return}
+  if(t.dataset.act==="admNein"||t.dataset.act==="admNeinX"){   // Vorstand: Spieler für diesen Abend als „hat abgesagt“ eintragen oder das zurücknehmen
+    if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), B=S.days[K], m=+t.dataset.m; if(!B||MEM[m]==null) return;
+    if(t.dataset.act==="admNeinX"){B.nein=(B.nein||[]).filter(x=>x!==m);if(!B.nein.length)delete B.nein;toast(`${nm(m)}: Absage zurückgenommen`);render();return}
+    if(tKeys(K).some(x=>players(S.days[x]).includes(m))){toast(`${nm(m)} sitzt am Tisch – erst vom Tisch nehmen`);render();return}
+    keepUndo(); (B.nein||(B.nein=[])).includes(m)||B.nein.push(m); B.wait=(B.wait||[]).filter(x=>x!==m); B.interest=(B.interest||[]).filter(x=>x!==m);
+    toast(`${nm(m)} ist als abgesagt eingetragen`); render(); return}
   if(t.dataset.act==="admClear"){
     if(!(ME&&ME.admin)) return;
     const nr=+t.dataset.nr, n3=String(nr).padStart(3,"0"), x=(ADMIN||[]).find(y=>y.nr===nr), wer=x&&(x.nickname||x.real_name)?` (${x.nickname||x.real_name})`:"";
@@ -2243,7 +2481,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.cal){calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+(+t.dataset.cal),1);render();return}
   if(t.dataset.day){OV_M=null;ADM_MV=null;S.sel=t.dataset.day;{const dd=new Date(bk(t.dataset.day)+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}openForm=null;if(t.dataset.goto)S.tab="kalender";render();if(t.dataset.goto)window.scrollTo(0,0);else if(t.classList.contains("cal-d")){const ev=document.getElementById("event");if(ev)ev.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}return}
   const k=t.dataset.k||S.sel,d=S.days[k],a=t.dataset.act;
-  if(d&&["host","guest","solo","plusone","hostform","guestform","wait"].includes(a)&&sitztAnd(d,S.me)){toast(`Du bist an diesem Abend schon an Tisch ${tnoOf(andT(d))}. Erst dort absagen.`);return}
+  if(d&&["host","guest","solo","plusone","hostform","guestform","wait"].includes(a)&&sitztAnd(d,S.me)){toast(`Du bist an diesem Abend schon ${tan(tnoOf(andT(d)))}. Erst dort absagen.`);return}
   if(a==="hostform"){openForm=openForm==="host"?null:"host";pick={mine:null,guest:null};render();return}
   if(a==="guestform"){openForm=openForm==="guest"?null:"guest";render();return}
   if(a==="host"){
@@ -2267,6 +2505,9 @@ document.addEventListener("click",e=>{
     h.guests.push(S.me); log(`${nm(S.me)} nimmt den Gastplatz von ${nm(h.m)}`); openForm=null; toast("Du sitzt am Tisch"); render(); return;
   }
   if(a==="wait"){d.wait.push(S.me);log(`${nm(S.me)} kommt in den Wartebereich`);toast(`Du stehst auf Platz ${d.wait.length} der Warteliste`);render();return}
+  if(a==="interest"){const B0=S.days[bk(k)],o0=t2Of(B0);   // gibt es den Wartelistentisch, setzt „evtl.“ dort auf den ersten freien Platz
+    if(o0&&!o0.result&&!startedDay(bk(k)+"#2",o0)&&!(B0.interest||[]).includes(S.me)&&!roleOf(B0,S.me)&&!sitztAnd(B0,S.me)&&!isGeber(S.me)){const f0=freeSeatList(o0);if(f0.length){solo(o0).push({m:S.me,seat:f0[0]});toast("Du sitzt am Wartelistentisch – ohne feste Zusage");S.sel=bk(k)+"#2";render();return}}
+  }
   if(a==="interest"){const i=d.interest.indexOf(S.me);i<0?d.interest.push(S.me):d.interest.splice(i,1);toast(i<0?"Vorgemerkt – keine feste Zusage":"Vormerkung entfernt");render();return}
   if(a==="leave"){
     const r=roleOf(d,S.me); if(!r) return;
@@ -2338,12 +2579,19 @@ document.addEventListener("click",e=>{
   if(a==="pickNames"){PICK_NAMES=!PICK_NAMES;pickShow();render();return}
   if(a==="admDaySel"){ADM_DAY=k;S.sel=k;ADM_MV=null;{const dd=new Date(k+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}render();return}
   if(a==="admTour"){if(!(ME&&ME.admin))return;const bv=readBlinds("a");if(bv===false)return;d.variant=+document.getElementById("avar").value;d.start=document.getElementById("astart").value;if(bv){d.bv=bv;delete d.blind}d.tlock={by:"admin",at:Date.now()};d.sugg={};newsAll(d,`Es wird ${VARIANTS[d.variant]} gespielt · Beginn ${d.start} Uhr${bvOk(d)?" · "+blindOf(d):""}.`);log(`Turnier am ${dateLabel(k)} vom Vorstand festgelegt: ${turnierTxt(d)}`);toast("Festgelegt");render();return}
+  if(a==="admEv"||a==="admEvSave"||a==="admEvShow"){   // Vorstand: Event-Flyer für diesen Abend
+    if(!(ME&&ME.admin)||!d) return; const K=bk(k), B=S.days[K];
+    if(a==="admEv"){if(flyAn(B)){delete B.ev;B.evoff=true;toast("Flyer ist für diesen Abend aus")}else{delete B.evoff;B.ev={t:"",x:"",at:Date.now()};evMark(evId(K,B));log(`Event-Flyer für ${dateLabel(K)} eingeschaltet (Vorstand)`);toast("Flyer ist an – er ploppt bei jedem Anmelden auf")}render();return}
+    const t1=((document.getElementById("evt")||{}).value||"").trim().slice(0,30), x1=((document.getElementById("evx")||{}).value||"").trim().slice(0,90);
+    if(a==="admEvShow"){evOpen(K,{t:t1,x:x1});return}
+    delete B.evoff;B.ev={t:t1,x:x1,at:(B.ev&&B.ev.at)||Date.now()};toast("Flyer gespeichert");render();return}
+  if(a==="tnNames"){TN_ON=!TN_ON;render();return}
   if(a==="admTische"){   // Vorstand: ein Tisch oder zwei Tische an diesem Abend
     if(!(ME&&ME.admin)||!d) return; const K=bk(k), B=S.days[K], n=+t.dataset.n, t2=t2Of(B);
     if(n===2&&!t2){if(B.result){toast("Das Turnier läuft schon – jetzt geht kein zweiter Tisch mehr");return}
       B.t2={variant:B.variant,bv:B.bv,blind:B.blind,hosts:[],players:[],dealer:null,result:null}; ADM_TB=2; ADM_MV=null;
       log(`Zweiter Tisch am ${dateLabel(K)} aufgemacht (Vorstand)`); promote(K+"#2"); toast("Zweiter Tisch ist offen")}
-    else if(n===1&&t2){if(used(t2)||hasDealer(t2)||t2.result){toast("An Tisch 2 sitzt noch jemand – erst umsetzen oder vom Tisch nehmen");return}
+    else if(n===1&&t2){if(used(t2)||hasDealer(t2)||t2.result){toast("Am Wartelistentisch sitzt noch jemand – erst umsetzen oder vom Tisch nehmen");return}
       delete B.t2; ADM_TB=1; ADM_MV=null; if(bk(S.sel)===K) S.sel=K; log(`${dateLabel(K)}: wieder ein Tisch (Vorstand)`); toast("Wieder ein Tisch")}
     render(); return}
   if(a==="admTb"){ADM_TB=+t.dataset.n===2?2:1;render();return}
@@ -2355,8 +2603,8 @@ document.addEventListener("click",e=>{
       if(src!==d){   // an den anderen Tisch: geht nur für Spieler, die allein sitzen
         if(o.w!=="p"){toast("Wer mit +1 sitzt, wechselt den Tisch nicht einzeln: erst vom Tisch nehmen, dann am anderen Tisch neu setzen");return}
         keepUndo(); src.players=solo(src).filter(x=>x!==o.p); if(src.votes)delete src.votes[o.m]; solo(d).push({m:o.m,seat:to});
-        news(d,o.m,`Der Vorstand hat dich an Tisch ${tno(k)} auf Platz ${to+1} umgesetzt.`); log(`${nm(o.m)} wurde vom Vorstand an Tisch ${tno(k)}, Platz ${to+1} gesetzt (${dateLabel(k)})`);
-        const von=ADM_MVK; ADM_MV=null; promote(von); toast(`An Tisch ${tno(k)}, Platz ${to+1} umgesetzt`); render(); return}
+        news(d,o.m,`Der Vorstand hat dich ${tan(tno(k))} auf Platz ${to+1} umgesetzt.`); log(`${nm(o.m)} wurde vom Vorstand ${tan(tno(k))}, Platz ${to+1} gesetzt (${dateLabel(k)})`);
+        const von=ADM_MVK; ADM_MV=null; promote(von); toast(`${tan(tno(k),1)}, Platz ${to+1} umgesetzt`); render(); return}
       if(o.w==="p")o.p.seat=to;else if(o.w==="h")o.h.seat=to;else o.h.gseat=to;news(d,o.m,`Der Vorstand hat dich auf Platz ${to+1} umgesetzt.`);
       log(`${nm(o.m)} wurde von Platz ${ADM_MV+1} auf Platz ${to+1} gesetzt`);toast(`Auf Platz ${to+1} umgesetzt`);ADM_MV=null;render();return}
     if(a==="admSeatDel"){const o=M[+t.dataset.s];if(!o)return;if(!sure(t,`${nm(o.m)} vom Tisch nehmen (Platz ${+t.dataset.s+1})?`,"Ja, vom Tisch nehmen"))return;keepUndo();
@@ -2396,7 +2644,7 @@ document.addEventListener("click",e=>{
     const mv=MOVE_TO, o=andT(d), an=o?roleOf(o,S.me):null; MOVE_TO=null;
     if(!mv||mv.k!==k||!an||an.r!=="player"||roleOf(d,S.me)||d.result||startedDay(k,d)||takenSeats(d).includes(mv.i)){toast("Der Platz ist nicht mehr frei");render();return}
     keepUndo(); o.players=solo(o).filter(x=>x!==an.p); if(o.votes)delete o.votes[S.me]; solo(d).push({m:S.me,seat:mv.i});
-    log(`${nm(S.me)} wechselt am ${dateLabel(k)} an Tisch ${tno(k)}, Platz ${mv.i+1}`); promote(bk(k)+(tno(k)===2?"":"#2")); toast(`Du sitzt jetzt an Tisch ${tno(k)}, Platz ${mv.i+1}`); render(); return}
+    log(`${nm(S.me)} wechselt am ${dateLabel(k)} ${tan(tno(k))}, Platz ${mv.i+1}`); promote(bk(k)+(tno(k)===2?"":"#2")); toast(`Du sitzt jetzt ${tan(tno(k))}, Platz ${mv.i+1}`); render(); return}
   if(a==="mvMe"||a==="mvPlus"){
     const r=roleOf(d,S.me), mv=MOVE_TO; MOVE_TO=null;
     if(!mv||mv.k!==k||!r||d.result||startedDay(k,d)||takenSeats(d).includes(mv.i)){toast("Der Platz ist nicht mehr frei");render();return}
@@ -2463,7 +2711,7 @@ document.addEventListener("click",e=>{
     if(!(ME&&ME.admin)) return; const m=+t.dataset.m;
     if(a==="geberOk"){
       if(hasDealer(d)){toast("Es gibt schon einen Kartengeber");render();return}
-      const r0=roleOf(d,m), ra=sitztAnd(d,m); if((r0&&r0.r!=="wait")||ra){toast(ra&&ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon an Tisch ${tnoOf(andT(d))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);return}
+      const r0=roleOf(d,m), ra=sitztAnd(d,m); if((r0&&r0.r!=="wait")||ra){toast(ra&&ra.r==="dealer"?`${no(m)} gibt an diesem Abend schon ${tan(tnoOf(andT(d)))}`:`${no(m)} sitzt an diesem Abend schon am Tisch`);return}
       d.wait=d.wait.filter(x=>x!==m); d.interest=d.interest.filter(x=>x!==m); {const o=andT(d);if(o)o.dreq=dreq(o).filter(x=>x.m!==m)}
       d.dealer=m; log(`${no(m)} ${nm(m)} ist Kartengeber am ${dateLabel(k)} – zugesagt vom Vorstand`); toast(`Kartengeber: ${no(m)} ${nm(m)}`);
     } else { d.dreq=dreq(d).filter(x=>x.m!==m); toast("Anfrage abgelehnt"); }
@@ -2530,7 +2778,7 @@ Danach kann sich niemand mehr anmelden oder absagen.`,"Ja, starten"))return;d.re
 let snap=null, pushing=false, pending=false;
 document.addEventListener("click",()=>{snap=ME?sharedJSON():null;U0=ME?Object.fromEntries(Object.keys(S.days).flatMap(tKeys).map(k=>[k,used(S.days[k])])):null},true);
 document.addEventListener("keydown",()=>{snap=ME?sharedJSON():null},true);
-function afterAction(){ runCheck(); if(snap!=null&&sharedJSON()!==snap){snap=null;pushNow()} else snap=null }
+function afterAction(){ runCheck(); if(snap!=null&&sharedJSON()!==snap){neinClean();if(ME&&ME.admin)schlafClean();snap=null;pushNow()} else snap=null }
 document.addEventListener("click",()=>setTimeout(afterAction,0));
 document.addEventListener("keydown",()=>setTimeout(afterAction,0));
 function syncDot(ok){const s=document.getElementById("sync");if(s){s.classList.toggle("off",!ok);s.title=ok?"Verbunden":"Keine Verbindung"}}
@@ -2621,7 +2869,7 @@ function showLogin(msg){
     try{
       const r=await rpc("m2r_login",{p_nr:nr,p_pin:pin});
       if(!r.ok){err.textContent=r.msg;b.disabled=false;return}
-      setToken(r.token);
+      setToken(r.token); try{sessionStorage.removeItem(EV_KEY)}catch(e){}   // nach jedem Anmelden kommt der Flyer wieder
       if(r.setup) showSetup(nr); else await pull(true);
     }catch(x){err.textContent="Keine Verbindung. Bitte nochmal versuchen.";b.disabled=false}
   };
