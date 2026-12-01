@@ -924,9 +924,67 @@ header.hd{position:fixed;left:0;right:0;top:0;max-width:560px;margin:0 auto;box-
 .hd-re .chatbtn{margin:0;align-self:center}
 .hd-re .plank{flex:0 0 auto;padding:0!important;margin:-4px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 .hd-row .hd-re .burn b.me-nr{font-size:20px!important;letter-spacing:3px!important}
-.hd-suits{margin-top:7px;gap:16px;font-size:20px;opacity:.9}
+.hd-mid{flex-direction:row;align-items:center;gap:5px}
+.hd-shs{display:flex;flex-direction:column;gap:2px}
+.hd-shs.li .sh:nth-child(2){margin-left:6px}.hd-shs.re .sh:nth-child(2){margin-left:6px}
+.sh{display:block;font:400 19px/1 Georgia,"Times New Roman",serif;font-style:normal;color:#060301;-webkit-text-stroke:1px #8a6238;text-shadow:0 0 2px rgba(225,185,125,.8),0 1px 1px rgba(255,225,170,.45),0 -1px 2px #000;transition:transform .12s ease,color .12s ease,text-shadow .12s ease}
+.sh.lit{color:#fff;-webkit-text-stroke:0;transform:scale(1.45);text-shadow:0 0 3px #fff,0 0 9px #FFC25A,0 0 18px #FF7A00,0 0 30px #FF4A00}
+.sh.win{color:#FFF1C9;-webkit-text-stroke:0;transform:scale(1.25);text-shadow:0 0 3px #fff,0 0 9px #FFD86B,0 0 20px #FF9A00;animation:shWin 1.1s ease-in-out infinite alternate}
+.sh.r.win{color:#FF6F82;text-shadow:0 0 3px #fff,0 0 9px #FF2D4A,0 0 20px #FF2D4A}
+@keyframes shWin{to{transform:scale(1.45)}}
 .hd-re{gap:0}
-.saloon{top:calc(3px + env(safe-area-inset-top,0px))}
+.hd .hd-row{position:relative;min-height:66px}
+.saloon{left:0;top:50%;margin-top:-34px;transform:scale(1.2);transform-origin:0 50%}
+.hd-re{display:grid;place-items:center;justify-self:center}
+.hd-re>*{grid-area:1/1}
+.hd-re .chatbtn{position:relative;z-index:1}
+.hd-re .plank{margin:0!important;z-index:0;opacity:.42;transform:translateY(13px)}
+.hd-row .hd-re .burn b.me-nr{font-size:30px!important;letter-spacing:5px!important}
+/* Kopf, Fassung 3: Zeichen verstreut ums Logo, CHAT als Chip-Sonne in der Ecke, Nummer rechts in der schwarzen Leiste */
+.hd-mid{position:relative;display:block;padding:0 14px}
+.hd-shs{display:contents}
+.hd-mid .sh{position:absolute;margin:0!important;font-size:18px}
+.hd-shs.li .sh:nth-child(1){left:-6px;top:-13px;rotate:-16deg}
+.hd-shs.li .sh:nth-child(2){left:44px;bottom:-17px;rotate:11deg}
+.hd-shs.re .sh:nth-child(1){right:40px;top:-16px;rotate:13deg}
+.hd-shs.re .sh:nth-child(2){right:-7px;bottom:-13px;rotate:-9deg}
+.hd-re{display:block;justify-self:end;margin-right:2px}
+.hd-re .chatbtn{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4BE88A,#149A4C 55%,#07552A);box-shadow:inset 0 0 0 3px #06401f,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #149A4C,0 0 10px #3BEA62,0 0 24px rgba(59,234,98,.75),0 0 44px rgba(59,234,98,.35)}
+.hd-re .chatbtn::before{content:"";position:absolute;inset:5px;border-radius:50%;border:3px dashed rgba(255,255,255,.9);animation:sonneDreh 26s linear infinite}
+.hd-re .chatbtn::after{content:"";position:absolute;inset:-15px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(150,255,185,.9) 0 6deg,transparent 6deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 0 32px,#000 33px,rgba(0,0,0,.25) 43px,transparent 44px);mask:radial-gradient(circle,transparent 0 32px,#000 33px,rgba(0,0,0,.25) 43px,transparent 44px);animation:sonneDreh 26s linear infinite reverse}
+@keyframes sonneDreh{to{transform:rotate(360deg)}}
+.hd-re .chatbtn b{position:relative;font:800 13px/1 "Zilla Slab",Georgia,serif;letter-spacing:.6px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.5);animation:none}
+.hd-re .chatbtn.on b{color:#EFFFF3}
+.hd-re .chatbtn{align-content:center;gap:1px}.hd-re .chatbtn #onlN{position:relative;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.hd-re .chatbtn i{position:absolute;right:1px;top:1px;z-index:2;width:11px;height:11px;border:2px solid #fff}
+@media (prefers-reduced-motion:reduce){.hd-re .chatbtn::before,.hd-re .chatbtn::after{animation:none}}
+.hd-bw{position:relative}
+#live.board{padding-right:78px}
+body.chat-full #live.board{padding-right:10px}
+.hd-bw .hd-nr .burn b{background:none!important}
+.hd-bw .hd-nr .burn{background:none!important;box-shadow:none!important;padding:0!important}
+.hd-bw .hd-nr{position:absolute;right:16px;top:0;height:37px;display:flex;align-items:center;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}
+body.chat-full .hd-nr{display:none}
+.hd-bw .hd-nr::before,.hd-bw .hd-nr::after,.hd-bw .hd-nr .syncdot{display:none!important}
+.hd-bw .hd-nr .burn b.me-nr{font:700 22px/1 "Zilla Slab",Georgia,serif!important;letter-spacing:3px!important;color:#FFE6C4!important;text-shadow:0 0 2px #fff,0 0 6px #D98A45,0 0 14px #B8622A,0 0 26px #9A4E1E!important}
+/* CHAT-Chip in me2room-Rot; bei neuer Nachricht leuchtet die Mitte grün */
+.hd-re .chatbtn{background:radial-gradient(circle at 35% 30%,#FF6B7D,#C8102E 55%,#7A0A1C);box-shadow:inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 3px 0 #4A0612,0 0 12px #FF2D4A,0 0 26px rgba(255,45,74,.75),0 0 46px rgba(255,45,74,.35);transition:box-shadow .3s ease}
+.hd-re .chatbtn::after{background:repeating-conic-gradient(from 0deg,rgba(255,150,165,.9) 0 6deg,transparent 6deg 22.5deg)}
+.hd-re .chatbtn b,.hd-re .chatbtn.on b{font:700 14px/1 "Zilla Slab",Georgia,serif;letter-spacing:.4px;color:#FFE9EC;text-shadow:0 0 2px #fff,0 0 6px #FF4D63,0 0 12px #FF2D4A,0 2px 0 #7A111E;animation:neonHum 6s ease-in-out infinite}
+.hd-re .chatbtn.new i{display:none}
+.hd-re .chatbtn.new{background:radial-gradient(circle at 50% 50%,#B9FFD0 0,#3BEA62 30%,#149A4C 52%,#C8102E 56%,#7A0A1C);animation:chatGruen 1.3s ease-in-out infinite alternate}
+.hd-re .chatbtn.new b{color:#F2FFF5;text-shadow:0 0 2px #fff,0 0 6px #5CFF85,0 0 12px #3BEA62,0 2px 0 #0E5A22}
+@keyframes chatGruen{from{box-shadow:inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 3px 0 #4A0612,0 0 12px #FF2D4A,0 0 26px rgba(255,45,74,.75)}to{box-shadow:inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,inset 0 0 22px 12px rgba(59,234,98,.95),0 3px 0 #4A0612,0 0 12px #FF2D4A,0 0 26px rgba(255,45,74,.75)}}
+/* CHAT-Chip in 3D: schräg liegender Chip mit Rand-Dicke, Glanz und weichem Lichtschein statt Strahlen */
+.hd-re{margin-right:6px}
+.hd-re .chatbtn{transform:perspective(240px) rotateX(26deg);background:linear-gradient(165deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 38% 28%,#FF8C9A,#D5122F 52%,#8A0B20);box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 14px rgba(255,45,74,.7),0 0 30px rgba(255,45,74,.35);animation:chipSchein 2.6s ease-in-out infinite alternate}
+.hd-re .chatbtn::after{display:none}
+.hd-re .chatbtn::before{inset:6px;border-width:2.5px;animation-duration:40s}
+.hd-re .chatbtn b,.hd-re .chatbtn.on b{font-size:14.5px;text-shadow:0 0 2px #fff,0 0 6px #FF4D63,0 0 12px #FF2D4A,0 1px 0 #7A111E,0 2px 0 #5a0c16,0 3px 3px rgba(0,0,0,.6)}
+@keyframes chipSchein{from{box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 12px rgba(255,45,74,.6),0 0 26px rgba(255,45,74,.25)}to{box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 22px rgba(255,90,110,1),0 0 50px rgba(255,45,74,.6)}}
+.hd-re .chatbtn.new{background:linear-gradient(165deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 50% 50%,#B9FFD0 0,#3BEA62 30%,#149A4C 52%,#C8102E 56%,#8A0B20);animation:chatGruen 1.3s ease-in-out infinite alternate}
+@keyframes chatGruen{from{box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 12px rgba(255,45,74,.6),0 0 26px rgba(255,45,74,.25)}to{box-shadow:inset 0 0 20px 11px rgba(59,234,98,.95),inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 20px rgba(92,255,133,.9),0 0 44px rgba(59,234,98,.5)}}
+@media (prefers-reduced-motion:reduce){.hd-re .chatbtn{animation:none}}
 </style>
 </head>
 <body>
@@ -934,10 +992,10 @@ header.hd{position:fixed;left:0;right:0;top:0;max-width:560px;margin:0 auto;box-
   <header class="hd">
     <div class="hd-row">
       <button id="logout" class="saloon" aria-label="Abmelden"><i class="sl-post l"></i><i class="sl-post r"></i><i class="sl-door l"></i><i class="sl-door r"></i><span class="sl-sign">raus</span></button>
-      <div class="hd-mid"><h1 class="neon" aria-label="me2room"><span class="nx">me</span><span class="nchip" aria-hidden="true"><span>2</span></span><span class="nx">room</span></h1><div class="lg-suits hd-suits" aria-hidden="true"><span>♠</span><span class="r">♥</span><span class="r">♦</span><span>♣</span></div></div>
-      <div class="hd-re"><div class="plank"><span class="burn" id="mename">–</span><i class="syncdot" id="sync" title="Verbunden"></i></div></div>
+      <div class="hd-mid"><span class="hd-shs li" aria-hidden="true"><i class="sh">♠︎</i><i class="sh r">♥︎</i></span><h1 class="neon" aria-label="me2room"><span class="nx">me</span><span class="nchip" aria-hidden="true"><span>2</span></span><span class="nx">room</span></h1><span class="hd-shs re" aria-hidden="true"><i class="sh r">♦︎</i><i class="sh">♣︎</i></span></div>
+      <div class="hd-re"></div>
     </div>
-    <div class="board" id="live" aria-live="polite"></div>
+    <div class="hd-bw"><div class="board" id="live" aria-live="polite"></div><div class="plank hd-nr"><span class="burn" id="mename">–</span><i class="syncdot" id="sync" title="Verbunden"></i></div></div>
   </header>
   <main id="view"></main>
 </div>
@@ -3732,8 +3790,8 @@ if(lg){
 }
 c.classList.remove("back","red","edge","cw","ck");sp.textContent="2";c.style.animation="none";c.style.transition="none";c.style.transform="rotateY(0)";void c.offsetWidth;
 c.style.transition="transform 1.6s cubic-bezier(.12,.6,.18,1)";c.style.transform="rotateY("+(1800+(edge?80:0))+"deg)";
-{const hb=document.querySelector(".hd-suits"),hs=hb?[...hb.querySelectorAll("span")]:[],end=back?si:Math.floor(Math.random()*4);let cur=-1,t=80,el=0;
- if(hb){hb.classList.add("play");hs.forEach(x=>x.classList.remove("lit","win"));
+{const hs=[...document.querySelectorAll(".hd-mid .sh")],hb=hs.length,end=back?si:Math.floor(Math.random()*4);let cur=-1,t=80,el=0;
+ if(hb){hs.forEach(x=>x.classList.remove("lit","win"));
   const hop=()=>{el+=t;if(el>=1560){hs.forEach((x,j)=>{x.classList.remove("lit");x.classList.toggle("win",j===end)});return}
    let n;do{n=Math.floor(Math.random()*4)}while(n===cur);cur=n;hs.forEach((x,j)=>x.classList.toggle("lit",j===n));t=Math.min(300,t*1.13);setTimeout(hop,t)};hop()}}
 setTimeout(()=>{if(back){last=si;sp.textContent=su[0];c.classList.add("back");if(!su[1])c.classList.add("ck")}},1100);
