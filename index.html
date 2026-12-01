@@ -419,7 +419,7 @@ details.setup .hc-body{padding:0 0 14px}
 .cdbar{display:flex;align-items:center;gap:10px;padding:10px 14px!important}
 .cdbar .cd-lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .cdbar .hd-cd{flex:1;justify-content:flex-start}
-.offbtn{padding:4px 10px;border-radius:999px;border:1.5px solid #FF2D4A;background:transparent;color:#FF5A6E;box-shadow:0 0 8px rgba(255,45,74,.45);font:700 12px Figtree,sans-serif;cursor:pointer}
+.off-oben{display:flex;justify-content:flex-end;margin:0 2px 8px}.off-oben .offbtn{padding:7px 14px;font-size:13px}.offbtn{padding:4px 10px;border-radius:999px;border:1.5px solid #FF2D4A;background:transparent;color:#FF5A6E;box-shadow:0 0 8px rgba(255,45,74,.45);font:700 12px Figtree,sans-serif;cursor:pointer}
 .onbtn{padding:8px 18px;border-radius:999px;border:1.5px solid var(--host);background:rgba(59,234,98,0.18);color:var(--host);font:800 14px Figtree,sans-serif;cursor:pointer;box-shadow:0 0 12px -4px var(--host)}
 .offlist{margin:6px 0 0;font-size:12.5px;color:#c9ccd2}
 .cal-d.c-go{background:rgba(20,110,60,.38);border-color:#3BEA62;box-shadow:0 0 0 1px #3BEA62,0 0 12px -2px #3BEA62}
@@ -1389,8 +1389,10 @@ function viewKalender(){
   let h="";
   if(GSEAT!=null&&ME&&ME.admin) h+=`<div class="gseat-bar"><span>Platz für <b>${escH(nm(GSEAT))}</b>: Tag wählen, dann freien Platz antippen</span><button class="btn btn-line" data-act="gSeatStop">Abbrechen</button></div>`;
   h+=newsBox();
+  {const rs=tks.map(x=>roleOf(S.days[x],S.me)).find(r=>r&&r.r!=="wait");   // wer keinen Platz hat, kann den Tag oben mit einem Tipp absagen
+   if(!rs&&!eveDone(B)&&Date.now()<startTs(K,B)) h+=`<div class="off-oben"><button type="button" class="offbtn" data-act="dayOff" data-k="${K}">Ich kann an dem Tag nicht</button></div>`}
   tks.forEach((k,ti)=>{h+=tischAn(k,k===akt,()=>tischTeil(k,ti,tks.length>1))});
-  h+=`<section class="panel cdbar"><span class="cd-lbl">Start in</span><span class="cd hd-cd" id="cd" data-t="${startTs(K,B)}" data-done="${eveDone(B)?1:0}" role="timer"><span class="cd-v" id="cdv">–</span></span><button type="button" class="offbtn" data-act="dayOff" title="An diesem Tag kann ich nicht">Off</button></section>`;
+  // die Leiste „Start in …“ gibt es nicht mehr; „Ich kann an dem Tag nicht“ steht jetzt oben
   h+=monthCal(K);
   tks.forEach(k=>{if(ME&&ME.admin&&DCH_OPEN===k) h+=adminDealerPanel(S.days[k],k)});
   h+=admTisch();
@@ -1943,7 +1945,7 @@ function clearMember(m){
   [S.points,S.ppoints].forEach(o=>Object.keys(o||{}).forEach(mon=>{if(o[mon]&&typeof o[mon]==="object"&&m in o[mon]){delete o[mon][m];n++}}));
   return n;
 }
-function admTisch(){return ME&&ME.admin&&ADMIN?admPlan()+admCal()+admPlayers()+admDealerReqs():""}
+function admTisch(){return ME&&ME.admin&&ADMIN?admCal()+admPlan()+admPlayers()+admDealerReqs():""}
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   const admins=(ADMIN||[]).filter(x=>x.admin).sort((a,b)=>a.nr-b.nr);
