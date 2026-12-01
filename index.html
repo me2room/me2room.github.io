@@ -2069,9 +2069,9 @@ function evFoto(n,hand){const N=EV_FOTOS.length;if(!N)return;EV_FI=((n%N)+N)%N;i
 setInterval(()=>{if(EV_SHOW&&EV_FOTOS.length>1&&!document.hidden&&Date.now()-EV_FT>7000)evFoto(EV_FI+1)},4500);   // blättert von selbst weiter
 let EV_SHOW=null, EV_PROBE=null;   // EV_SHOW: Abend, dessen Flyer offen ist · EV_PROBE: Vorschau des Vorstands (nichts wird gemerkt)
 function evFlyer(k,probe){
-  const d=S.days[k], ev=probe||d.ev||{}, o=t2Of(d), T=o?[d,o]:[d], frei=T.reduce((a,x)=>a+freeSeatList(x).length,0);
+  const d=S.days[k], ev=probe||d.ev||{}, o=t2Of(d), T=[d], frei=freeSeatList(d).length;   // freie Plätze zählen nur am ersten Tisch; der Wartelistentisch kommt im Flyer nicht vor
   let r=roleOf(d,S.me), tn=1; if((!r||r.r==="wait")&&o){const r2=roleOf(o,S.me);if(r2&&r2.r!=="wait"){r=r2;tn=2}}
-  const wo=o?`${tnm(tn)}, `:"", ich=!r?"":r.r==="host"?`Du bist dabei – ${wo}Platz ${r.h.seat+1}`:r.r==="player"?`Du bist dabei – ${wo}Platz ${r.p.seat+1}`:r.r==="guest"?`Du bist dabei – ${wo}Platz ${r.h.gseat+1}`:r.r==="dealer"?"Du gibst an diesem Abend die Karten":`Du stehst auf der Warteliste – Platz ${d.wait.indexOf(S.me)+1}`;
+  const wo="", ich=!r?"":tn===2?"Du bist mit „evtl.“ vorgemerkt":r.r==="host"?`Du bist dabei – ${wo}Platz ${r.h.seat+1}`:r.r==="player"?`Du bist dabei – ${wo}Platz ${r.p.seat+1}`:r.r==="guest"?`Du bist dabei – ${wo}Platz ${r.h.gseat+1}`:r.r==="dealer"?"Du gibst an diesem Abend die Karten":`Du stehst auf der Warteliste – Platz ${d.wait.indexOf(S.me)+1}`;
   const vs=[...new Set(T.map(x=>x.variant===1?1:0))];
   const kn=r||isGeber(S.me)?`<button type="button" class="btn btn-brass evf-go" data-ev="go">Zum Tisch</button>`
     :(frei?`<button type="button" class="btn btn-brass evf-go" data-ev="join">Teilnehmen</button>`:`<button type="button" class="btn btn-brass evf-go" data-ev="wait">Auf die Warteliste</button>`)
@@ -2147,10 +2147,10 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     [d,t2Of(d)].forEach(x=>{if(x&&x.dreq)x.dreq=dreq(x).filter(y=>y.m!==S.me)});
     toast("Abgesagt – der Tag steht jetzt auf „Off“. „On“ holt ihn zurück."); render(); return}
   const o=t2Of(d), r2=o?roleOf(o,S.me):null; let tk=k;   // an welchen Tisch es geht: wo man sitzt, sonst wo noch Platz ist
-  if((r2&&r2.r!=="wait")||(was!=="go"&&!roleOf(d,S.me)&&!freeSeatList(d).length&&o&&freeSeatList(o).length)) tk=k+"#2";
+  if(r2&&r2.r!=="wait") tk=k+"#2";
   let sag=was==="join"?"Tippe einen roten Platz an – dann bist du dabei":"";
   if(was==="wait"&&!roleOf(d,S.me)&&!sitztAnd(d,S.me)&&!isGeber(S.me)){
-    if(freeSeatList(d).length||(o&&freeSeatList(o).length)) sag="Gerade ist ein Platz frei geworden – tippe ihn an";
+    if(freeSeatList(d).length) sag="Gerade ist ein Platz frei geworden – tippe ihn an";
     else{d.wait.push(S.me);log(`${nm(S.me)} kommt in den Wartebereich`);sag=`Du stehst auf Platz ${d.wait.length} der Warteliste`}}
   OV_M=null;ADM_MV=null;openForm=null;pick={mine:null,guest:null};S.sel=tk;{const dd=new Date(bk(k)+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}S.tab="kalender";render();
   const el=document.querySelector(tno(tk)===2?".ev2":"#event");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"});
