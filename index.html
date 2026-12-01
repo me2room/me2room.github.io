@@ -985,6 +985,20 @@ body.chat-full .hd-nr{display:none}
 .hd-re .chatbtn.new{background:linear-gradient(165deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 50% 50%,#B9FFD0 0,#3BEA62 30%,#149A4C 52%,#C8102E 56%,#8A0B20);animation:chatGruen 1.3s ease-in-out infinite alternate}
 @keyframes chatGruen{from{box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 12px rgba(255,45,74,.6),0 0 26px rgba(255,45,74,.25)}to{box-shadow:inset 0 0 20px 11px rgba(59,234,98,.95),inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b,0 14px 14px rgba(0,0,0,.7),0 0 20px rgba(92,255,133,.9),0 0 44px rgba(59,234,98,.5)}}
 @media (prefers-reduced-motion:reduce){.hd-re .chatbtn{animation:none}}
+/* Logo 33 % größer; Karten-Zeichen in Farben der Titelseite, im Hintergrund verteilt */
+.hd-mid{padding:0}
+.hd-mid h1.neon{position:relative;z-index:1;zoom:1.33}
+.hd-mid .sh{z-index:0;font:400 23px/1 Georgia,"Times New Roman",serif;color:#FFE9EC;-webkit-text-stroke:0;opacity:.8;text-shadow:0 0 6px rgba(255,255,255,.55);transition:transform .14s ease,opacity .14s ease,filter .14s ease}
+.hd-mid .sh.r{color:#FF6F82;text-shadow:0 0 8px #FF2D4A}
+.hd-shs.li .sh:nth-child(1){left:-12px;top:-15px;rotate:-16deg}
+.hd-shs.li .sh:nth-child(2){left:50px;bottom:-19px;rotate:11deg}
+.hd-shs.re .sh:nth-child(1){right:46px;top:-19px;rotate:13deg}
+.hd-shs.re .sh:nth-child(2){right:-12px;bottom:-15px;rotate:-9deg}
+.hd-mid .sh.lit{opacity:1;color:#fff;transform:scale(1.5);text-shadow:none;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #FF2D4A)}
+.hd-mid .sh.r.lit{color:#FF6F82}
+.hd-mid .sh.win,.hd-mid .sh.r.win{opacity:1;transform:scale(1.5);text-shadow:none;filter:drop-shadow(0 0 6px #FFD86B) drop-shadow(0 0 16px #FF8A00);animation:shWin2 1.1s ease-in-out infinite alternate}
+.hd-mid .sh.win{color:#FFE9EC}.hd-mid .sh.r.win{color:#FF6F82}
+@keyframes shWin2{to{transform:scale(1.75)}}
 </style>
 </head>
 <body>
