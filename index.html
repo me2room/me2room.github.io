@@ -1005,6 +1005,28 @@ body.chat-full .hd-nr{display:none}
 #event .ptitle .hd-spaet.on{background:#FFAA2E;color:#1a1004}
 .hd-spaet select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
 #event .ptitle .hd-cancel{padding:6px 9px}
+/* iPhone: keine eckigen Lichtflecken – kein zoom, kein 3D-Kippen, kein filter; Schein als runde Fläche dahinter. Nummer steht im Chip. */
+.hd-mid h1.neon{zoom:1;font-size:34.5px}
+.hd-mid .nchip{width:40px;height:40px;margin:0 3px}
+.hd-mid .nchip::before{inset:3px;border-width:4px}
+.hd-mid .nchip span{font-size:24px}.hd-mid .nchip.back span{font-size:25px}
+.hd-mid .sh.lit{filter:none;text-shadow:0 0 5px #fff,0 0 12px #FF2D4A}
+.hd-mid .sh.win,.hd-mid .sh.r.win{filter:none;text-shadow:0 0 6px #FFD86B,0 0 16px #FF8A00}
+.hd-re{position:relative}
+.hd-re::before{content:"";position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-50px 0 0 -52px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,45,74,.8) 0,rgba(255,45,74,.55) 30%,rgba(255,45,74,.18) 50%,rgba(255,45,74,0) 68%);animation:scheinPuls 2.6s ease-in-out infinite alternate}
+.hd-re:has(.chatbtn[hidden])::before{display:none}
+.hd-re:has(.chatbtn.new)::before{background:radial-gradient(circle,rgba(59,234,98,.8) 0,rgba(59,234,98,.5) 30%,rgba(59,234,98,.16) 50%,rgba(59,234,98,0) 68%)}
+@keyframes scheinPuls{from{opacity:.45}to{opacity:1}}
+.hd-re .chatbtn,.hd-re .chatbtn.new{transform:none;animation:none;box-shadow:inset 0 6px 9px rgba(255,255,255,.38),inset 0 -8px 12px rgba(0,0,0,.4),inset 0 0 0 3px #7A0A1C,inset 0 0 0 5px rgba(255,255,255,.95),inset 0 0 0 9px #C8102E,0 1px 0 #B01029,0 2px 0 #9C0E24,0 3px 0 #880C20,0 4px 0 #74091B,0 5px 0 #600716,0 6px 0 #4A0612,0 7px 1px #2c040b}
+.hd-re .chatbtn::after{display:block;inset:9px;background:radial-gradient(circle,#D8FFE4 0,#3BEA62 45%,rgba(59,234,98,0) 72%);-webkit-mask:none;mask:none;opacity:0;animation:none;z-index:0}
+.hd-re .chatbtn.new::after{animation:scheinPuls 1.2s ease-in-out infinite alternate}
+.hd-re .chatbtn.new{background:linear-gradient(165deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 38% 28%,#FF8C9A,#D5122F 52%,#8A0B20)}
+.hd-re .chatbtn::before{z-index:1}
+.hd-re .chatbtn b,.hd-re .chatbtn.on b{z-index:2;font:700 18px/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:1px;animation:none}
+.hd-re .chatbtn #onlN{z-index:2}
+.hd-bw .hd-nr{display:none!important}
+#live.board{padding-right:10px}
+@media (prefers-reduced-motion:reduce){.hd-re::before,.hd-re .chatbtn.new::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2302,7 +2324,7 @@ function render(){
   document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   document.getElementById("admtab").hidden=!ME.admin; document.getElementById("admtab2").hidden=true;
   { const nr=String(S.me+1).padStart(3,"0"), n=nm(S.me);
-    document.getElementById("mename").innerHTML=`<b class="me-nr">${nr}</b>`; }
+    document.getElementById("mename").innerHTML=`<b class="me-nr">${nr}</b>`; const cb=document.querySelector(".hd-re .chatbtn b"); if(cb&&cb.textContent!==nr)cb.textContent=nr; }
   boardNext();
   const aq=document.getElementById("admq");
   if(aq){aq.oninput=e=>{admQ=e.target.value;const p=aq.selectionStart;render();const n=document.getElementById("admq");n.focus();n.setSelectionRange(p,p)}}
@@ -3606,7 +3628,7 @@ const CHAT={open:false,msgs:[],online:[],ok:null,busy:false,last:0,tab:"all",pms
   const N3=n=>typeof n==="string"?n:String(n).padStart(3,"0"), who=n=>{const m=MEM[n-1];return m&&m.reg?m.name:""};
   const hm=d=>{d=new Date(d);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
   const VAR={holdem:"Texas Hold’em",omaha:"Omaha"},VARK={holdem:"Hold’em",omaha:"Omaha"};
-  const fab=document.createElement("button"); fab.type="button"; fab.id="onl"; fab.className="chatbtn"; fab.setAttribute("aria-label","Live-Chat"); fab.innerHTML='<i></i><b>CHAT</b><span id="onlN" hidden></span>'; document.querySelector(".hd-re").prepend(fab); const live=document.getElementById("live");
+  const fab=document.createElement("button"); fab.type="button"; fab.id="onl"; fab.className="chatbtn"; fab.setAttribute("aria-label","Live-Chat"); fab.innerHTML='<i></i><b>···</b><span id="onlN" hidden></span>'; document.querySelector(".hd-re").prepend(fab); const live=document.getElementById("live");
   const box=document.createElement("section"); box.className="chat-box"; box.setAttribute("aria-label","Live-Chat"); box.dataset.tab="all";
   box.innerHTML=`<div class="ct-tabs" role="tablist"><button type="button" data-tab="all" class="on">Alle</button><button type="button" data-tab="pm">Privat<em id="ctPm" hidden></em></button><button type="button" data-tab="hu">♠ Duell<em id="ctHu" hidden></em></button></div>
 <div class="cp" data-p="all"><div class="chat-list" id="chatList"></div><p class="chat-note">Bleibt 12 Std.</p><form class="chat-in" id="chatForm"><input id="chatTxt" maxlength="300" autocomplete="off" placeholder="Nachricht schreiben …" enterkeyhint="send"><button>Senden</button></form></div>
