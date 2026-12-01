@@ -663,16 +663,18 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 @keyframes wrDots{0%{content:""}25%{content:" ."}50%{content:" . ."}75%{content:" . . ."}}
 .wr .kw-w{display:block;flex:0 0 auto}
 .wr span.kw-w{cursor:default}
-.wr-pl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border:1.5px solid transparent;border-radius:18px;transition:border-color .25s,box-shadow .25s}
-.wr-pl.dran{border-color:#2BD94F;box-shadow:0 0 20px -5px #2BD94F}
-.wr-pl.sieg{border-color:#FFD86B;box-shadow:0 0 22px -4px #FFB800}
+.wr-pl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border:1.5px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.09);box-shadow:0 8px 20px rgba(0,0,0,.65);transition:border-color .25s,box-shadow .25s}
+.wr-pl.dran{border-color:#2BD94F;box-shadow:0 0 20px -4px #2BD94F,0 8px 20px rgba(0,0,0,.65)}
+.wr-pl.sieg{border-color:#FFD86B;box-shadow:0 0 22px -3px #FFB800,0 8px 20px rgba(0,0,0,.65)}
 .wr-nm{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;max-width:100%;font:700 15px Figtree,system-ui,sans-serif}
 .wr-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wr-nm em{flex:0 0 auto;font-style:normal;font-size:12px;padding:2px 9px;border-radius:10px;background:#2BD94F;color:#06290F;visibility:hidden}
 .wr-pl.dran .wr-nm em{visibility:visible}
 .wr-pl .kw-w.tipp .kw-c{animation:wrTipp 1.1s ease-in-out infinite}
+.wr-pl .kw-w.tipp::before,.wr-pl .kw-w.glut::before{content:"";position:absolute;left:-16px;right:-16px;top:-10px;bottom:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,45,74,.6) 45%,rgba(255,45,74,.26) 72%,transparent);z-index:-1;animation:wrGlut 1.6s ease-in-out infinite}
+@keyframes wrGlut{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:.9;transform:scale(1.04)}}
 @keyframes wrTipp{0%,100%{transform:translateY(0) rotateX(-24deg) rotateY(-32deg)}50%{transform:translateY(-7px) rotateX(-24deg) rotateY(-20deg)}}
-.wr-mid{display:flex;justify-content:center;gap:8px;padding:4px 0}
+.wr-mid{display:flex;justify-content:center;gap:8px;padding:18px 0}
 .wr-m{flex:0 0 52px;width:52px;height:56px}
 .wr-m .kw-w{transform:scale(.5);transform-origin:0 0}
 .wr-m .kw-n{font-size:34px}.wr-m .kw-o{font-size:31px}.wr-m .kw-f{font-size:29px}
@@ -3093,7 +3095,7 @@ function wrSet(r){
   if(r.status==="wait"){if(WR.mode!=="wait")wrWait();return}
   if(r.status==="left"){clearInterval(WR.t);
     if(WR.mode!=="play"){wrAsk("");return}
-    WR.gen++;WR.anim=false;document.querySelectorAll("#wr .dran,#wr .tipp").forEach(x=>x.classList.remove("dran","tipp"));
+    WR.gen++;WR.anim=false;document.querySelectorAll("#wr .dran,#wr .tipp,#wr .glut").forEach(x=>x.classList.remove("dran","tipp","glut"));
     wrEl("wrSay").innerHTML=`${wrKurz(r.p[2-r.me])} ist rausgegangen.`;
     wrEl("wrBtns").innerHTML=`<button type="button" class="btn btn-host" id="wrNeu">Neuer Gegner</button>`;wrEl("wrNeu").onclick=()=>wrAsk("");
     wrEl("wrOut").onclick=wrClose;return}
@@ -3114,7 +3116,7 @@ function wrTable(){   // Tisch für eine neue Runde: oben der Gegner, in der Mit
   const wf=(id,knopf,nm)=>knopf?`<button type="button" class="kw-w" id="${id}" aria-label="${nm}"></button>`:`<span class="kw-w" id="${id}" role="img" aria-label="${nm}"></span>`;
   wrShell(`<div class="wr-pl" id="wrP${op}"><div class="wr-nm"><b>${wrLab(g.p[op-1])}</b><em>dran</em><i class="wr-tp" id="wrTp${op}"></i></div><div class="kw-ww">${wf("wrD"+op+"0",0,"Würfel 1 des Gegners")}${wf("wrD"+op+"1",0,"Würfel 2 des Gegners")}</div></div>
   <div class="wr-mid" aria-label="Karten in der Mitte">${[0,1,2,3,4].map(i=>`<span class="wr-m">${wf("wrB"+i,0,"Karte "+(i+1)+" in der Mitte")}</span>`).join("")}</div>
-  <div class="wr-pl" id="wrP${me}"><div class="kw-ww">${wf("wrD"+me+"0",1,"Dein Würfel 1")}${wf("wrD"+me+"1",1,"Dein Würfel 2")}</div><div class="wr-nm"><b>Du · ${wrLab(g.p[me-1])}</b><em>dran</em><i class="wr-tp" id="wrTp${me}"></i></div></div>
+  <div class="wr-pl" id="wrP${me}"><div class="kw-ww">${wf("wrD"+me+"0",1,"Dein Würfel 1")}${wf("wrD"+me+"1",1,"Dein Würfel 2")}</div><div class="wr-nm"><b>Ich</b><em>dran</em><i class="wr-tp" id="wrTp${me}"></i></div></div>
   <p class="wr-say" id="wrSay" aria-live="polite"></p><div class="wr-btns" id="wrBtns"></div>`,`<small>Runde ${g.round}</small>`);
   [1,2].forEach(k=>[0,1].forEach(j=>kwMal(wrEl("wrD"+k+j),null,j?"room":"me")));
   [0,1,2,3,4].forEach(i=>kwMal(wrEl("wrB"+i),null,"2"));
@@ -3144,7 +3146,7 @@ function wrStatus(){   // wer ist dran, was steht unten
   const g=WR.g;if(WR.mode!=="play"||!g)return;
   const me=g.me,op=3-me,say=wrEl("wrSay"),bt=wrEl("wrBtns");if(!say)return;
   const opN=wrKurz(g.p[op-1]),wer=k=>k===me?"du":opN,ende=g.n>=4&&!WR.anim&&!wrNext(),dl=g.delta||[0,0];
-  document.querySelectorAll("#wr .tipp").forEach(x=>x.classList.remove("tipp"));
+  document.querySelectorAll("#wr .tipp,#wr .glut").forEach(x=>x.classList.remove("tipp","glut"));
   [1,2].forEach(k=>wrEl("wrP"+k).classList.remove("dran","sieg"));
   // Tipp-Schildchen: der eigene Tipp steht da, vom Gegner nur „hat getippt“ – erst nach der letzten Karte wird alles gezeigt
   if(ende&&g.tip)[1,2].forEach(k=>{wrEl("wrTp"+k).textContent="Tipp: "+wer(g.tip[k-1])+(g.w?(g.tip[k-1]===g.w?" ✔":" ✘"):"")+(g.demo?"":dl[k-1]>0?" +1":" −1")});
@@ -3171,7 +3173,7 @@ function wrStatus(){   // wer ist dran, was steht unten
   bt.innerHTML="";
   wrEl("wrP"+g.turn).classList.add("dran");
   if(g.turn===me){wrEl("wrD"+me+g["h"+me].length).classList.add("tipp");say.innerHTML=`Du bist dran<small>Tippe deinen Würfel an</small>`}
-  else say.innerHTML=`${opN} ist dran …${g.away?`<small>${opN} ist gerade nicht da</small>`:""}`;
+  else{wrEl("wrD"+op+g["h"+op].length).classList.add("glut");say.innerHTML=`${opN} ist dran …${g.away?`<small>${opN} ist gerade nicht da</small>`:""}`}
 }
 async function wrTip(ich){   // geheimer Tipp: true = meine Hand gewinnt, false = die des Gegners
   const g=WR.g;if(!g||WR.busy)return;WR.busy=true;
