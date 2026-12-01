@@ -1027,6 +1027,29 @@ body.chat-full .hd-nr{display:none}
 .hd-bw .hd-nr{display:none!important}
 #live.board{padding-right:10px}
 @media (prefers-reduced-motion:reduce){.hd-re::before,.hd-re .chatbtn.new::after{animation:none}}
+/* Spiel-Raum mit drei Türen */
+.raum{position:fixed;left:0;top:0;right:0;bottom:0;z-index:230;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--slat);background-image:var(--room);color:#F4EEDF}
+.raum.show{display:block}
+.rm-in{max-width:430px;min-height:100%;box-sizing:border-box;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;gap:12px}
+.rm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rm-top h2{margin:0;font:700 26px/1 "Zilla Slab",Georgia,serif;color:#FFE9EC;text-shadow:0 0 2px #fff,0 0 6px #FF4D63,0 0 14px #FF2D4A,0 3px 0 #7A111E}
+.rm-sub{margin:0;text-align:center;font:600 13px Figtree,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brass,#D9A954)}
+.rm-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin-top:6px}
+.rm-door{--f:#FF2D4A;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rm-door.gruen{--f:#3BEA62}.rm-door.blau{--f:#3B7BFF}
+.rm-sign{display:block;padding:4px 8px;border-radius:7px;border:1.5px solid #fff;background:rgba(0,0,0,.55);font:700 15px/1 "Zilla Slab",Georgia,serif;white-space:nowrap;color:#fff;box-shadow:0 0 2px #fff,0 0 7px var(--f),0 0 15px var(--f),inset 0 0 6px var(--f);text-shadow:0 0 6px var(--f)}
+.rm-blatt{position:relative;display:grid;place-items:center;width:100%;height:178px;border-radius:52px 52px 5px 5px;border:4px solid #2a180b;background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 14%,rgba(255,255,255,.06) 50%,rgba(0,0,0,0) 86%,rgba(0,0,0,.3) 100%),repeating-linear-gradient(90deg,#7a4f2b 0 17px,#6a4324 17px 19px,#84572f 19px 36px,#5f3b1f 36px 38px);box-shadow:inset 0 0 0 3px #a8743f,inset 0 0 0 5px #3a2414,inset 0 -26px 30px rgba(0,0,0,.45),0 8px 14px rgba(0,0,0,.6),0 0 16px -2px var(--f);transition:transform .15s ease}
+.rm-door:active .rm-blatt{transform:scale(.97)}
+.rm-bild{font-size:40px;line-height:1;filter:none;text-shadow:0 3px 6px rgba(0,0,0,.6)}
+.rm-door.blau .rm-bild{font-family:Georgia,serif;font-size:50px;color:#F4EEDF}
+.rm-knauf{position:absolute;right:11px;top:56%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#D9A954 55%,#7a5a1e);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.rm-door small{font:600 12px/1.3 Figtree,system-ui,sans-serif;color:#F4EEDF;opacity:.85;text-align:center}
+.rm-door em{font:700 10.5px/1 Figtree,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid #3B7BFF;color:#BFD4FF}
+.rm-door.bald .rm-blatt{opacity:.72}
+.rm-chat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#F4EEDF;font:inherit;cursor:pointer}
+.rm-chat b{font:700 20px/1 "Zilla Slab",Georgia,serif}
+.rm-chat span{font:600 13px Figtree,system-ui,sans-serif;opacity:.8}
+.rm-chat.neu{border-color:#3BEA62;box-shadow:0 0 10px rgba(59,234,98,.7)}.rm-chat.neu span{color:#7CFF9A;opacity:1}
 </style>
 </head>
 <body>
@@ -3639,7 +3662,9 @@ const CHAT={open:false,msgs:[],online:[],ok:null,busy:false,last:0,tab:"all",pms
   window.chatPlace=function(){ if(CHAT.open){ if(!live.contains(box)){live.innerHTML="";live.append(box)} }
     live.classList.toggle("chat-on",CHAT.open);document.body.classList.toggle("chat-full",!!CHAT.open); fab.classList.toggle("on",CHAT.open); fab.hidden=!ME; };
   const _bn=boardNext; boardNext=function(){ if(CHAT.open){chatPlace();return} _bn.apply(this,arguments); chatPlace(); };
-  fab.onclick=e=>{e.stopPropagation();CHAT.open=!CHAT.open; if(CHAT.open){chatPlace();chatDraw(true);chatSync();if(CHAT.gameId)huSync()} else boardNext()};
+  const chatUm=()=>{CHAT.open=!CHAT.open; if(CHAT.open){chatPlace();chatDraw(true);chatSync();if(CHAT.gameId)huSync()} else boardNext()};
+  window.chatUm=chatUm; window.chatAuf=t=>{if(!CHAT.open)chatUm();if(t&&window.chatTab)window.chatTab(t)};
+  fab.onclick=e=>{e.stopPropagation();if(CHAT.open)chatUm();else raumOpen()};
   box.onclick=e=>e.stopPropagation();
   try{boardNext()}catch(e){}
   const setTab=t=>{CHAT.tab=t;box.dataset.tab=t;box.querySelectorAll(".ct-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));chatDraw(true);if(t==="pm"&&CHAT.pmWith)chatSync();if(t==="hu"&&CHAT.gameId)huSync()};
@@ -3841,6 +3866,23 @@ c.style.transition="transform 1.6s cubic-bezier(.12,.6,.18,1)";c.style.transform
 setTimeout(()=>{if(back){last=si;sp.textContent=su[0];c.classList.add("back");if(!su[1])c.classList.add("ck")}},1100);
 setTimeout(()=>{busy=false;if(edge){c.classList.add("edge");const b=c.getBoundingClientRect(),t=document.createElement("div");t.className="jp-txt";t.textContent="JACKPOT!";t.style.left=(b.left+b.width/2)+"px";t.style.top=(b.bottom+4)+"px";document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}else{c.style.transition="none";c.style.transform="none"}},1650)},true)})();
 (function(){const h=document.querySelector("header.hd");if(!h)return;const f=()=>{if(document.body.classList.contains("chat-full"))return;const x=h.offsetHeight;if(x)document.documentElement.style.setProperty("--hdh",x+"px")};if(window.ResizeObserver)new ResizeObserver(f).observe(h);window.addEventListener("resize",f);f()})();
+/* Spiel-Raum: öffnet sich über den Chip oben rechts. Drei Türen: Würfel-Raum, 1:1-Duell, Tisch gegen andere (kommt noch). Darunter der Chat. */
+function raumOpen(){let r=document.getElementById("raum");if(!r){r=document.createElement("div");r.id="raum";r.className="raum";document.body.appendChild(r);
+  r.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const w=b.dataset.rm;
+    if(w==="x"){raumClose();return}
+    if(w==="tisch"){if(typeof toast==="function")toast("Der Tisch gegen andere kommt bald.");return}
+    raumClose();
+    if(w==="wuerfel"){if(typeof wrOpen==="function")wrOpen()}
+    else if(w==="duell"){if(window.chatAuf)window.chatAuf("hu")}
+    else if(w==="chat"){if(window.chatAuf)window.chatAuf("all")}})}
+  const neu=!!document.querySelector(".hd-re .chatbtn.new");
+  const tuer=(id,farbe,bild,titel,text,bald)=>`<button type="button" class="rm-door ${farbe}${bald?" bald":""}" data-rm="${id}"><span class="rm-sign">${titel}</span><span class="rm-blatt"><span class="rm-bild">${bild}</span><i class="rm-knauf"></i></span><small>${text}</small>${bald?`<em>kommt bald</em>`:""}</button>`;
+  r.innerHTML=`<div class="rm-in"><div class="rm-top"><h2>Spiel-Raum</h2><button type="button" class="wr-x" data-rm="x">Zurück</button></div>
+  <p class="rm-sub">Wähle eine Tür</p>
+  <div class="rm-doors">${tuer("wuerfel","rot","🎲","Würfel","Würfeln zu zweit")}${tuer("duell","gruen","⚔️","1 : 1","Duell gegen einen Spieler")}${tuer("tisch","blau","♠︎","Tisch","Platz nehmen, gegen andere spielen",true)}</div>
+  <button type="button" class="rm-chat${neu?" neu":""}" data-rm="chat"><b>Chat</b><span>${neu?"Neue Nachricht":"Mit allen schreiben"}</span></button></div>`;
+  r.classList.add("show");if(typeof evHide==="function")evHide()}
+function raumClose(){const r=document.getElementById("raum");if(r)r.classList.remove("show")}
 </script>
 </body>
 </html>
