@@ -915,6 +915,17 @@ header.hd .lv-n{font-size:14px}
 .ov-h{display:flex;align-items:center;justify-content:space-between;font:700 18px "Zilla Slab",serif;color:#FFC46B}.ov-x{border:0;background:none;color:#f3e3c3;font-size:26px;line-height:1;cursor:pointer}
 .nrb-go{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline dotted 1px;text-underline-offset:4px}.ov-d{color:var(--guest)}.ov-t{color:var(--host)}.ov-box .btn-line{color:#f3e3c3;border-color:rgba(243,227,195,.55)}.ov-box .adm-info,.ov-box .adm-n,.ov-box .s{color:#f3e3c3}.ov-h .tf-l{font-family:Figtree,sans-serif}.ov-g{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(201,163,90,.4);background:rgba(0,0,0,.3);color:#f3e3c3;font:600 13px Figtree,sans-serif;cursor:pointer}
 @media print{body.printqr *{visibility:hidden}body.printqr .qrcard,body.printqr .qrcard *{visibility:visible}body.printqr .qrcard{position:fixed;inset:0;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center}body.printqr .qrcard .qr-img svg{width:60%}}
+/* Kopf steht fest (iPhone: kein Mitwandern), me2room mittig, Nummer unter CHAT, vier Karten-Zeichen */
+header.hd{position:fixed;left:0;right:0;top:0;max-width:560px;margin:0 auto;box-sizing:border-box;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.app{padding-top:var(--hdh,120px)}
+.hd .hd-row{padding-left:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px!important}
+.hd-mid{grid-column:2;display:flex;flex-direction:column;align-items:center;min-width:0}
+.hd-re{grid-column:3;justify-self:end;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.hd-re .chatbtn{margin:0;align-self:center}
+.hd-re .plank{flex:0 0 auto;padding:2px 10px}
+.hd-row .hd-re .burn b.me-nr{font-size:20px!important;letter-spacing:3px!important}
+.hd-suits{margin-top:5px;gap:13px;font-size:13px}
+.saloon{top:calc(3px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -922,8 +933,8 @@ header.hd .lv-n{font-size:14px}
   <header class="hd">
     <div class="hd-row">
       <button id="logout" class="saloon" aria-label="Abmelden"><i class="sl-post l"></i><i class="sl-post r"></i><i class="sl-door l"></i><i class="sl-door r"></i><span class="sl-sign">raus</span></button>
-      <h1 class="neon" aria-label="me2room"><span class="nx">me</span><span class="nchip" aria-hidden="true"><span>2</span></span><span class="nx">room</span></h1>
-      <div class="plank"><span class="burn" id="mename">–</span><i class="syncdot" id="sync" title="Verbunden"></i></div>
+      <div class="hd-mid"><h1 class="neon" aria-label="me2room"><span class="nx">me</span><span class="nchip" aria-hidden="true"><span>2</span></span><span class="nx">room</span></h1><div class="lg-suits hd-suits" aria-hidden="true"><span>♠</span><span class="r">♥</span><span class="r">♦</span><span>♣</span></div></div>
+      <div class="hd-re"><div class="plank"><span class="burn" id="mename">–</span><i class="syncdot" id="sync" title="Verbunden"></i></div></div>
     </div>
     <div class="board" id="live" aria-live="polite"></div>
   </header>
@@ -3514,7 +3525,7 @@ const CHAT={open:false,msgs:[],online:[],ok:null,busy:false,last:0,tab:"all",pms
   const N3=n=>typeof n==="string"?n:String(n).padStart(3,"0"), who=n=>{const m=MEM[n-1];return m&&m.reg?m.name:""};
   const hm=d=>{d=new Date(d);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
   const VAR={holdem:"Texas Hold’em",omaha:"Omaha"},VARK={holdem:"Hold’em",omaha:"Omaha"};
-  const fab=document.createElement("button"); fab.type="button"; fab.id="onl"; fab.className="chatbtn"; fab.setAttribute("aria-label","Live-Chat"); fab.innerHTML='<i></i><b>CHAT</b><span id="onlN" hidden></span>'; document.querySelector(".hd-row").append(fab); const live=document.getElementById("live");
+  const fab=document.createElement("button"); fab.type="button"; fab.id="onl"; fab.className="chatbtn"; fab.setAttribute("aria-label","Live-Chat"); fab.innerHTML='<i></i><b>CHAT</b><span id="onlN" hidden></span>'; document.querySelector(".hd-re").prepend(fab); const live=document.getElementById("live");
   const box=document.createElement("section"); box.className="chat-box"; box.setAttribute("aria-label","Live-Chat"); box.dataset.tab="all";
   box.innerHTML=`<div class="ct-tabs" role="tablist"><button type="button" data-tab="all" class="on">Alle</button><button type="button" data-tab="pm">Privat<em id="ctPm" hidden></em></button><button type="button" data-tab="hu">♠ Duell<em id="ctHu" hidden></em></button></div>
 <div class="cp" data-p="all"><div class="chat-list" id="chatList"></div><p class="chat-note">Bleibt 12 Std.</p><form class="chat-in" id="chatForm"><input id="chatTxt" maxlength="300" autocomplete="off" placeholder="Nachricht schreiben …" enterkeyhint="send"><button>Senden</button></form></div>
@@ -3720,8 +3731,13 @@ if(lg){
 }
 c.classList.remove("back","red","edge","cw","ck");sp.textContent="2";c.style.animation="none";c.style.transition="none";c.style.transform="rotateY(0)";void c.offsetWidth;
 c.style.transition="transform 1.6s cubic-bezier(.12,.6,.18,1)";c.style.transform="rotateY("+(1800+(edge?80:0))+"deg)";
+{const hb=document.querySelector(".hd-suits"),hs=hb?[...hb.querySelectorAll("span")]:[],end=back?si:Math.floor(Math.random()*4);let cur=-1,t=80,el=0;
+ if(hb){hb.classList.add("play");hs.forEach(x=>x.classList.remove("lit","win"));
+  const hop=()=>{el+=t;if(el>=1560){hs.forEach((x,j)=>{x.classList.remove("lit");x.classList.toggle("win",j===end)});return}
+   let n;do{n=Math.floor(Math.random()*4)}while(n===cur);cur=n;hs.forEach((x,j)=>x.classList.toggle("lit",j===n));t=Math.min(300,t*1.13);setTimeout(hop,t)};hop()}}
 setTimeout(()=>{if(back){last=si;sp.textContent=su[0];c.classList.add("back");if(!su[1])c.classList.add("ck")}},1100);
 setTimeout(()=>{busy=false;if(edge){c.classList.add("edge");const b=c.getBoundingClientRect(),t=document.createElement("div");t.className="jp-txt";t.textContent="JACKPOT!";t.style.left=(b.left+b.width/2)+"px";t.style.top=(b.bottom+4)+"px";document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}else{c.style.transition="none";c.style.transform="none"}},1650)},true)})();
+(function(){const h=document.querySelector("header.hd");if(!h)return;const f=()=>{if(document.body.classList.contains("chat-full"))return;const x=h.offsetHeight;if(x)document.documentElement.style.setProperty("--hdh",x+"px")};if(window.ResizeObserver)new ResizeObserver(f).observe(h);window.addEventListener("resize",f);f()})();
 </script>
 </body>
 </html>
