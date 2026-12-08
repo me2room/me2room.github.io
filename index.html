@@ -653,6 +653,12 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .ar-fav{color:#FFC94A}
 .evf-t.antw-t{font-size:30px;margin:16px 0 2px}
 .antw-gruen{color:#3BEA62;font-weight:700}
+.antw-chips{display:flex;gap:6px;margin-top:14px}
+.antw-chip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border:0;background:none;color:#fff;font:700 15.5px/1.15 "Zilla Slab",Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.antw-chip span{display:block;width:84px;max-width:100%;border-radius:50%;box-shadow:0 0 18px var(--g),0 4px 8px rgba(0,0,0,.6);transition:transform .12s}
+.antw-chip svg{display:block;width:100%;height:auto}
+.antw-chip:active span{transform:scale(.93)}
+.antw-chip.c-ja{--g:rgba(40,200,90,.55)}.antw-chip.c-evtl{--g:rgba(30,120,255,.6)}.antw-chip.c-nein{--g:rgba(226,40,58,.55)}
 /* Admin-Reiter: Türen wie im Spiel-Raum, je Tür ein eigener Raum · Admin-Kopf kompakter */
 .adm-wahl{margin:0 0 12px;padding-top:16px}
 .adm-tueren{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:0 0 18px;padding:0 16px}
@@ -3538,16 +3544,17 @@ function wrLeave(){const id=WR.id,t=wrTok();wrClose();if(id)rpc("m2r_wr_leave",{
 function antwortFenster(){let o=document.getElementById("antw");if(o)return o;
   o=document.createElement("div");o.id="antw";o.className="evf show";o.style.zIndex="400";document.body.appendChild(o);
   o.addEventListener("click",e=>{const b=e.target.closest("[data-antw]"), w=b&&b.dataset.antw;
-    if(w==="ja"||w==="nein"){if(o._a)antwortSenden(o._a,w==="ja");return}
+    if(w==="ja"||w==="nein"||w==="evtl"){if(o._a)antwortSenden(o._a,w==="evtl"?"evtl":w==="ja");return}
     if(e.target===o||b)o.remove()});
   return o}
 function antwortZeig(kopf,text,knopf){antwortFenster().innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Antwort auf die Einladung"><div class="evf-k">me2room</div><h2 class="evf-t">${kopf}</h2><p class="evf-x2">${text}</p>${knopf?`<div class="evf-b"><button type="button" class="btn btn-brass evf-go" data-antw="zu">${knopf}</button></div>`:""}</div>`}
 function antwortSenden(a,ja){
   antwortZeig("Einen Moment …","Deine Antwort wird eingetragen.");
-  rpc("m2r_antwort",{p_nr:a.nr,p_tag:a.tag,p_code:a.code,p_ja:ja}).then(r=>{
+  (ja==="evtl"?rpc("m2r_antwort_evtl",{p_nr:a.nr,p_tag:a.tag,p_code:a.code}):rpc("m2r_antwort",{p_nr:a.nr,p_tag:a.tag,p_code:a.code,p_ja:ja})).then(r=>{
     if(!r||!r.ok){antwortZeig(r&&r.sitzt?"Du hast schon einen Platz":"Das hat nicht geklappt",escH((r&&r.msg)||"Bitte versuch es später noch einmal."),"Zur App");return}
     const wann=`${dateLabel(r.tag||a.tag)}${r.start?`, ${escH(r.start)} Uhr`:""}`, du=r.name?escH(r.name)+", d":"D", anders=" Doch anders? Tippe den Link in der Nachricht einfach noch einmal an.";
-    if(r.ja) antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App");
+    if(r.evtl) antwortZeig("Du bist vorgemerkt ⭐",`${du}ein „evtl.“ für ${wann} ist angekommen – das ist noch keine feste Zusage. <b class="antw-gruen">Sobald du es weißt</b>, tipp einfach nochmal den Link und stimme erneut ab.`,"Zur App");
+    else if(r.ja) antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App");
     else antwortZeig("Bis zum nächsten Mal 👋",`${du}eine Absage für ${wann} ist angekommen. <b class="antw-gruen">Solltest du Zeit finden</b>, tipp einfach nochmal den Link und stimme erneut ab.`,"Zur App");
     if(TOKEN&&ME) pull(true);
   }).catch(()=>antwortZeig("Keine Verbindung","Bitte tippe den Link gleich noch einmal an.","Schließen"));
@@ -3555,7 +3562,10 @@ function antwortSenden(a,ja){
 function antwortFrage(wert){   // neuer, kurzer Link: erst fragen, dann eintragen
   const a=kurzEin(wert); if(!a){antwortZeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
   const o=antwortFenster(); o._a=a;
-  o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung: Bist du dabei?"><div class="evf-k">Einladung · Nr. ${String(a.nr).padStart(3,"0")}</div><div class="evf-w"><b>${dateLabel(a.tag)}</b></div><h2 class="evf-t antw-t">Bist du dabei?</h2><div class="evf-b"><button type="button" class="btn antw-ja" data-antw="ja">✅ Bin dabei</button><button type="button" class="btn antw-nein" data-antw="nein">❌ Nächstes Mal</button></div></div>`}
+  o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung: Bist du dabei?"><div class="evf-k">Einladung · Nr. ${String(a.nr).padStart(3,"0")}</div><div class="evf-w"><b>${dateLabel(a.tag)}</b></div><h2 class="evf-t antw-t">Bist du dabei?</h2><div class="antw-chips">${[["ja","Bin dabei"],["evtl","evtl."],["nein","Nächstes Mal"]].map(([w,t])=>`<button type="button" class="antw-chip c-${w}" data-antw="${w}"><span>${antwChip(w)}</span>${t}</button>`).join("")}</div></div>`}
+// Poker-Chip als Knopf (wie im Einladungs-GIF): grün mit Haken, blau mit Stern, rot mit X
+function antwChip(w){const [f,d,z]=({ja:["#28C85A","#1e9443",'<path d="M35 52l10.5 10.5L66 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'],evtl:["#1E78FF","#1659bd",'<path d="M50 31l5.6 12.3 13.4 1.4-10 9 2.8 13.2L50 60.1l-11.800 6.800 2.800-13.200-10-9 13.400-1.400z" fill="#fff"/>'],nein:["#E2283A","#a71e2b",'<path d="M38 38l24 24M62 38L38 62" stroke="#fff" stroke-width="8" stroke-linecap="round"/>']})[w];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="${f}"/><circle cx="50" cy="50" r="42.5" fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="11.6 21.78" stroke-dashoffset="5.8"/><circle cx="50" cy="50" r="35" fill="${f}"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><circle cx="50" cy="50" r="26" fill="${d}"/>${z}</svg>`}
 function antwortLink(w,wert){   // alte Links mit ?j= / ?n= (am 08.12.2026 verschickt): tragen die Antwort sofort ein
   const mm=/^(\d{1,3})\.(\d{6})\.([0-9a-f]{10})$/.exec(wert||"");
   if(!mm){antwortZeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
