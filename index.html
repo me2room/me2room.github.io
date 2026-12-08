@@ -652,6 +652,7 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .pl-art .seg button{padding:7px 10px;font-size:13px}
 .ar-fav{color:#FFC94A}
 .evf-t.antw-t{font-size:30px;margin:16px 0 2px}
+.antw-gruen{color:#3BEA62;font-weight:700}
 .evf-b .btn.antw-ja{background:#3BEA62;border:0;color:#04210b;font-size:18px;font-weight:800;padding:16px}
 .evf-b .btn.antw-nein{background:#E5283F;border:0;color:#fff;font-size:18px;font-weight:800;padding:16px}
 .ad-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ad-h span{color:var(--muted);font-size:13px}
@@ -2045,8 +2046,8 @@ const TAG0=Date.UTC(2026,0,1);
 const kurzAus=(nr,K,code)=>{const [y,mo,d]=K.split("-").map(Number);return nr.toString(36).padStart(2,"0")+Math.round((Date.UTC(y,mo-1,d)-TAG0)/864e5).toString(36).padStart(2,"0")+parseInt(code,16).toString(36).padStart(8,"0")};
 const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w||"");if(!mm)return null;const nr=parseInt(mm[1],36), c=parseInt(mm[3],36);
   if(!(nr>=1&&nr<GEBER_MIN)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
-const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1], NL=String.fromCharCode(10);
-  return ["Einladung "+no(m).slice(1),"✅ Bin dabei oder ❌ Nächstes Mal","",c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK].join(NL)};
+const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
+  return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};   // nur noch Nummer und Link, z. B. „005: https://…“
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
 const EINL_GIF="vid/einladung.gif", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
 let EINL_ART="video"; try{const a=localStorage.getItem("me2room-einl-art");if(a==="gif"||a==="link")EINL_ART=a}catch(e){}
@@ -3480,7 +3481,7 @@ function antwortSenden(a,ja){
     if(!r||!r.ok){antwortZeig(r&&r.sitzt?"Du hast schon einen Platz":"Das hat nicht geklappt",escH((r&&r.msg)||"Bitte versuch es später noch einmal."),"Zur App");return}
     const wann=`${dateLabel(r.tag||a.tag)}${r.start?`, ${escH(r.start)} Uhr`:""}`, du=r.name?escH(r.name)+", d":"D", anders=" Doch anders? Tippe den Link in der Nachricht einfach noch einmal an.";
     if(r.ja) antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App");
-    else antwortZeig("Bis zum nächsten Mal 👋",`${du}eine Absage für ${wann} ist angekommen.${anders}`,"Zur App");
+    else antwortZeig("Bis zum nächsten Mal 👋",`${du}eine Absage für ${wann} ist angekommen. <b class="antw-gruen">Solltest du Zeit finden</b>, tipp einfach nochmal den Link und stimme erneut ab.`,"Zur App");
     if(TOKEN&&ME) pull(true);
   }).catch(()=>antwortZeig("Keine Verbindung","Bitte tippe den Link gleich noch einmal an.","Schließen"));
 }
