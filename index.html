@@ -653,7 +653,7 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .ar-fav{color:#FFC94A}
 .evf-t.antw-t{font-size:30px;margin:16px 0 2px}
 .evf-b .btn.antw-ja{background:#3BEA62;border:0;color:#04210b;font-size:18px;font-weight:800;padding:16px}
-.evf-b .btn.antw-nein{background:transparent;border:1.5px solid #FF6B6B;color:#FFD0D0;font-size:16px;padding:14px}
+.evf-b .btn.antw-nein{background:#E5283F;border:0;color:#fff;font-size:18px;font-weight:800;padding:16px}
 .ad-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ad-h span{color:var(--muted);font-size:13px}
 .ad-seat{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .ad-seat.free{grid-template-columns:24px minmax(0,1fr) 58px auto}.ad-seat.mv{background:rgba(255,170,46,.12);border-radius:8px}
@@ -2046,7 +2046,7 @@ const kurzAus=(nr,K,code)=>{const [y,mo,d]=K.split("-").map(Number);return nr.to
 const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w||"");if(!mm)return null;const nr=parseInt(mm[1],36), c=parseInt(mm[3],36);
   if(!(nr>=1&&nr<GEBER_MIN)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1], NL=String.fromCharCode(10);
-  return c?["Deine Nr. "+no(m).slice(1)+" · Bist du dabei?","✅ Ja oder ❌ Nein – hier tippen:",EINL_LINK+"/?dabei="+kurzAus(m+1,K,c)].join(NL):["Deine Nr. "+no(m).slice(1)+" 👍 👎",EINL_LINK].join(NL)};
+  return ["Einladung "+no(m).slice(1),"✅ Bin dabei oder ❌ Nächstes Mal","",c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK].join(NL)};
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
 const EINL_GIF="vid/einladung.gif", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
 let EINL_ART="video"; try{const a=localStorage.getItem("me2room-einl-art");if(a==="gif"||a==="link")EINL_ART=a}catch(e){}
@@ -2121,7 +2121,7 @@ function admPlan(){
   ${grp("vl","?","Vielleicht – Warteliste oder vorgemerkt",p.viel,e=>neinB(e,"Hat abgesagt")+schlB(e),"Niemand.")}
   ${grp("ab","✕","Abgesagt",p.ab,e=>(e.own?"":`<button class="btn btn-line" data-act="admNeinX" data-k="${K}" data-m="${e.m}">Zurücknehmen</button>`)+schlB(e),"Bisher hat niemand abgesagt.")}
   ${p.schlaf.length?grp("sl","💤","Schlummernde – bei allen Abenden ausgeblendet",p.schlaf,e=>`<button class="btn btn-line" data-act="admSchlAuf" data-m="${e.m}">Aufwecken</button>`,""):""}
-  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = vielleicht · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text steht ein kurzer Link. Der Spieler tippt ihn an und sieht zwei große Knöpfe: ✅ Ja und ❌ Nein. Seine Antwort steht gleich hier.":""}<br>☆ antippen macht einen Spieler zum Favoriten; „★ Favoriten“ zeigt nur sie.</p></div>`);
+  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = vielleicht · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text steht ein kurzer Link. Der Spieler tippt ihn an und sieht zwei große Knöpfe: grün „Bin dabei“ und rot „Nächstes Mal“. Seine Antwort steht gleich hier.":""}<br>☆ antippen macht einen Spieler zum Favoriten; „★ Favoriten“ zeigt nur sie.</p></div>`);
 }
 function admStats(){
   const mon=curMon, played=Object.keys(S.days).filter(k=>k.startsWith(mon)&&S.days[k].result&&S.days[k].result.done);
@@ -3465,8 +3465,8 @@ async function wrAgain(){
 }
 function wrLeave(){const id=WR.id,t=wrTok();wrClose();if(id)rpc("m2r_wr_leave",{p_token:t,p_id:id}).catch(()=>{})}
 
-/* Antwort per Link: Der Spieler tippt in der Einladung auf seinen Link. Die Seite zeigt zwei große Knöpfe („Ja, ich komme“ /
-   „Nein, ich kann nicht“), trägt die Antwort ohne Anmelden ein (Befehl 21) und zeigt eine kurze Bestätigung. */
+/* Antwort per Link: Der Spieler tippt in der Einladung auf seinen Link. Die Seite zeigt zwei große Knöpfe (grün „Bin dabei“ /
+   rot „Nächstes Mal“), trägt die Antwort ohne Anmelden ein (Befehl 21) und zeigt eine kurze Bestätigung. */
 function antwortFenster(){let o=document.getElementById("antw");if(o)return o;
   o=document.createElement("div");o.id="antw";o.className="evf show";o.style.zIndex="400";document.body.appendChild(o);
   o.addEventListener("click",e=>{const b=e.target.closest("[data-antw]"), w=b&&b.dataset.antw;
@@ -3480,14 +3480,14 @@ function antwortSenden(a,ja){
     if(!r||!r.ok){antwortZeig(r&&r.sitzt?"Du hast schon einen Platz":"Das hat nicht geklappt",escH((r&&r.msg)||"Bitte versuch es später noch einmal."),"Zur App");return}
     const wann=`${dateLabel(r.tag||a.tag)}${r.start?`, ${escH(r.start)} Uhr`:""}`, du=r.name?escH(r.name)+", d":"D", anders=" Doch anders? Tippe den Link in der Nachricht einfach noch einmal an.";
     if(r.ja) antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App");
-    else antwortZeig("Schade 👎",`${du}eine Absage für ${wann} ist angekommen.${anders}`,"Zur App");
+    else antwortZeig("Bis zum nächsten Mal 👋",`${du}eine Absage für ${wann} ist angekommen.${anders}`,"Zur App");
     if(TOKEN&&ME) pull(true);
   }).catch(()=>antwortZeig("Keine Verbindung","Bitte tippe den Link gleich noch einmal an.","Schließen"));
 }
 function antwortFrage(wert){   // neuer, kurzer Link: erst fragen, dann eintragen
   const a=kurzEin(wert); if(!a){antwortZeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
   const o=antwortFenster(); o._a=a;
-  o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung: Bist du dabei?"><div class="evf-k">Einladung · Nr. ${String(a.nr).padStart(3,"0")}</div><div class="evf-w"><b>${dateLabel(a.tag)}</b></div><h2 class="evf-t antw-t">Bist du dabei?</h2><div class="evf-b"><button type="button" class="btn antw-ja" data-antw="ja">✅ Ja, ich komme</button><button type="button" class="btn antw-nein" data-antw="nein">❌ Nein, ich kann nicht</button></div></div>`}
+  o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung: Bist du dabei?"><div class="evf-k">Einladung · Nr. ${String(a.nr).padStart(3,"0")}</div><div class="evf-w"><b>${dateLabel(a.tag)}</b></div><h2 class="evf-t antw-t">Bist du dabei?</h2><div class="evf-b"><button type="button" class="btn antw-ja" data-antw="ja">✅ Bin dabei</button><button type="button" class="btn antw-nein" data-antw="nein">❌ Nächstes Mal</button></div></div>`}
 function antwortLink(w,wert){   // alte Links mit ?j= / ?n= (am 08.12.2026 verschickt): tragen die Antwort sofort ein
   const mm=/^(\d{1,3})\.(\d{6})\.([0-9a-f]{10})$/.exec(wert||"");
   if(!mm){antwortZeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
