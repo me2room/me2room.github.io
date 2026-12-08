@@ -2012,7 +2012,7 @@ function pickShow(){
   const P=PICK; if(!P) return; const d=S.days[P.k]; if(!d||!ADMIN){pickClose();return}
   const seat=P.kind==="seat", N3=x=>String(x.nr).padStart(3,"0"), unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin;
   const rq=seat?new Set(d.wait||[]):new Set(dreqSorted(d).map(x=>x.m)), sitzt=new Set([...players(d),...(andT(d)?[...players(andT(d)),...(hasDealer(andT(d))?[andT(d).dealer]:[])]:[])]);
-  const list=ADMIN.filter(x=>MEM[x.nr-1]&&(seat?x.nr<GEBER_MIN&&!unu(x):x.nr>=GEBER_MIN&&x.nr<=GEBER_MAX)&&!sitzt.has(x.nr-1)&&!(seat&&hasDealer(d)&&d.dealer===x.nr-1))
+  const list=ADMIN.filter(x=>MEM[x.nr-1]&&(seat?x.nr<=GEBER_MAX&&!unu(x):x.nr>=GEBER_MIN&&x.nr<=GEBER_MAX)&&!sitzt.has(x.nr-1)&&!(seat&&hasDealer(d)&&d.dealer===x.nr-1))
     .sort((a,b)=>(rq.has(b.nr-1)-rq.has(a.nr-1))||a.nr-b.nr);
   const item=x=>{const m=x.nr-1,nick=x.nickname&&x.nickname!==N3(x)?escH(x.nickname):"",real=x.real_name&&!ADM_HIDE?escH(x.real_name):"",w=rq.has(m);   // echte Namen nur, wenn der Schalter „Namen“ in den Listen auf ON steht
     return `<button type="button" class="pk-i${w?" w":""}" ${seat?`data-act="admSeatAdd" data-k="${P.k}" data-s="${P.s}" data-m="${m}"${P.rp?' data-rp="1"':""}`:`data-act="admDayDealer" data-k="${P.k}" data-nr="${x.nr}"`}><b>${N3(x)}</b>${PICK_NAMES?`<span>${real||nick}${real&&nick?`<small>${nick}</small>`:""}</span>`:""}${w?`<em>${seat?"Warteliste":"möchte geben"}</em>`:""}</button>`};
@@ -2089,16 +2089,17 @@ const dmy=k=>{const [y,mo,d]=String(k).split("-").map(Number);return `${d}.${mo}
 function schlafClean(){const o=S.closed&&S.closed.schlaf;if(!o)return;Object.keys(o).forEach(m=>{if(!(typeof o[m]==="string"&&o[m]>=key(today)))delete o[m]});if(!Object.keys(o).length)delete S.closed.schlaf}   // abgelaufene Einträge wegräumen
 function planOf(K){
   const B=S.days[K], two=!!t2Of(B), ja=[], viel=[], ab=[], offen=[], einl=[], seen=new Set(), E=B.einl||[];
-  const unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin, zahlt=m=>!seen.has(m)&&!isGeber(m)&&MEM[m]!=null;
+  const unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin, zahlt=m=>!seen.has(m)&&MEM[m]!=null;
   tKeys(K).forEach(k=>seatMap(S.days[k]).forEach((o,i)=>{if(!o)return;seen.add(o.m);ja.push({m:o.m,vid:(B.vid||[]).includes(o.m),t:(two?`${tnm(tno(k))} · `:"")+`Platz ${i+1}`+(o.w==="g"?` · ${o.t}`:"")})}));
+  tKeys(K).forEach(k=>{const d=S.days[k];if(hasDealer(d))seen.add(d.dealer)});   // wer an dem Abend Karten gibt, wird nicht als Spieler gefragt
   (B.ja||[]).forEach(m=>{if(zahlt(m)){seen.add(m);ja.push({m,link:true,t:"per Link zugesagt · noch ohne Platz"})}});   // Zusage über den Antwort-Link (Befehl 21)
   (B.wait||[]).forEach((m,i)=>{if(zahlt(m)){seen.add(m);viel.push({m,t:`Warteliste · Platz ${i+1}`})}});
   (B.interest||[]).forEach(m=>{if(zahlt(m)){seen.add(m);viel.push({m,t:"vorgemerkt"})}});
   // wer schlummert, steht nur noch da, wenn er sich selbst setzt oder vormerkt
   (B.off||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"hat selbst abgesagt",own:true})}});
   (B.nein||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"von dir eingetragen"})}});
-  (ADMIN||[]).filter(x=>x.nr<GEBER_MIN&&MEM[x.nr-1]!=null&&!unu(x)&&isFree(x)).sort((a,b)=>a.nr-b.nr).forEach(x=>{const m=x.nr-1;if(seen.has(m)||schlafBis(m))return;
-    if(E.includes(m))einl.push({m,t:"eingeladen · wartet auf Antwort",einl:true});else offen.push({m,t:""})});
+  (ADMIN||[]).filter(x=>x.nr<=GEBER_MAX&&MEM[x.nr-1]!=null&&!unu(x)&&isFree(x)).sort((a,b)=>a.nr-b.nr).forEach(x=>{const m=x.nr-1,g=isGeber(m)?"Kartengeber":"";if(seen.has(m)||schlafBis(m))return;   // Kartengeber (901–930) spielen manchmal selbst mit
+    if(E.includes(m))einl.push({m,t:(g?g+" · ":"")+"eingeladen · wartet auf Antwort",einl:true});else offen.push({m,t:g})});
   const schlaf=Object.keys((S.closed&&S.closed.schlaf)||{}).map(Number).filter(m=>schlafBis(m)&&MEM[m]!=null).sort((x,y)=>x-y).map(m=>({m,t:`schlummert bis ${dmy(schlafBis(m))}`}));
   return {two,ja,viel,ab,offen,einl,schlaf,ohne:[...offen,...einl]};
 }
@@ -2126,7 +2127,7 @@ function linksLaden(K){if(K in LINKS||!TOKEN)return;LINKS[K]=null;rpc("m2r_admin
 const TAG0=Date.UTC(2026,0,1);
 const kurzAus=(nr,K,code)=>{const [y,mo,d]=K.split("-").map(Number);return nr.toString(36).padStart(2,"0")+Math.round((Date.UTC(y,mo-1,d)-TAG0)/864e5).toString(36).padStart(2,"0")+parseInt(code,16).toString(36).padStart(8,"0")};
 const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w||"");if(!mm)return null;const nr=parseInt(mm[1],36), c=parseInt(mm[3],36);
-  if(!(nr>=1&&nr<GEBER_MIN)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
+  if(!(nr>=1&&nr<=GEBER_MAX)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
   return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};   // nur noch Nummer und Link, z. B. „005: https://…“
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
