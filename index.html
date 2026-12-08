@@ -1208,7 +1208,7 @@ const APP_V=5;   // App-Version: muss mindestens so hoch sein wie m2r_app_min() 
    unsichtbar für Listen und fürs Speichern. Was für den ganzen Abend gilt (Uhrzeit, Warteliste, Vormerken, Off, Spieltag,
    Hinweise), reicht Tisch 2 an Tisch 1 weiter. */
 const bk=k=>String(k).slice(0,10), tno=k=>String(k).endsWith("#2")?2:1;
-const EVE=["start","wait","interest","off","nein","einl","vid","ank","remind","news","play","att","closed"];
+const EVE=["start","wait","interest","off","nein","einl","ja","vid","ank","remind","news","play","att","closed"];
 function bindT2(t,b){
   Object.defineProperty(t,"_b",{value:b,enumerable:false,writable:true,configurable:true});
   EVE.forEach(f=>{delete t[f];Object.defineProperty(t,f,{get(){return this._b[f]},set(v){this._b[f]=v},enumerable:false,configurable:true})});
@@ -1990,6 +1990,7 @@ function planOf(K){
   const B=S.days[K], two=!!t2Of(B), ja=[], viel=[], ab=[], offen=[], einl=[], seen=new Set(), E=B.einl||[];
   const unu=x=>!x.pin&&!x.real_name&&!x.nickname&&!x.admin, zahlt=m=>!seen.has(m)&&!isGeber(m)&&MEM[m]!=null;
   tKeys(K).forEach(k=>seatMap(S.days[k]).forEach((o,i)=>{if(!o)return;seen.add(o.m);ja.push({m:o.m,vid:(B.vid||[]).includes(o.m),t:(two?`${tnm(tno(k))} · `:"")+`Platz ${i+1}`+(o.w==="g"?` · ${o.t}`:"")})}));
+  (B.ja||[]).forEach(m=>{if(zahlt(m)){seen.add(m);ja.push({m,link:true,t:"per Link zugesagt · noch ohne Platz"})}});   // Zusage über den Antwort-Link (Befehl 21)
   (B.wait||[]).forEach((m,i)=>{if(zahlt(m)){seen.add(m);viel.push({m,t:`Warteliste · Platz ${i+1}`})}});
   (B.interest||[]).forEach(m=>{if(zahlt(m)){seen.add(m);viel.push({m,t:"vorgemerkt"})}});
   // wer schlummert, steht nur noch da, wenn er sich selbst setzt oder vormerkt
@@ -2003,7 +2004,9 @@ function planOf(K){
 const planSatz=p=>{const a=p.ja.length,v=p.viel.length,n=p.ab.length,o=p.ohne.length,e=p.einl.length;
   return [a?`Mit <b>${a}</b> kannst du rechnen`:"Bisher hat <b>niemand</b> fest zugesagt",v?`<b>${v}</b> ${v===1?"ist":"sind"} noch unsicher`:"",n?`<b>${n}</b> ${n===1?"hat":"haben"} abgesagt`:"",o?`<b>${o}</b> ${o===1?"hat":"haben"} sich nicht gemeldet${e?` (${e} davon eingeladen)`:""}`:"alle haben sich gemeldet"].filter(Boolean).join(" · ")+"."};
 // räumt die Einträge „vom Vorstand als abgesagt“ auf: Wer sich doch setzt, vormerkt oder auf die Warteliste geht, hat neu geantwortet
-function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B||!Array.isArray(B.nein))return;
+function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B)return;
+  if(Array.isArray(B.ja)){const sitzt=new Set(tKeys(K).flatMap(k=>players(S.days[k]))), j=B.ja.filter(m=>!sitzt.has(m)&&!(B.off||[]).includes(m));if(j.length!==B.ja.length){if(j.length)B.ja=j;else delete B.ja}}   // per Link zugesagt: erledigt, sobald er sitzt oder absagt
+  if(!Array.isArray(B.nein))return;
   const da=new Set([...tKeys(K).flatMap(k=>players(S.days[k])),...(B.wait||[]),...(B.interest||[])]), n=B.nein.filter(m=>!da.has(m));
   if(n.length!==B.nein.length){if(n.length)B.nein=n;else delete B.nein}})}
 /* Einladung teilen: Die App verschickt nichts selbst. „Video senden“ öffnet das Teilen des Handys mit dem Einladungs-Video und dem
@@ -2013,7 +2016,13 @@ const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4", EINL
 let EINL_SITZT=false;   // true: das Video geht an jemanden, der schon am Tisch sitzt – dann steht nur „Online-Reservierung 👍“ dabei
 // merkt am Abend, wem am Tisch das Video schon geschickt wurde (Feld „vid“) – bleibt, bis der Vorstand es von Hand wegnimmt
 function vidHaken(K,m){const B=S.days[K];if(!B||MEM[m]==null)return;const L=B.vid||(B.vid=[]);if(!L.includes(m)){L.push(m);render();pushNow()}}
-const einlTxt=m=>EINL_SITZT?"Online-Reservierung 👍":["Deine Nr. "+no(m).slice(1)+" 👍 👎",EINL_LINK].join(String.fromCharCode(10));
+// Antwort-Links: zwei Links nur für diesen Spieler und diesen Abend („👍 Ich komme“ / „👎 Kann nicht“). Die Prüf-Codes holt die App
+// beim Vorstand vorab (Befehl 21). Gibt es sie nicht, bleibt es beim alten Text mit dem Link zur App.
+let LINKS={};
+function linksLaden(K){if(K in LINKS||!TOKEN)return;LINKS[K]=null;rpc("m2r_admin_links",{p_token:TOKEN,p_tag:K}).then(r=>{LINKS[K]=r&&r.ok&&r.codes?r.codes:false}).catch(()=>{LINKS[K]=false})}
+const antwortId=(K,m)=>{const c=K&&LINKS[K]&&LINKS[K][m+1];return c?`${m+1}.${K.slice(2).replace(/-/g,"")}.${c}`:null};
+const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const id=antwortId(K,m), NL=String.fromCharCode(10);
+  return id?["Deine Nr. "+no(m).slice(1),"👍 Ich komme: "+EINL_LINK+"/?j="+id,"👎 Kann nicht: "+EINL_LINK+"/?n="+id].join(NL):["Deine Nr. "+no(m).slice(1)+" 👍 👎",EINL_LINK].join(NL)};
 let EINL_FILE=null, EINL_LADE=null;
 function einlLaden(){   // Video vorab holen: „Teilen“ muss direkt beim Tippen starten, da ist keine Zeit mehr zum Laden
   if(EINL_FILE||EINL_LADE||typeof File!=="function") return;
@@ -2021,16 +2030,16 @@ function einlLaden(){   // Video vorab holen: „Teilen“ muss direkt beim Tipp
 function einlHaken(K,m){const B=S.days[K];if(!B||MEM[m]==null)return false;const L=B.einl||(B.einl=[]);if(L.includes(m))return false;L.push(m);render();pushNow();return true}
 function einlHilfe(K,m,warum){   // wenn das Gerät nicht teilen kann: Text ist kopiert, Video zum Speichern, von Hand abhaken
   askShow(`<div class="pk-h"><p>Einladung an ${no(m).slice(1)} ${escH(nm(m))}<small>${warum}</small></p></div>
-  <p class="sl-txt">Text (ist kopiert): <b>${escH(einlTxt(m)).split(String.fromCharCode(10)).join("<br>")}</b></p>
+  <p class="sl-txt">Text (ist kopiert): <b>${escH(einlTxt(m,K)).split(String.fromCharCode(10)).join("<br>")}</b></p>
   <div class="sl-w2"><a class="btn btn-line" href="${EINL_VID}" target="_blank" rel="noopener">Video ansehen</a><a class="btn btn-line" href="${EINL_VID}" download="me2room-Einladung.mp4">Video speichern</a></div>
   <button type="button" class="btn btn-brass pk-x" data-act="admTeilOk" data-k="${K}" data-m="${m}">${EINL_SITZT?"Habe ich geschickt":"Habe ich geschickt – abhaken"}</button>
   <button type="button" class="btn btn-line pk-x" style="margin-top:8px" data-ask="no">Schließen</button>`)}
 async function einlTeilen(K,m){
   const f=EINL_FILE; let mitVideo=false;
   try{mitVideo=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
-  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(einlTxt(m)).catch(()=>{})}catch(e){}   // Text zusätzlich in die Zwischenablage: manche Handys geben ihn zusammen mit einem Video nicht weiter
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(einlTxt(m,K)).catch(()=>{})}catch(e){}   // Text zusätzlich in die Zwischenablage: manche Handys geben ihn zusammen mit einem Video nicht weiter
   if(!navigator.share){einlHilfe(K,m,"Dieses Gerät kann nicht teilen. Schick Video und Text bitte selbst.");return}
-  try{await navigator.share(mitVideo?{files:[f],text:einlTxt(m)}:{text:einlTxt(m)})}
+  try{await navigator.share(mitVideo?{files:[f],text:einlTxt(m,K)}:{text:einlTxt(m,K)})}
   catch(e){if(e&&e.name==="AbortError"){toast("Nicht geteilt – nichts abgehakt");return}
     einlHilfe(K,m,"Das Teilen hat hier nicht geklappt. Schick Video und Text bitte selbst.");return}
   if(EINL_SITZT){vidHaken(K,m);toast(mitVideo?`Video an ${nm(m)} geteilt. Fehlt der Text? Er ist kopiert – einfach einfügen.`:"Nur der Text wurde geteilt – das Video kann dein Gerät hier nicht mitschicken.");return}
@@ -2050,7 +2059,7 @@ function admPlan(){
   const chips=`<div class="chips ad-days">${ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("")}</div>`;
   if(!K) return admSec("plan","Zu- und Absagen","",`${chips}<p class="hc-hint" style="margin-top:6px">Tippe einen Abend an – dann siehst du, wer kommt und wer nicht.</p>`);
   const B=S.days[K], p=planOf(K);
-  if(ADM_OPEN.plan) einlLaden();
+  if(ADM_OPEN.plan){einlLaden();linksLaden(K)}
   const echt=e=>e.m>=0&&MEM[e.m]!=null;
   const nmB=e=>echt(e)?`<button type="button" class="ad-n pl-nb" data-act="ovMember" data-m="${e.m}">${admNm(e.m,e.t)}</button>`:`<span class="ad-n">${admNm(e.m,e.t)}</span>`;   // Name antippen = alles zu diesem Spieler
   const schlB=e=>echt(e)?`<button class="btn btn-line pl-zz" data-act="admSchl" data-m="${e.m}" aria-label="${escH(nm(e.m))} schlummern lassen" title="Schlummern lassen">💤</button>`:"";
@@ -2069,13 +2078,13 @@ function admPlan(){
   <div class="pl-ks">${kachel("ja",p.ja.length,"Zugesagt")}${kachel("of",p.offen.length,"Nicht gefragt")}${kachel("ei",p.einl.length,"Eingeladen")}${kachel("vl",p.viel.length,"Vielleicht")}${kachel("ab",p.ab.length,"Abgesagt")}</div>
   <div class="pl-ts">${tische}</div>
   <div class="ad-nh"><p class="tf-l" style="margin:0"></p><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>
-  ${grp("ja","✓","Zugesagt – sitzt am Tisch",p.ja,e=>isNewG(e.m)?"":`<button class="btn btn-line pl-einl${e.vid?" on":""}" data-act="${e.vid?"admVidX":"admTeil"}" data-k="${K}" data-m="${e.m}" data-sitzt="1" aria-pressed="${!!e.vid}">${e.vid?"✓ gesendet":"Video senden"}</button><button class="btn btn-line" data-act="admSitzAb" data-k="${K}" data-m="${e.m}">Absage</button>`,"Noch sitzt niemand am Tisch.",e=>isNewG(e.m)?"":ankSel(K,e.m,true))}
+  ${grp("ja","✓",p.ja.some(e=>e.link)?"Zugesagt":"Zugesagt – sitzt am Tisch",p.ja,e=>e.link?`<button class="btn btn-brass" data-act="admJaSitz" data-k="${K}" data-m="${e.m}">Setzen</button>`+neinB(e,"Absage"):isNewG(e.m)?"":`<button class="btn btn-line pl-einl${e.vid?" on":""}" data-act="${e.vid?"admVidX":"admTeil"}" data-k="${K}" data-m="${e.m}" data-sitzt="1" aria-pressed="${!!e.vid}">${e.vid?"✓ gesendet":"Video senden"}</button><button class="btn btn-line" data-act="admSitzAb" data-k="${K}" data-m="${e.m}">Absage</button>`,"Noch sitzt niemand am Tisch.",e=>e.link||isNewG(e.m)?"":ankSel(K,e.m,true))}
   ${grp("of","●","Noch nicht gefragt",p.offen,null,p.einl.length?"Du hast alle gefragt.":"Alle haben sich gemeldet.",fragB)}
   ${grp("ei","●","Eingeladen – wartet auf Antwort",p.einl,null,"Noch niemand.",fragB)}
   ${grp("vl","?","Vielleicht – Warteliste oder vorgemerkt",p.viel,e=>neinB(e,"Hat abgesagt")+schlB(e),"Niemand.")}
   ${grp("ab","✕","Abgesagt",p.ab,e=>(e.own?"":`<button class="btn btn-line" data-act="admNeinX" data-k="${K}" data-m="${e.m}">Zurücknehmen</button>`)+schlB(e),"Bisher hat niemand abgesagt.")}
   ${p.schlaf.length?grp("sl","💤","Schlummernde – bei allen Abenden ausgeblendet",p.schlaf,e=>`<button class="btn btn-line" data-act="admSchlAuf" data-m="${e.m}">Aufwecken</button>`,""):""}
-  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = vielleicht · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.</p></div>`);
+  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = vielleicht · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text stehen zwei Links: „👍 Ich komme“ und „👎 Kann nicht“. Tippt der Spieler einen an, steht seine Antwort gleich hier.":""}</p></div>`);
 }
 function admStats(){
   const mon=curMon, played=Object.keys(S.days).filter(k=>k.startsWith(mon)&&S.days[k].result&&S.days[k].result.done);
@@ -2679,6 +2688,15 @@ document.addEventListener("click",e=>{
     if(t.dataset.act==="admTeilOk"){askHide();if(EINL_SITZT){vidHaken(K,m);return}if(einlHaken(K,m))toast(`${nm(m)} ist als eingeladen abgehakt`);return}
     if(!EINL_FILE&&EINL_LADE){toast("Das Video lädt noch – tippe in ein paar Sekunden nochmal");return}
     einlTeilen(K,m);return}
+  if(t.dataset.act==="admJaSitz"){   // Vorstand: wer per Link zugesagt hat, bekommt den ersten freien Platz
+    if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), B=S.days[K], m=+t.dataset.m; if(!B||MEM[m]==null) return;
+    const weg=()=>{B.ja=(B.ja||[]).filter(x=>x!==m);if(!B.ja.length)delete B.ja};
+    if(tKeys(K).some(k=>players(S.days[k]).includes(m))){weg();render();return}
+    for(const k of tKeys(K)){const d=S.days[k]; if(d.result) continue; const i=seatMap(d).findIndex(x=>!x); if(i<0) continue;
+      keepUndo(); solo(d).push({m,seat:i}); weg(); B.wait=(B.wait||[]).filter(x=>x!==m); B.interest=(B.interest||[]).filter(x=>x!==m);
+      const wo=t2Of(B)?tan(tno(k))+" ":""; news(d,m,`Der Vorstand hat dich ${wo}auf Platz ${i+1} gesetzt.`); log(`${no(m)} ${nm(m)} wurde vom Vorstand ${wo}auf Platz ${i+1} gesetzt (${dateLabel(K)})`);
+      toast(`${nm(m)} sitzt ${wo}auf Platz ${i+1}`); render(); return}
+    toast("Kein Platz mehr frei"); return}
   if(t.dataset.act==="admSchl"){if(!(ME&&ME.admin))return;SCHL=+t.dataset.m;SCHL_D=false;schlShow();return}   // Vorstand: Spieler schlummern lassen
   if(t.dataset.act==="admSchlDat"){SCHL_D=true;schlShow();return}
   if(t.dataset.act==="admSchlSet"||t.dataset.act==="admSchlAuf"){
@@ -2693,6 +2711,7 @@ document.addEventListener("click",e=>{
     if(t.dataset.act==="admNeinX"){B.nein=(B.nein||[]).filter(x=>x!==m);if(!B.nein.length)delete B.nein;toast(`${nm(m)}: Absage zurückgenommen`);render();return}
     if(tKeys(K).some(x=>players(S.days[x]).includes(m))){toast(`${nm(m)} sitzt am Tisch – erst vom Tisch nehmen`);render();return}
     keepUndo(); (B.nein||(B.nein=[])).includes(m)||B.nein.push(m); B.wait=(B.wait||[]).filter(x=>x!==m); B.interest=(B.interest||[]).filter(x=>x!==m);
+    if(B.ja){B.ja=B.ja.filter(x=>x!==m);if(!B.ja.length)delete B.ja}
     toast(`${nm(m)} ist als abgesagt eingetragen`); render(); return}
   if(t.dataset.act==="admClear"){
     if(!(ME&&ME.admin)) return;
@@ -3402,6 +3421,26 @@ async function wrAgain(){
 }
 function wrLeave(){const id=WR.id,t=wrTok();wrClose();if(id)rpc("m2r_wr_leave",{p_token:t,p_id:id}).catch(()=>{})}
 
+/* Antwort per Link: Der Spieler tippt in der Einladung auf „👍 Ich komme“ oder „👎 Kann nicht“. Die Seite trägt die Antwort
+   ohne Anmelden ein (Befehl 21) und zeigt eine kurze Bestätigung. */
+function antwortLink(w,wert){
+  const mm=/^(\d{1,3})\.(\d{6})\.([0-9a-f]{10})$/.exec(wert||"");
+  let o=document.getElementById("antw"); if(!o){o=document.createElement("div");o.id="antw";o.className="evf show";o.style.zIndex="400";document.body.appendChild(o);o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-antw]"))o.remove()})}
+  const zeig=(kopf,text,knopf)=>{o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Antwort auf die Einladung"><div class="evf-k">me2room</div><h2 class="evf-t">${kopf}</h2><p class="evf-x2">${text}</p>${knopf?`<div class="evf-b"><button type="button" class="btn btn-brass evf-go" data-antw="zu">${knopf}</button></div>`:""}</div>`};
+  if(!mm){zeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
+  const tag=`20${mm[2].slice(0,2)}-${mm[2].slice(2,4)}-${mm[2].slice(4,6)}`;
+  zeig("Einen Moment …","Deine Antwort wird eingetragen.");
+  rpc("m2r_antwort",{p_nr:+mm[1],p_tag:tag,p_code:mm[3],p_ja:w==="j"}).then(r=>{
+    if(!r||!r.ok){zeig(r&&r.sitzt?"Du hast schon einen Platz":"Das hat nicht geklappt",escH((r&&r.msg)||"Bitte versuch es später noch einmal."),"Zur App");return}
+    const wann=`${dateLabel(r.tag||tag)}${r.start?`, ${escH(r.start)} Uhr`:""}`, du=r.name?escH(r.name)+", d":"D";
+    if(r.ja) zeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.`,"Zur App");
+    else zeig("Schade 👎",`${du}eine Absage für ${wann} ist angekommen. Kannst du doch? Dann stell den Tag in der App wieder auf „On“.`,"Zur App");
+    if(TOKEN&&ME) pull(true);
+  }).catch(()=>zeig("Keine Verbindung","Bitte tippe den Link gleich noch einmal an.","Schließen"));
+}
+(function(){let q;try{q=new URLSearchParams(location.search)}catch(e){return}const w=q.has("j")?"j":q.has("n")?"n":null;if(!w)return;const wert=q.get(w);
+  try{history.replaceState(null,"",location.pathname)}catch(e){}   // der Link bleibt nicht in der Adresszeile stehen
+  antwortLink(w,wert)})();
 if(TOKEN) pull(true).then(()=>{if(!ME&&!document.getElementById("login").classList.contains("show"))showLogin()}); else showLogin();
 
 /* ---------- App auf den Startbildschirm (Android: echter Knopf, iPhone: kurze Anleitung) ---------- */
