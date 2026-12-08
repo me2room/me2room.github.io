@@ -1264,13 +1264,13 @@ function monthCal(sel){
   for(let n=1;n<=days;n++){
     const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k], alt=k<key(today), fest=alt&&!!(d&&d.result&&d.result.done), wt=werk&&!fest;   // fest = vergangen und gespielt: lässt sich nicht schalten
     if(!d||isClosed(k)){h+=adm&&d&&!fest?`<button class="cal-d ac-d ac-zu${alt?" ac-alt":""}" data-act="admDayTog" data-k="${k}" aria-label="${dateLabel(k)}: ausgeschaltet – sieht kein Spieler"><span class="cal-n">${n}</span></button>`:`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
-    const o=t2Of(d), ps=d.hosts.length+(o?o.hosts.length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
+    const o=t2Of(d), ps=d.hosts.length+solo(d).length+(o?o.hosts.length+solo(o).length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
     let dots="";for(let i=0;i<SEATS;i++)dots+=`<i class="${i<ps?"h":i<ps+gs?"g":""}"></i>`;
     const run=u>=7, done=eveDone(d), myr=roleOf(d,S.me)||sitztAnd(d,S.me), fut=k>=key(dates[0])||isLive(k,d), rah=done||!fut?"":(d.play||d.result)?" c-play":" c-plan";
     const my=(myr||(d.interest||[]).includes(S.me))?(u>=7?" my my-h":u>=3?" my my-g":" my my-w"):"";
     h+=`<button class="cal-d${my}${run?" run":""}${isOff(d,S.me)?" nope":""}${u>=7?" c-go":u>=3?" c-warm":""}${rah}${k===sel?" sel":""}${k===key(today)?" today":""}${wt?" ac-d ac-auf"+(alt?" ac-alt":""):""}" ${wt?`data-act="admDayTog" data-k="${k}"`:`data-day="${k}"`} aria-pressed="${k===sel}" aria-label="${dateLabel(k)}: ${u} von ${o?SEATS*2:SEATS} Plätzen belegt${rah===" c-play"?", Spieltag":rah?", in Planung":""}${done?", beendet":""}"><span class="cal-n">${n}</span><span class="cal-dots">${dots}</span>${d.interest.length?`<span class="cal-mk" title="${d.interest.length} vorgemerkt">${d.interest.length}</span>`:""}</button>`;
   }
-  h+=`</div><p class="cal-lg"><span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span><span><i class="lg lg-o"></i>frei</span><span><i class="lg" style="background:var(--mark)"></i>vorgemerkt</span><span><i class="lg lg-my"></i>dein Abend</span><span><i class="lg lg-plan"></i>in Planung</span><span><i class="lg lg-play"></i>Spieltag</span>${adm?`<span><i class="lg" style="background:#E5283F"></i>zu – sieht keiner</span>`:""}</p>${mZu?`<p class="ac-hint cal-zu">Dieser Monat ist zu – kein Spieler sieht ihn.</p>`:""}${adm&&tap==="zu"?`<p class="ac-hint">Blasse Tage sind vorbei. Antippen schaltet sie aus – dann sind sie im Kalender weg.</p>`:""}${adm&&(tap==="zu"||mZu)?`<div style="text-align:right"><button class="adm-sm" data-act="admMonTog" data-m="${mk}">${mZu?"Monat öffnen":"Monat schließen"}</button></div>`:""}</div>`;
+  h+=`</div><p class="cal-lg"><span><i class="lg lg-h"></i>ICH</span><span><i class="lg lg-g"></i>+1</span><span><i class="lg lg-o"></i>frei</span><span><i class="lg" style="background:var(--mark)"></i>vorgemerkt</span><span><i class="lg lg-my"></i>dein Abend</span><span><i class="lg lg-plan"></i>in Planung</span><span><i class="lg lg-play"></i>Spieltag</span>${adm?`<span><i class="lg" style="background:#E5283F"></i>zu – sieht keiner</span>`:""}</p>${mZu?`<p class="ac-hint cal-zu">Dieser Monat ist zu – kein Spieler sieht ihn.</p>`:""}${adm&&tap==="zu"?`<p class="ac-hint">Blasse Tage sind vorbei. Antippen schaltet sie aus – dann sind sie im Kalender weg.</p>`:""}${adm&&(tap==="zu"||mZu)?`<div style="text-align:right"><button class="adm-sm" data-act="admMonTog" data-m="${mk}">${mZu?"Monat öffnen":"Monat schließen"}</button></div>`:""}</div>`;
   return h;
 }
 // Ranglisten laufen pro Monat (Schlüssel "JJJJ-MM")
@@ -1527,7 +1527,7 @@ function tableSVG(d){
     if(free) s+=`<g class="seat seat-f"${tap}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/><circle class="halo" cx="${x}" cy="${y}" r="23" fill="var(--stop)"/><circle class="fcore" cx="${x}" cy="${y}" r="17" fill="var(--stop)"/>${(picking||canSeat)&&!st?`<circle cx="${x}" cy="${y}" r="20.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>`:""}<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--stop-ink)">frei</text></g>`;
     else if(st.pick){const hh=st.pick==="h";s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${tap}><circle class="pickglow" cx="${x}" cy="${y}" r="24" fill="${hh?"var(--host)":"var(--guest)"}" opacity=".45" filter="url(#pg)"/>${chipSVG(x,y,hh?"var(--host)":"var(--guest)",hh?"var(--host-ink)":"var(--guest-ink)",hh?"Du":"+1")}</g>`}
     else if(st.res) s+=`<g class="seat seat-g" opacity=".8" data-seatx="${i}" style="cursor:pointer">${chipSVG(x,y,"var(--guest)","var(--guest-ink)","+1")}</g>`;
-    else{const hh=st.k==="h",pp=st.k==="p",ge=st.k==="g"&&st.h&&(st.h.m===S.me||(ME&&ME.admin))&&!startedDay(S.sel,d);s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${ge?` data-gedit="${i}" data-hm="${st.h.m}" role="button" style="cursor:pointer"`:` data-seatx="${i}" style="cursor:pointer"`}${out.includes(st.m)?` opacity=".35"`:""}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/>${wlT(d)?chipSVG(x,y,"var(--mark)","#fff",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me}):chipSVG(x,y,hh?"var(--host)":"var(--guest)",hh?"var(--host-ink)":"var(--guest-ink)",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me})}</g>`}
+    else{const hh=st.k==="h",pp=st.k==="p",ge=st.k==="g"&&st.h&&(st.h.m===S.me||(ME&&ME.admin))&&!startedDay(S.sel,d);s+=`<g class="seat ${hh?"seat-h":"seat-g"}"${ge?` data-gedit="${i}" data-hm="${st.h.m}" role="button" style="cursor:pointer"`:` data-seatx="${i}" style="cursor:pointer"`}${out.includes(st.m)?` opacity=".35"`:""}><circle cx="${x}" cy="${y}" r="29" fill="transparent"/>${wlT(d)?chipSVG(x,y,"var(--mark)","#fff",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me}):chipSVG(x,y,hh||pp?"var(--host)":"var(--guest)",hh||pp?"var(--host-ink)":"var(--guest-ink)",isListG(st.m)?"Gast":isNewG(st.m)?"0000":String(st.m+1).padStart(3,"0"),{me:st.m===S.me})}</g>`}
   });
   return s+"</svg>";
 }
@@ -1723,12 +1723,12 @@ function tischTeil(k,ti,two){
   if(two) h+=`<p class="tb-t"><b${ti===1&&!d.frei?' class="tb-ev"':""}>${ti===1&&d.frei?"Tisch 2":ti===1?"★ evtl.-Tisch":tnm(ti+1)}</b><span>${used(d)} von ${SEATS}${tnSw}</span></p>`;
   if(active(d)){
     h+=`<div class="tablewrap hoch">${tableSVG(d)}</div>`;
-    h+=`<div class="count" style="margin-bottom:6px;font-size:13px">${ti===1&&!d.frei?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
+    h+=`<div class="count" style="margin-bottom:6px;font-size:13px">${ti===1&&!d.frei?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH</span><span><i class="lg lg-g"></i>+1</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
     h+=seatSheet(d)+moveSheet(d,k);
     const wc=`<div class="waitcount" aria-label="${d.wait.length} auf der Warteliste"><span>Warteliste</span><b>${d.wait.length}</b></div>`;
     const smallCancel=mine&&mine.r!=="wait"&&!startedDay(k,d)&&!(locked&&locked.done);
   }else{
-    h+=`<div class="tablewrap hoch">${tableSVG(d)}</div><div class="count" style="margin-bottom:6px;font-size:13px">${ti===1&&!d.frei?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH +1</span><span><i class="lg lg-g"></i>ICH</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
+    h+=`<div class="tablewrap hoch">${tableSVG(d)}</div><div class="count" style="margin-bottom:6px;font-size:13px">${ti===1&&!d.frei?`<span><i class="lg" style="background:var(--mark)"></i>evtl.</span>`:`<span><i class="lg lg-h"></i>ICH</span><span><i class="lg lg-g"></i>+1</span>`}<span><i class="lg lg-f"></i>Frei</span>${two?"":tnSw}</div>${adm&&TN_ON?tischNamen(d):""}`;
     h+=seatSheet(d)+moveSheet(d,k);
   }
   if(ti===1&&d.frei){const wl=[...new Set([...(d.wait||[]),...(d.interest||[])])].filter(m=>MEM[m]!=null);   // nach dem Freischalten: wer noch wartet oder „evtl.“ getippt hat
@@ -2388,18 +2388,18 @@ let MOVE_TO=null;
 function moveSheet(d,k){
   if(!MOVE_TO||MOVE_TO.k!==k) return "";
   const r=roleOf(d,S.me), i=MOVE_TO.i, an=!r?sitztAnd(d,S.me):null;
-  if(an&&an.r==="player"&&!d.result&&!startedDay(k,d)&&!takenSeats(d).includes(i)) return `<div class="form seatsheet mvsheet"><p>Von ${tnm(3-tno(k))} ${tan(tno(k))} wechseln, auf Platz ${i+1}?</p><button class="btn btn-guest" data-act="mvTisch"><b>ICH</b> wechsle</button><button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
+  if(an&&an.r==="player"&&!d.result&&!startedDay(k,d)&&!takenSeats(d).includes(i)) return `<div class="form seatsheet mvsheet"><p>Von ${tnm(3-tno(k))} ${tan(tno(k))} wechseln, auf Platz ${i+1}?</p><button class="btn btn-host" data-act="mvTisch"><b>ICH</b> wechsle</button><button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
   if(!r||!["player","host","guest"].includes(r.r)||d.result||startedDay(k,d)||takenSeats(d).includes(i)){MOVE_TO=null;return ""}
   const plus=r.r==="host"&&r.h.gseat!=null;
-  return `<div class="form seatsheet mvsheet"><p>Auf Platz ${i+1} wechseln?</p><button class="btn btn-guest" data-act="mvMe"><b>ICH</b> wechsle</button>${plus?`<button class="btn btn-host" data-act="mvPlus">Mein <b>+1</b> wechselt</button>`:""}<button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
+  return `<div class="form seatsheet mvsheet"><p>Auf Platz ${i+1} wechseln?</p><button class="btn btn-host" data-act="mvMe"><b>ICH</b> wechsle</button>${plus?`<button class="btn btn-guest" data-act="mvPlus">Mein <b>+1</b> wechselt</button>`:""}<button class="btn btn-line" data-act="mvNo">Nein, zurück</button></div>`;
 }
 function seatSheet(d){
   if(openForm!=="seat"||pick.mine==null) return "";
   const brought=solo(d).some(p=>p.by===S.me);
   const can1=!brought&&freeSeatCount(d)>=2&&d.hosts.length<HOST_MAX;
   return `<div class="form seatsheet">
-  <button class="btn btn-guest" data-act="solo"><b>ICH</b></button>
-  ${brought?"":freeSeatCount(d)<2?`<button class="btn btn-host" data-act="wait"><b>ICH</b> <span class="oneup">+1</span> – auf die Warteliste</button>`:`<button class="btn btn-host" data-act="plusone" ${can1?"":"disabled"}><b>ICH</b> <span class="oneup">+1</span></button>`}
+  <button class="btn btn-host" data-act="solo"><b>ICH</b></button>
+  ${brought?"":freeSeatCount(d)<2?`<button class="btn btn-guest" data-act="wait"><b>ICH</b> <span class="oneup">+1</span> – auf die Warteliste</button>`:`<button class="btn btn-guest" data-act="plusone" ${can1?"":"disabled"}><b>ICH</b> <span class="oneup">+1</span></button>`}
 </div>`;
 }
 // Tafel oben: alle eigenen Termine, der nächste steht immer oben
