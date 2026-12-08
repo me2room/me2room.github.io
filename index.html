@@ -516,7 +516,7 @@ details.setup summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--
 details.setup summary::-webkit-details-marker{display:none}
 details.setup summary span{font-weight:600;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 details.setup .form{margin:0 0 12px}
-.mk-row{margin:-3px 0 2px}
+.offbtn.off-pur{border:0;box-shadow:none;padding:2px 4px;font-size:13px}.mk-row{margin:-3px 0 2px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .mark3{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 4px 0 0;border:0;border-radius:999px;background:transparent;color:#5C9BFF;font:700 13px/1 Figtree,sans-serif;letter-spacing:.3px;cursor:pointer;
   box-shadow:none;text-shadow:0 0 6px rgba(120,170,255,.9)}
 .mark3 .m3-i{display:inline-block;font-size:21px;line-height:1;color:#4D8DFF;text-shadow:0 0 6px #3B7BFF,0 0 12px #3B7BFF,0 0 22px #2F6BFF}
@@ -1645,7 +1645,7 @@ setInterval(()=>document.querySelectorAll(".mk-timer").forEach(el=>{el.textConte
 function markBtn(k,d,mine){
   if(mine||(d.result&&d.result.done)||startedDay(k,d)) return "";
   const on=d.interest.includes(S.me);
-  return `<div class="mk-row"><button type="button" class="mark3${on?" on":""}" data-act="interest" aria-pressed="${on}" aria-label="${on?"Vorgemerkt – tippen zum Entfernen":"Vormerken – keine feste Zusage"}" title="${on?"Vorgemerkt – tippen zum Entfernen":"Keine feste Zusage – vielleicht kann ich"}"><span class="m3-i" aria-hidden="true">★</span>${on?`<span class="m3-cnt">${d.interest.length}</span>`:`<span class="m3-t">evtl.</span>`}</button></div>`;
+  return `<div class="mk-row"><button type="button" class="mark3${on?" on":""}" data-act="interest" aria-pressed="${on}" aria-label="${on?"Vorgemerkt – tippen zum Entfernen":"Vormerken – keine feste Zusage"}" title="${on?"Vorgemerkt – tippen zum Entfernen":"Keine feste Zusage – vielleicht kann ich"}"><span class="m3-i" aria-hidden="true">★</span>${on?`<span class="m3-cnt">${d.interest.length}</span>`:`<span class="m3-t">evtl.</span>`}</button>${k===bk(k)&&!eveDone(d)?`<button type="button" class="offbtn off-pur" data-act="dayOff" data-k="${k}">Absagen</button>`:""}</div>`;
 }
 function actBar(){return ACT_AS&&ME&&ME.admin?`<section class="panel actas"><span>Du handelst als <b>${String(ACT_AS).padStart(3,"0")}</b></span><button class="adm-sm" style="margin:0" data-act="actBack">Zurück zu ${String(ME.nr).padStart(3,"0")}</button></section>`:""}
 let DCH_OPEN=null;
@@ -1676,13 +1676,10 @@ function viewKalender(){
   if(GSEAT!=null&&ME&&ME.admin) h+=`<div class="gseat-bar"><span>Platz für <b>${escH(nm(GSEAT))}</b>: Tag wählen, dann freien Platz antippen</span><button class="btn btn-line" data-act="gSeatStop">Abbrechen</button></div>`;
   h+=newsBox();
   {const rs=tks.map(x=>roleOf(S.days[x],S.me)).find(r=>r&&r.r!=="wait");   // wer keinen Platz hat, kann den Tag oben mit einem Tipp absagen
-   if(!rs&&!eveDone(B)&&Date.now()<startTs(K,B)) h+=`<div class="off-oben"><button type="button" class="offbtn" data-act="dayOff" data-k="${K}">Ich kann an dem Tag nicht</button></div>`}
+   }   // „heute absagen“ steht jetzt unter dem blauen Stern (markBtn)
   tks.forEach((k,ti)=>{h+=tischAn(k,k===akt,()=>tischTeil(k,ti,tks.length>1))});
   // die Leiste „Start in …“ gibt es nicht mehr; „Ich kann an dem Tag nicht“ steht jetzt oben
-  if(ME&&ME.admin&&ADMIN){   // Vorstand: Kalender als Bereich 0 zum Aufklappen; Monat lesen und blättern geht auch zugeklappt
-    const minM=new Date(today.getFullYear(),today.getMonth(),1), maxM=new Date(today.getFullYear(),today.getMonth()+2,1);
-    h+=admSec("kal",`<button type="button" class="cal-nav" data-cal="-1" ${calMonth<=minM?"disabled":""} aria-label="Voriger Monat">‹</button><span class="kal-m">${MONL[calMonth.getMonth()]} ${calMonth.getFullYear()}</span><button type="button" class="cal-nav" data-cal="1" ${calMonth>=maxM?"disabled":""} aria-label="Nächster Monat">›</button>`,"",monthCal(K));
-  }else h+=monthCal(K);
+  h+=monthCal(K);   // Kalender am Tisch ist immer offen, auch beim Vorstand (kein Auf- und Zuklappen mehr)
   tks.forEach(k=>{if(ME&&ME.admin&&DCH_OPEN===k) h+=adminDealerPanel(S.days[k],k)});
   h+=admTisch();
   return h;
