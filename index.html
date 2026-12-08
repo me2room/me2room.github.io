@@ -696,7 +696,7 @@ body.adr-neu .adr-top,body.adr-neu .adr{animation:adrRein .42s ease-out both}
 @keyframes adrRein{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.adm-tueren .rm-blatt{transition:none}body.adr-neu .adr-top,body.adr-neu .adr{animation:none}}
 .adm-tueren .rm-door small{font-size:11.5px;line-height:1.25}
-.rm-door.gold{--f:#FFAA2E}.rm-door.weiss{--f:#DADAE2}.rm-door.lila{--f:#A678FF}
+.rm-door.blau{--f:#4FB3FF}.rm-door.gold{--f:#FFAA2E}.rm-door.weiss{--f:#DADAE2}.rm-door.lila{--f:#A678FF}
 .rm-door.pik .rm-bild{font-family:Georgia,serif;font-size:42px;color:#F4EEDF}
 .rm-door em.offen{border-color:#FFAA2E;color:#FFD9A0}
 body.adm-raum header.hd,body.adm-raum nav.tabs{display:none!important}
@@ -792,6 +792,18 @@ details.adm-x.adm-fix[data-sec="admins"]>.adm-b{padding:12px 16px 14px}
 .ask-box p{margin:0 0 14px;font-size:16px;line-height:1.4;font-weight:600}
 .ask-box input{width:100%;box-sizing:border-box;margin:0 0 14px;font-size:18px}
 .ta-b{display:flex;flex-direction:column;gap:8px}.ta-b .btn{margin:0;width:100%;min-height:46px}
+.ek-t{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:18px}
+.ek-in{font-size:16px!important;margin:4px 0 0;box-sizing:border-box;min-width:0}
+.ek-ab{margin:0 0 8px;font-size:14px}.ek-g{margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ek-h{display:flex;width:100%;padding:6px 0}.ek-h b{font-weight:800}.ek-ok span{text-decoration:line-through;opacity:.55}
+.ek-r{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(244,238,223,.08)}
+.ek-nm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.ek-nm b{font-size:15px}.ek-nm small{font-size:12px;color:var(--muted)}.ek-wenig .ek-ist{color:#FF8A8A}
+.ek-pm{flex:0 0 40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:inherit;font:700 22px/1 inherit;cursor:pointer}
+.ek-ist{flex:0 0 38px;text-align:center;font-weight:800;font-size:17px}
+.ek-f{display:flex;flex-direction:column;gap:10px;padding:10px 0;border-bottom:1px solid rgba(244,238,223,.08)}.ek-f label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted)}
+.ek-f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ek-fb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ek-fb .btn{flex:1 1 auto;text-align:center;text-decoration:none}
+.ek-fb #ek-shop{flex:1 1 180px;margin:0}.ek-neu{width:100%;margin-top:12px}.ek-weg{color:#FF8A8A}
 .pu-k{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
 .pu-os{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}.pu-o{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;color:inherit;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer}.pu-o i{flex:0 0 22px;height:22px;border-radius:6px;border:1.5px solid rgba(244,238,223,.35);display:grid;place-items:center;font-style:normal;font-weight:800;color:#0b2a14}.pu-o[aria-checked="true"] i{background:#3BEA62;border-color:#3BEA62}
 .pu-t{width:100%;box-sizing:border-box;margin:10px 0 0}details[data-sec="push"] .hc-hint{margin-top:8px}.pu-m{margin:10px 0 0;color:#FFB4A8;font-size:13.5px}
@@ -2356,13 +2368,14 @@ function admGaeste(){
 /* Admin-Reiter mit Türen (wie im Spiel-Raum): jede Tür führt in einen eigenen Raum über den ganzen Bildschirm.
    Die Bereiche selbst (admPlan, admCal, admPlayers, admDealerReqs, admGaeste) sind unverändert – nur der Ort ist neu. */
 let ADM_RAUM=null;   // welcher Raum offen ist: plan · acal · spieler · geber · gast (sonst sieht man die Türen)
-const ADM_TUEREN=[["spieler","weiss","👥","Spieler","Nummern und Namen"],["gast","lila","🎫","Gäste","Wer wen eingeladen hat"],["geber","rot","🃏","Kartengeber","Anfragen und Konten"],["acal","gruen pik","♠︎","Der Tisch","Abend steuern","Tisch &amp; Spiele"],["plan","gold","✅","Ja / Nein","Wer kommt, wer nicht","Zu- und Absagen"]];   // [Raum, Farbe, Bild, Schild, Text darunter, Titel im Raum]
+const ADM_TUEREN=[["spieler","weiss","👥","Spieler","Nummern und Namen"],["gast","lila","🎫","Gäste","Wer wen eingeladen hat"],["geber","rot","🃏","Kartengeber","Anfragen und Konten"],["acal","gruen pik","♠︎","Der Tisch","Abend steuern","Tisch &amp; Spiele"],["plan","gold","✅","Ja / Nein","Wer kommt, wer nicht","Zu- und Absagen"],["einkauf","blau","🛒","Einkauf","Vorrat und Zettel","Einkauf"]];   // [Raum, Farbe, Bild, Schild, Text darunter, Titel im Raum]
 const ADM_ZEICHEN={
   spieler:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5.3"/>',
   gast:'<path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.2a1.8 1.8 0 0 0 0 3.6V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.6v1.8M14.5 11.1v1.8M14.5 14.6v1.8"/>',
   geber:'<rect x="4" y="5" width="10" height="15" rx="1.6" transform="rotate(-10 9 12.5)"/><rect x="10" y="4" width="10" height="15" rx="1.6" transform="rotate(10 15 11.5)"/><path d="M15 9l1.9 2.6L15 14.2l-1.9-2.6z" transform="rotate(10 15 11.5)"/>',
   acal:'<path d="M12 3.2c3 3.7 7.2 6.1 7.2 9.8a3.7 3.7 0 0 1-6.4 2.4c.2 2 .8 3.5 1.9 4.9H9.3c1.1-1.4 1.700-2.9 1.9-4.9a3.7 3.7 0 0 1-6.4-2.4c0-3.700 4.200-6.100 7.200-9.800z"/>',
-  plan:'<path d="M2.8 12.6l3.1 3.1 5.4-6.6"/><path d="M14.6 9l6 6M20.6 9l-6 6"/>'};
+  plan:'<path d="M2.8 12.6l3.1 3.1 5.4-6.6"/><path d="M14.6 9l6 6M20.6 9l-6 6"/>',
+  einkauf:'<path d="M2.5 4h2.6l2.3 10.6h10.4l2-7.6H6.2"/><circle cx="9.3" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/>'};
 // Zeichen wie mit dem Laser ins Holz gebrannt: Glut-Schein, dunkle Brandspur, heller Kern (ohne filter – iPhone)
 function admZeichen(id){const z=ADM_ZEICHEN[id]||"";return `<svg class="adt-z" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="rgba(255,150,50,.30)" stroke-width="4">${z}</g><g stroke="#1b0c03" stroke-width="2">${z}</g><g stroke="#ffb45e" stroke-width=".7">${z}</g></svg>`}
 function admTueren(){
@@ -2371,7 +2384,7 @@ function admTueren(){
 function admRaum(){   // der offene Raum: oben Name und „Zurück“, darunter nur dieser eine Bereich – aufgeklappt, mit vollem Platz
   const t=ADM_TUEREN.find(x=>x[0]===ADM_RAUM); if(!t){ADM_RAUM=null;return ""}
   ADM_OPEN[t[0]]=true;
-  const inhalt=({plan:admPlan,acal:admCal,spieler:admPlayers,geber:admDealerReqs,gast:admGaeste}[t[0]])();
+  const inhalt=({plan:admPlan,acal:admCal,spieler:admPlayers,geber:admDealerReqs,gast:admGaeste,einkauf:admEinkauf}[t[0]])();
   return `<div class="adr-top"><h2>${t[5]||t[3]}</h2><button type="button" class="wr-x" data-act="admRaumZu">Zurück</button></div><div class="adr adr-${t[0]}">${inhalt||`<section class="panel"><p class="empty">${t[0]==="gast"?"Die Liste wird geladen …":"Hier gibt es gerade nichts."}</p></section>`}</div>`}
 /* Benachrichtigungen aufs Handy (Push) – nur für den Vorstand. Der Server-Helfer „m2r-push“ (Edge Function) verschickt sie,
    die Datenbank (Befehl 24) meldet ihm neue Zusagen, Absagen, Änderungen und Chat-Nachrichten. Geheime Schlüssel stehen nie hier. */
@@ -2380,7 +2393,7 @@ let PUSH={st:null,busy:false,msg:""};   // st: an · aus · gesperrt · home (iP
 const pushIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const pushHome=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
 const pushKann=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
-function pushPrefs(){try{return Object.assign({tisch:true,chat:true},JSON.parse(localStorage.getItem("m2r-push-prefs")||"{}"))}catch(e){return {tisch:true,chat:true}}}
+function pushPrefs(){try{return Object.assign({tisch:true,chat:true,einkauf:true},JSON.parse(localStorage.getItem("m2r-push-prefs")||"{}"))}catch(e){return {tisch:true,chat:true,einkauf:true}}}
 const pushU8=k=>{k=k.replace(/-/g,"+").replace(/_/g,"/");while(k.length%4)k+="=";return Uint8Array.from(atob(k),c=>c.charCodeAt(0))};
 async function pushFn(body){const r=await fetch(PUSH_FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!j)throw new Error("net "+r.status);return j}
 async function pushKey(){let k=null;try{k=localStorage.getItem("m2r-push-key")}catch(e){}if(k)return k;const j=await pushFn({a:"key"});if(!j.ok||!j.key)throw new Error(j.msg||"kein Schlüssel");try{localStorage.setItem("m2r-push-key",j.key)}catch(e){}return j.key}
@@ -2426,7 +2439,97 @@ function admPush(){
     :PUSH.st==="nein"?`<p class="hc-hint">Dieses Gerät oder dieser Browser kann keine Benachrichtigungen empfangen.</p>`
     :an?`<p class="hc-hint">Du bekommst eine Meldung, wenn jemand zusagt, absagt, sich verspätet, am Tisch etwas ändert oder im Chat schreibt. Was du selbst machst, wird dir nicht gemeldet.</p>`
     :`<p class="hc-hint">Einschalten, dann fragt das Handy einmal, ob me2room Mitteilungen zeigen darf – dort <b>„Erlauben“</b> tippen.</p>`;
-  return admFix("push","Benachrichtigungen",`<div class="pu-k"><span>Meldungen aufs Handy</span>${sw}</div>${an?`<div class="pu-os">${box("tisch","Zu- und Absagen, Verspätung, Änderungen am Tisch")}${box("chat","Chat-Nachrichten")}</div><button type="button" class="btn btn-line pu-t" data-act="pushTest" ${PUSH.busy?"disabled":""}>Test-Meldung schicken</button>`:""}${PUSH.msg?`<p class="pu-m">${escH(PUSH.msg)}</p>`:""}${hinweis}`)}
+  return admFix("push","Benachrichtigungen",`<div class="pu-k"><span>Meldungen aufs Handy</span>${sw}</div>${an?`<div class="pu-os">${box("tisch","Zu- und Absagen, Verspätung, Änderungen am Tisch")}${box("chat","Chat-Nachrichten")}${box("einkauf","Einkaufen: wenn Sachen fehlen")}</div><button type="button" class="btn btn-line pu-t" data-act="pushTest" ${PUSH.busy?"disabled":""}>Test-Meldung schicken</button>`:""}${PUSH.msg?`<p class="pu-m">${escH(PUSH.msg)}</p>`:""}${hinweis}`)}
+/* Raum „Einkauf“ (nur Vorstand): Vorrat mit Bestand und Mindest-Bestand, daraus von selbst der Einkaufszettel.
+   Gespeichert in der Datenbank (Befehl 26: m2r_einkauf_get / m2r_einkauf_set), solange der fehlt nur auf diesem Handy.
+   Die App bestellt und bezahlt nie etwas – sie teilt nur den Zettel und öffnet höchstens den Shop-Link, den der Vorstand einträgt. */
+const EK_GR=["Kaffee & Getränke","Kühlschrank","Tiefkühl","Bad & Putzen","Sonstiges"];
+const EK_START=()=>({v:1,shop:"",items:[
+  {id:"kaffee",n:"Kaffee",g:"Kaffee & Getränke",e:"Packung",ist:0,min:2,pp:0},
+  {id:"getraenke",n:"Getränke (Wasser, Cola …)",g:"Kaffee & Getränke",e:"Flasche",ist:0,min:12,pp:2},
+  {id:"tk",n:"Tiefkühl-Gerichte",g:"Tiefkühl",e:"Stück",ist:0,min:4,pp:1},
+  {id:"milch",n:"Milch",g:"Kühlschrank",e:"Liter",ist:0,min:2,pp:0},
+  {id:"klo",n:"Toilettenpapier",g:"Bad & Putzen",e:"Packung",ist:0,min:1,pp:0},
+  {id:"seife",n:"Handseife",g:"Bad & Putzen",e:"Flasche",ist:0,min:2,pp:0}]});
+let EK={d:null,busy:false,server:null,edit:null,done:{},weg:null,timer:null};   // server: true = in der Datenbank · false = Befehl 26 fehlt
+const ekZahl=x=>{const n=Math.round(+String(x).replace(",",".")*10)/10;return isFinite(n)&&n>=0?n:0};
+const ekFmt=n=>String(Math.round(n*10)/10).replace(".",",");
+function ekLaden(){
+  if(EK.d||EK.busy)return;
+  try{const l=JSON.parse(localStorage.getItem("m2r-einkauf")||"null");if(l&&Array.isArray(l.items))EK.d=l}catch(e){}
+  if(!EK.d)EK.d=EK_START();
+  if(!TOKEN){EK.server=false;return}
+  EK.busy=true;
+  rpc("m2r_einkauf_get",{p_token:TOKEN}).then(r=>{
+    if(r&&r.ok){EK.server=true;if(r.data&&Array.isArray(r.data.items)){EK.d=r.data;try{localStorage.setItem("m2r-einkauf",JSON.stringify(r.data))}catch(e){}}else ekSpeichern(true)}
+    else EK.server=false}).catch(()=>{EK.server=false}).finally(()=>{EK.busy=false;if(ADM_RAUM==="einkauf")render()});
+}
+// nächster offener Spieltag und wie viele dort fest zugesagt haben
+function ekAbend(){const k0=dates.map(key).find(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));if(!k0)return null;
+  let n=0;try{n=planOf(k0).ja.length}catch(e){}
+  const [y,mo,d]=k0.split("-").map(Number),wt=new Date(y,mo-1,d).toLocaleDateString("de-DE",{weekday:"short"}).replace(".","");
+  return {k:k0,n,txt:`${wt} ${d}.${mo}.`}}
+const ekZiel=(it,ab)=>Math.max(it.min||0,ab&&it.pp?Math.ceil(it.pp*ab.n):0);   // so viel soll da sein
+function ekZettel(ab){return EK.d.items.map(it=>({it,f:Math.max(0,ekZiel(it,ab)-(it.ist||0))})).filter(x=>x.f>0)}
+function ekSpeichern(sofort){
+  const ab=ekAbend(), z=ekZettel(ab);
+  EK.d.fehlt=z.length; EK.d.fehltN=z.slice(0,4).map(x=>x.it.n).join(", ");   // für die Meldung aufs Handy
+  try{localStorage.setItem("m2r-einkauf",JSON.stringify(EK.d))}catch(e){}
+  clearTimeout(EK.timer); if(EK.server===false||!TOKEN)return;
+  EK.timer=setTimeout(()=>rpc("m2r_einkauf_set",{p_token:TOKEN,p_data:EK.d}).then(r=>{if(!r||!r.ok){toast((r&&r.msg)||"Speichern ging nicht")}}).catch(()=>{EK.server=false;if(ADM_RAUM==="einkauf")render()}),sofort?0:1200);
+}
+function ekText(ab){
+  const z=ekZettel(ab); if(!z.length)return "";
+  return `🛒 Einkauf me2room${ab?` (für ${ab.txt})`:""}`+EK_GR.map(g=>{const l=z.filter(x=>(x.it.g||"Sonstiges")===g);return l.length?`\n\n${g}\n`+l.map(x=>`• ${ekFmt(x.f)} ${x.it.e||""} ${x.it.n}`.replace(/  +/g," ")).join("\n"):""}).join("")}
+function ekForm(it){
+  const neu=!it; it=it||{id:"",n:"",g:"Sonstiges",e:"Stück",ist:0,min:1,pp:0};
+  return `<div class="ek-f" data-id="${escH(it.id)}">
+    <label>Was<input id="ek-n" class="search ek-in" value="${escH(it.n)}" placeholder="z. B. Kaffee" autocomplete="off"></label>
+    <label>Abteilung<select id="ek-g" class="search ek-in">${EK_GR.map(g=>`<option${g===it.g?" selected":""}>${g}</option>`).join("")}</select></label>
+    <div class="ek-f3"><label>Einheit<input id="ek-e" class="search ek-in" value="${escH(it.e)}" placeholder="Stück"></label>
+    <label>Mindestens<input id="ek-min" class="search ek-in" inputmode="decimal" value="${ekFmt(it.min||0)}"></label>
+    <label>Je Person<input id="ek-pp" class="search ek-in" inputmode="decimal" value="${ekFmt(it.pp||0)}"></label></div>
+    <p class="hc-hint">„Je Person“: so viel pro Zusage für den nächsten Spieltag (0 = egal, wie viele kommen).</p>
+    <div class="ek-fb"><button type="button" class="btn btn-host" data-act="ekOk">${neu?"Hinzufügen":"Speichern"}</button><button type="button" class="btn btn-line" data-act="ekAbbr">Abbrechen</button>${neu?"":`<button type="button" class="btn btn-line ek-weg" data-act="ekWeg">${EK.weg===it.id?"Wirklich? Nochmal tippen":"Entfernen"}</button>`}</div></div>`}
+function admEinkauf(){
+  ekLaden(); const ab=ekAbend(), z=ekZettel(ab), done=Object.keys(EK.done);
+  const kopf=ab?`<p class="ek-ab">Nächster Spieltag <b>${ab.txt}</b> · <b>${ab.n}</b> ${ab.n===1?"Zusage":"Zusagen"}</p>`:"";
+  const hak=(it,f,ok)=>`<button type="button" class="pu-o ek-h${ok?" ek-ok":""}" data-act="ekHak" data-id="${escH(it.id)}" role="checkbox" aria-checked="${ok}"><i>${ok?"✓":""}</i><span><b>${ekFmt(f)} ${escH(it.e||"")}</b> ${escH(it.n)}</span></button>`;
+  const zettel=EK_GR.map(g=>{
+    const l=z.filter(x=>(x.it.g||"Sonstiges")===g).map(x=>hak(x.it,x.f,false)),
+          d=EK.d.items.filter(it=>(it.g||"Sonstiges")===g&&done.includes(it.id)&&!z.some(x=>x.it.id===it.id)).map(it=>hak(it,EK.done[it.id].f,true));
+    return l.length||d.length?`<p class="ek-g">${g}</p>${l.join("")}${d.join("")}`:""}).join("");
+  const teil=z.length?`<div class="ek-fb"><button type="button" class="btn btn-host" data-act="ekTeilen">Zettel teilen</button>${EK.d.shop?`<a class="btn btn-line" href="${escH(EK.d.shop)}" target="_blank" rel="noopener">Shop öffnen</a>`:""}</div>`:"";
+  const zBox=admFix("ekz","Einkaufszettel",`<h3 class="ek-t">Einkaufszettel${z.length?` <span class="badge b-plan">${z.length}</span>`:""}</h3>${kopf}${zettel||`<p class="hc-hint">Alles da – nichts zu kaufen. 👍</p>`}${z.length?`<p class="hc-hint">Beim Einkaufen abhaken – dann wird der Vorrat aufgefüllt.</p>`:""}${teil}`);
+  const zeile=it=>EK.edit===it.id?ekForm(it):`<div class="ek-r${(it.ist||0)<ekZiel(it,ab)?" ek-wenig":""}"><button type="button" class="ek-nm" data-act="ekEdit" data-id="${escH(it.id)}"><b>${escH(it.n)}</b><small>mind. ${ekFmt(it.min||0)} ${escH(it.e||"")}${it.pp?` · ${ekFmt(it.pp)} je Person`:""}</small></button>
+    <button type="button" class="ek-pm" data-act="ekMinus" data-id="${escH(it.id)}" aria-label="weniger">−</button><span class="ek-ist">${ekFmt(it.ist||0)}</span><button type="button" class="ek-pm" data-act="ekPlus" data-id="${escH(it.id)}" aria-label="mehr">+</button></div>`;
+  const vorrat=EK_GR.map(g=>{const l=EK.d.items.filter(it=>(it.g||"Sonstiges")===g);return l.length?`<p class="ek-g">${g}</p>${l.map(zeile).join("")}`:""}).join("");
+  const vBox=admFix("ekv","Vorrat",`<h3 class="ek-t">Vorrat</h3><p class="hc-hint">Mit − und + eintragen, was gerade da ist. Auf den Namen tippen zum Ändern.</p>${vorrat}${EK.edit==="neu"?ekForm(null):`<button type="button" class="btn btn-line ek-neu" data-act="ekNeu">+ Neue Sache</button>`}`);
+  const stand=EK.server===false?`<p class="pu-m">Noch nur auf diesem Handy gespeichert – in der Datenbank fehlt Befehl 26.</p>`:"";
+  const sBox=admFix("eks","Shop",`<h3 class="ek-t">Shop</h3><p class="hc-hint">Optional: Link zu deinem Online-Shop. Die App bestellt nie selbst – der Knopf öffnet nur die Seite.</p><div class="ek-fb"><input id="ek-shop" class="search ek-in" inputmode="url" placeholder="https://…" value="${escH(EK.d.shop||"")}" autocomplete="off"><button type="button" class="btn btn-line" data-act="ekShop">Speichern</button></div>${stand}`);
+  return zBox+vBox+sBox}
+function ekAktion(a,t){
+  if(!EK.d)return; const id=t.dataset.id, it=EK.d.items.find(x=>x.id===id), val=s=>{const el=document.getElementById(s);return el?el.value.trim():""};
+  if(a!=="ekWeg")EK.weg=null;
+  if(a==="ekPlus"||a==="ekMinus"){if(!it)return;it.ist=Math.max(0,ekZahl((it.ist||0)+(a==="ekPlus"?1:-1)));delete EK.done[id];ekSpeichern();render();return}
+  if(a==="ekHak"){if(!it)return;const ab=ekAbend();
+    if(EK.done[id]){it.ist=EK.done[id].ist;delete EK.done[id]}
+    else{const f=Math.max(0,ekZiel(it,ab)-(it.ist||0));EK.done[id]={ist:it.ist||0,f};it.ist=(it.ist||0)+f}
+    ekSpeichern();render();return}
+  if(a==="ekEdit"){EK.edit=id;render();return}
+  if(a==="ekNeu"){EK.edit="neu";render();setTimeout(()=>{const el=document.getElementById("ek-n");if(el)el.focus()},50);return}
+  if(a==="ekAbbr"){EK.edit=null;render();return}
+  if(a==="ekWeg"){const fid=t.closest(".ek-f").dataset.id;if(EK.weg!==fid){EK.weg=fid;render();return}
+    EK.d.items=EK.d.items.filter(x=>x.id!==fid);delete EK.done[fid];EK.weg=null;EK.edit=null;ekSpeichern();render();toast("Entfernt");return}
+  if(a==="ekOk"){const n=val("ek-n");if(!n){toast("Bitte einen Namen eintragen");return}
+    const fid=t.closest(".ek-f").dataset.id, neu={n:n.slice(0,60),g:EK_GR.includes(val("ek-g"))?val("ek-g"):"Sonstiges",e:val("ek-e").slice(0,20)||"Stück",min:ekZahl(val("ek-min")),pp:ekZahl(val("ek-pp"))};
+    if(fid){Object.assign(EK.d.items.find(x=>x.id===fid)||{},neu)}else EK.d.items.push(Object.assign({id:"s"+Date.now().toString(36),ist:0},neu));
+    EK.edit=null;ekSpeichern();render();toast("Gespeichert");return}
+  if(a==="ekShop"){const u=val("ek-shop");if(u&&!/^https:\/\/[^\s"<>]+$/.test(u)){toast("Bitte einen Link mit https:// eintragen");return}EK.d.shop=u;ekSpeichern();render();toast(u?"Shop-Link gespeichert":"Shop-Link entfernt");return}
+  if(a==="ekTeilen"){const x=ekText(ekAbend());if(!x)return;
+    if(navigator.share)navigator.share({text:x}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>toast("Zettel kopiert – jetzt in WhatsApp einfügen")).catch(()=>toast("Kopieren ging nicht"));return}
+}
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   if(ADM_RAUM){const r=admRaum(); if(r) return r}
@@ -2895,7 +2998,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="admMore"){const nr=+t.dataset.nr;ADM_ROW=ADM_ROW===nr?0:nr;render();return}
   if(t.dataset.act==="admHide"){ADM_HIDE=!ADM_HIDE;render();return}
   if(t.dataset.act==="admRaum"){if(!(ME&&ME.admin)||t.classList.contains("auf"))return;const r=t.dataset.r,rein=()=>{ADM_RAUM=r;if(r==="plan"){const k0=dates.map(key).find(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));if(k0&&bk(S.sel)!==k0){S.sel=k0;openForm=null}}document.body.classList.add("adr-neu");render();window.scrollTo(0,0);setTimeout(()=>document.body.classList.remove("adr-neu"),500)};if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){rein();return}t.classList.add("auf");setTimeout(rein,520);return}   // Tür im Admin-Reiter: Raum auf
-  if(t.dataset.act==="admRaumZu"){ADM_RAUM=null;render();window.scrollTo(0,0);return}                                  // „Zurück“ zu den Türen
+  if(t.dataset.act==="admRaumZu"){ADM_RAUM=null;EK.done={};EK.edit=null;render();window.scrollTo(0,0);return}                                  // „Zurück“ zu den Türen
   if(t.dataset.act==="admEinl"){   // Vorstand: Spieler als „eingeladen“ abhaken (noch mal tippen nimmt es zurück)
     if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), B=S.days[K], m=+t.dataset.m; if(!B||MEM[m]==null) return;
     const L=B.einl||(B.einl=[]), i=L.indexOf(m); if(i<0)L.push(m);else{L.splice(i,1);if(!L.length)delete B.einl}
@@ -3125,7 +3228,8 @@ document.addEventListener("click",e=>{
   if(a==="tAdmIch"){if(!(ME&&ME.admin))return;askHide();const el=document.querySelector(`svg [data-seat="${+t.dataset.s}"],svg [data-seatx="${+t.dataset.s}"]`);if(el){TA_SKIP=true;try{el.dispatchEvent(new MouseEvent("click",{bubbles:true}))}finally{TA_SKIP=false}}return}
   if(a==="pushSw"){if(!(ME&&ME.admin)||PUSH.busy)return;if(PUSH.st==="an")pushAus();else pushAn();return}
   if(a==="pushTest"){if(PUSH.st==="an"&&!PUSH.busy)pushTest();return}
-  if(a==="pushPref"){const pr=pushPrefs();pr[t.dataset.k]=pr[t.dataset.k]===false;render();try{localStorage.setItem("m2r-push-prefs",JSON.stringify(pr))}catch(e){}
+  if(a&&a.startsWith("ek")&&ME&&ME.admin){ekAktion(a,t);return}   // Raum „Einkauf“
+  if(a==="pushPref"){const pr=pushPrefs();pr[t.dataset.k]=pr[t.dataset.k]===false;try{localStorage.setItem("m2r-push-prefs",JSON.stringify(pr))}catch(e){}render();
     navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(sub=>sub&&rpc("m2r_push_sub",{p_token:TOKEN,p_sub:sub.toJSON(),p_prefs:pr})).then(()=>toast("Gespeichert")).catch(()=>toast("Speichern ging nicht"));return}
   if(a==="pickNames"){PICK_NAMES=!PICK_NAMES;pickShow();render();return}
   if(a==="admDaySel"){ADM_DAY=k;S.sel=k;ADM_MV=null;{const dd=new Date(k+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}render();return}
