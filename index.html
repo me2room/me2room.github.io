@@ -648,7 +648,9 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 /* Planer-Zeile: Knöpfe und Ankunftszeit stehen rechts neben dem Namen; am schmalen Handy rutschen sie wie bisher darunter */
 .ad-seat.pl-r{display:flex;flex-wrap:wrap}.pl-r>.pl-st,.pl-r>.ad-p{flex:0 0 30px}.pl-r>.ad-n{flex:0 0 92px;min-width:0;overflow:hidden}.pl-r>.btn{order:3;flex:1 1 0;min-width:0;padding:9px 4px}
 .pl-r>.pl-bt{order:2;flex:3 1 0;min-width:0;margin:0}.pl-r.r-ja>.pl-bt{flex:0 0 92px}.pl-bt .btn{padding:9px 4px;font-size:12.5px}.pl-bt .pl-zz{flex:0 0 38px}.pl-bt .ank{flex:1;min-width:0}.pl-bt .ank select{width:100%;font-weight:700}.pl-bt .ank.p select{color:#3BEA62}.pl-bt .ank.s select{color:#E79A9A}.pl-bt .ank>span{display:none}.pl-bt .ank{margin:0}
-@media(max-width:560px){.pl-r>.ad-n{flex:1 1 40px}.pl-r>.btn{flex:0 0 auto;padding:7px 8px}.pl-bt .btn{padding:7px 3px;font-size:11.5px}.pl-r>.pl-bt,.pl-r.r-ja>.pl-bt{order:4;flex:1 1 100%;margin:0 0 2px 8px}.pl-bt .ank select{max-width:none}}
+/* Knöpfe als kleine, flache Pillen: nur so breit wie der Text, dünner Rand, rechts */
+.pl-r>.ad-n{flex:1 1 92px}.ad-seat.pl-r>.btn,.ad-seat.pl-r .pl-bt .btn{flex:0 0 auto;padding:3px 11px;border-width:1px;border-radius:999px;box-shadow:none;min-height:0;height:auto;line-height:1.5}.pl-r>.pl-bt{flex:0 1 auto;margin-left:auto}.ad-seat.pl-r .pl-bt .pl-zz{padding:3px 8px}
+@media(max-width:560px){.pl-r>.ad-n{flex:1 1 40px}.ad-seat.pl-r>.btn,.ad-seat.pl-r .pl-bt .btn{padding:3px 9px}.pl-bt .btn{font-size:11.5px}.pl-r>.pl-bt,.pl-r.r-ja>.pl-bt{order:4;flex:1 1 100%;margin:0 0 2px 8px}.pl-bt .ank select{max-width:none}}
 .pl-st{background:none;border:0;margin:0;padding:6px 2px;font-size:20px;line-height:1;color:#6b7078;cursor:pointer}
 .pl-st.an{color:#FFC94A;text-shadow:0 0 8px rgba(255,190,60,.65)}
 .chip.pl-favb[aria-pressed="true"]{background:#FFC94A;border-color:#FFC94A;color:#1a1305}
