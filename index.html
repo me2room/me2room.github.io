@@ -792,6 +792,9 @@ details.adm-x.adm-fix[data-sec="admins"]>.adm-b{padding:12px 16px 14px}
 .ask-box p{margin:0 0 14px;font-size:16px;line-height:1.4;font-weight:600}
 .ask-box input{width:100%;box-sizing:border-box;margin:0 0 14px;font-size:18px}
 .ta-b{display:flex;flex-direction:column;gap:8px}.ta-b .btn{margin:0;width:100%;min-height:46px}
+.pu-k{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.pu-os{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}.pu-o{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;color:inherit;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer}.pu-o i{flex:0 0 22px;height:22px;border-radius:6px;border:1.5px solid rgba(244,238,223,.35);display:grid;place-items:center;font-style:normal;font-weight:800;color:#0b2a14}.pu-o[aria-checked="true"] i{background:#3BEA62;border-color:#3BEA62}
+.pu-t{width:100%;box-sizing:border-box;margin:10px 0 0}details[data-sec="push"] .hc-hint{margin-top:8px}.pu-m{margin:10px 0 0;color:#FFB4A8;font-size:13.5px}
 .ask-btns{display:flex;gap:10px}.ask-btns .btn{flex:1;margin:0;width:auto;min-height:48px}
 .toast.act{pointer-events:auto}.toast-undo{margin-left:10px;padding:6px 12px;border-radius:999px;border:0;background:#1b1b1b;color:#f3e3c3;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
 .nm-box{margin:0 0 10px}.nm-box .adm-line{gap:6px}.nm-box select.adm-in{flex:0 0 84px}
@@ -2370,6 +2373,60 @@ function admRaum(){   // der offene Raum: oben Name und „Zurück“, darunter 
   ADM_OPEN[t[0]]=true;
   const inhalt=({plan:admPlan,acal:admCal,spieler:admPlayers,geber:admDealerReqs,gast:admGaeste}[t[0]])();
   return `<div class="adr-top"><h2>${t[5]||t[3]}</h2><button type="button" class="wr-x" data-act="admRaumZu">Zurück</button></div><div class="adr adr-${t[0]}">${inhalt||`<section class="panel"><p class="empty">${t[0]==="gast"?"Die Liste wird geladen …":"Hier gibt es gerade nichts."}</p></section>`}</div>`}
+/* Benachrichtigungen aufs Handy (Push) – nur für den Vorstand. Der Server-Helfer „m2r-push“ (Edge Function) verschickt sie,
+   die Datenbank (Befehl 24) meldet ihm neue Zusagen, Absagen, Änderungen und Chat-Nachrichten. Geheime Schlüssel stehen nie hier. */
+const PUSH_FN=SB_URL+"/functions/v1/m2r-push";
+let PUSH={st:null,busy:false,msg:""};   // st: an · aus · gesperrt · home (iPhone: erst Home-Bildschirm) · nein (Gerät kann es nicht)
+const pushIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const pushHome=()=>navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+const pushKann=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+function pushPrefs(){try{return Object.assign({tisch:true,chat:true},JSON.parse(localStorage.getItem("m2r-push-prefs")||"{}"))}catch(e){return {tisch:true,chat:true}}}
+const pushU8=k=>{k=k.replace(/-/g,"+").replace(/_/g,"/");while(k.length%4)k+="=";return Uint8Array.from(atob(k),c=>c.charCodeAt(0))};
+async function pushFn(body){const r=await fetch(PUSH_FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!j)throw new Error("net "+r.status);return j}
+async function pushKey(){let k=null;try{k=localStorage.getItem("m2r-push-key")}catch(e){}if(k)return k;const j=await pushFn({a:"key"});if(!j.ok||!j.key)throw new Error(j.msg||"kein Schlüssel");try{localStorage.setItem("m2r-push-key",j.key)}catch(e){}return j.key}
+async function pushStand(){
+  if(!pushKann()){PUSH.st=pushIOS()&&!pushHome()?"home":"nein";return}
+  try{const r=await navigator.serviceWorker.ready,sub=await r.pushManager.getSubscription();PUSH.st=Notification.permission==="denied"?"gesperrt":sub&&Notification.permission==="granted"?"an":"aus"}catch(e){PUSH.st="aus"}
+  if(PUSH.st==="aus")pushKey().catch(()=>{});   // Schlüssel schon vorher holen: beim Einschalten zählt jede Sekunde (iPhone)
+}
+async function pushAn(){
+  const erl=Notification.requestPermission();   // muss als Erstes nach dem Antippen kommen (iPhone)
+  PUSH.busy=true;PUSH.msg="";render();
+  try{
+    const p=await erl; if(p!=="granted"){PUSH.st=p==="denied"?"gesperrt":"aus";PUSH.msg=p==="denied"?"":"Ohne „Erlauben“ kann das Handy nichts anzeigen.";return}
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushU8(await pushKey())});
+    const r=await rpc("m2r_push_sub",{p_token:TOKEN,p_sub:sub.toJSON(),p_prefs:pushPrefs()});
+    if(!r||!r.ok){PUSH.msg=(r&&r.msg)||"Speichern ging nicht.";return}
+    PUSH.st="an";toast("Benachrichtigungen sind an");
+  }catch(e){PUSH.msg=/net 404|Failed to fetch|kein Schlüssel|Befehl 24/.test(String(e&&e.message))?"Der Server-Teil ist noch nicht eingerichtet (Befehl 24 und Helfer „m2r-push“).":"Das hat nicht geklappt. Bitte gleich nochmal."}
+  finally{PUSH.busy=false;render()}
+}
+async function pushAus(){
+  PUSH.busy=true;render();
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){rpc("m2r_push_off",{p_token:TOKEN,p_endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}PUSH.st="aus";PUSH.msg="";toast("Benachrichtigungen sind aus")}
+  catch(e){PUSH.msg="Ausschalten ging nicht."}finally{PUSH.busy=false;render()}
+}
+async function pushTest(){
+  PUSH.busy=true;render();
+  try{const j=await pushFn({a:"test",token:TOKEN});if(j.ok)toast("Test-Meldung ist unterwegs");else{PUSH.msg=j.msg||"Die Test-Meldung ging nicht raus.";await pushProbe()}}
+  catch(e){PUSH.msg="Der Server-Teil antwortet noch nicht – das hier war nur eine Probe vom Handy selbst.";await pushProbe()}
+  finally{PUSH.busy=false;render()}
+}
+// Probe ohne Server: das Handy zeigt selbst eine Meldung (so sieht sie aus)
+async function pushProbe(){const reg=await navigator.serviceWorker.ready;(reg.active||navigator.serviceWorker.controller).postMessage({t:"probe",d:{title:"me2room · Tisch",body:"Probe: 005 Mira hat zugesagt 👍",tag:"probe"}})}
+function admPush(){
+  if(PUSH.st==null){pushStand().then(render);return ""}
+  const pr=pushPrefs(), an=PUSH.st==="an";
+  const sw=`<button type="button" class="chip ar-eye pu-sw" data-act="pushSw" aria-pressed="${an}" ${PUSH.busy||PUSH.st==="home"||PUSH.st==="nein"?"disabled":""}><b class="ar-sw${an?" y":""}"><i></i></b>${an?"AN":"AUS"}</button>`;
+  const box=(k,l)=>`<button type="button" class="pu-o" data-act="pushPref" data-k="${k}" role="checkbox" aria-checked="${pr[k]!==false}"><i>${pr[k]!==false?"✓":""}</i><span>${l}</span></button>`;
+  const hinweis=PUSH.st==="home"?`<p class="hc-hint">Auf dem iPhone geht das nur, wenn me2room auf dem Home-Bildschirm liegt:<br>1. Unten in Safari auf <b>Teilen</b> (Viereck mit Pfeil) tippen.<br>2. <b>„Zum Home-Bildschirm“</b> wählen und <b>Hinzufügen</b>.<br>3. me2room über das neue Symbol öffnen, hier wieder herkommen und einschalten.</p>`
+    :PUSH.st==="gesperrt"?`<p class="hc-hint">Die Mitteilungen für me2room sind am Handy gesperrt. Auf dem iPhone: <b>Einstellungen → Mitteilungen → me2room → Mitteilungen erlauben</b>. Danach hier einschalten.</p>`
+    :PUSH.st==="nein"?`<p class="hc-hint">Dieses Gerät oder dieser Browser kann keine Benachrichtigungen empfangen.</p>`
+    :an?`<p class="hc-hint">Du bekommst eine Meldung, wenn jemand zusagt, absagt, sich verspätet, am Tisch etwas ändert oder im Chat schreibt. Was du selbst machst, wird dir nicht gemeldet.</p>`
+    :`<p class="hc-hint">Einschalten, dann fragt das Handy einmal, ob me2room Mitteilungen zeigen darf – dort <b>„Erlauben“</b> tippen.</p>`;
+  return admFix("push","Benachrichtigungen",`<div class="pu-k"><span>Meldungen aufs Handy</span>${sw}</div>${an?`<div class="pu-os">${box("tisch","Zu- und Absagen, Verspätung, Änderungen am Tisch")}${box("chat","Chat-Nachrichten")}</div><button type="button" class="btn btn-line pu-t" data-act="pushTest" ${PUSH.busy?"disabled":""}>Test-Meldung schicken</button>`:""}${PUSH.msg?`<p class="pu-m">${escH(PUSH.msg)}</p>`:""}${hinweis}`)}
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   if(ADM_RAUM){const r=admRaum(); if(r) return r}
@@ -2378,7 +2435,7 @@ function viewVerwaltung(){
   <div id="admres">${admLookup()}</div>
   <p class="tf-l" style="margin:16px 0 2px">Admins zurzeit</p>
   ${admins.map(x=>{const n3=String(x.nr).padStart(3,"0");return `<div class="adm-row"><div class="nrb">${n3}</div><div class="adm-info"><div class="adm-n" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.nickname?escH(x.nickname):n3}</div></div><div class="adm-btns">${x.nr===1?`<span style="font-size:12.5px;color:var(--muted)">bleibt immer</span>`:ME.nr===1?`<button class="adm-lose" data-act="admToggle" data-on="0" data-nr="${x.nr}">Entfernen</button>`:""}</div></div>`}).join("")}`);
-  return `${admTueren()}${boss}
+  return `${admTueren()}${admPush()}${boss}
   ${ME.nr===1?`<section class="panel"><button class="btn btn-stop" style="width:100%;font-size:18px;padding:14px" data-act="admWipe">${WIPE_ASK?"Wirklich alles löschen? Nochmal tippen":"Werkseinstellungen"}</button></section>`:""}`;
 }
 
@@ -3066,6 +3123,10 @@ document.addEventListener("click",e=>{
     if(t.dataset.kind==="seat"&&dd.result){toast("Das Turnier läuft – Plätze sind gesperrt");return}
     PICK={kind:t.dataset.kind==="seat"?"seat":"dealer",k:kk,s:+t.dataset.s||0,rp:t.dataset.rp==="1"};pickShow();return}
   if(a==="tAdmIch"){if(!(ME&&ME.admin))return;askHide();const el=document.querySelector(`svg [data-seat="${+t.dataset.s}"],svg [data-seatx="${+t.dataset.s}"]`);if(el){TA_SKIP=true;try{el.dispatchEvent(new MouseEvent("click",{bubbles:true}))}finally{TA_SKIP=false}}return}
+  if(a==="pushSw"){if(!(ME&&ME.admin)||PUSH.busy)return;if(PUSH.st==="an")pushAus();else pushAn();return}
+  if(a==="pushTest"){if(PUSH.st==="an"&&!PUSH.busy)pushTest();return}
+  if(a==="pushPref"){const pr=pushPrefs();pr[t.dataset.k]=pr[t.dataset.k]===false;render();try{localStorage.setItem("m2r-push-prefs",JSON.stringify(pr))}catch(e){}
+    navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(sub=>sub&&rpc("m2r_push_sub",{p_token:TOKEN,p_sub:sub.toJSON(),p_prefs:pr})).then(()=>toast("Gespeichert")).catch(()=>toast("Speichern ging nicht"));return}
   if(a==="pickNames"){PICK_NAMES=!PICK_NAMES;pickShow();render();return}
   if(a==="admDaySel"){ADM_DAY=k;S.sel=k;ADM_MV=null;{const dd=new Date(k+"T00:00");calMonth=new Date(dd.getFullYear(),dd.getMonth(),1)}render();return}
   if(a==="admTour"){if(!(ME&&ME.admin))return;const bv=readBlinds("a");if(bv===false)return;d.variant=+document.getElementById("avar").value;d.start=document.getElementById("astart").value;if(bv){d.bv=bv;delete d.blind}d.tlock={by:"admin",at:Date.now()};d.sugg={};newsAll(d,`Es wird ${VARIANTS[d.variant]} gespielt · Beginn ${d.start} Uhr${bvOk(d)?" · "+blindOf(d):""}.`);log(`Turnier am ${dateLabel(k)} vom Vorstand festgelegt: ${turnierTxt(d)}`);toast("Festgelegt");render();return}
