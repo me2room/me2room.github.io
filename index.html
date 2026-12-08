@@ -644,9 +644,9 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 /* Planer: Stern für Favoriten, Auswahl „Senden als“ · Antwort-Seite mit zwei großen Knöpfen */
 .ad-seat.pl-r{grid-template-columns:30px minmax(0,1fr) auto auto}
 /* Planer-Zeile: Knöpfe und Ankunftszeit stehen rechts neben dem Namen; am schmalen Handy rutschen sie wie bisher darunter */
-.ad-seat.pl-r{display:flex;flex-wrap:wrap}.pl-r>.pl-st,.pl-r>.ad-p{flex:0 0 30px}.pl-r>.ad-n{flex:1 1 84px;min-width:0}.pl-r>.btn{order:3;flex:0 0 auto}
-.pl-r>.pl-bt{order:2;flex:0 1 auto;margin:0}.pl-bt .ank>span{display:none}.pl-bt .ank{margin:0}.pl-bt .ank select{max-width:118px}
-@media(max-width:560px){.pl-r>.ad-n{flex-basis:40px}.pl-r>.pl-bt{order:4;flex:1 1 100%;margin:0 0 2px 8px}.pl-bt .ank select{max-width:none}}
+.ad-seat.pl-r{display:flex;flex-wrap:wrap}.pl-r>.pl-st,.pl-r>.ad-p{flex:0 0 30px}.pl-r>.ad-n{flex:0 0 92px;min-width:0;overflow:hidden}.pl-r>.btn{order:3;flex:1 1 0;min-width:0;padding:9px 4px}
+.pl-r>.pl-bt{order:2;flex:3 1 0;min-width:0;margin:0}.pl-r.r-ja>.pl-bt{flex:0 0 112px}.pl-bt .btn{padding:9px 4px;font-size:12.5px}.pl-bt .pl-zz{flex:0 0 38px}.pl-bt .ank{flex:1;min-width:0}.pl-bt .ank select{width:100%;font-weight:700}.pl-bt .ank.p select{color:#3BEA62}.pl-bt .ank.s select{color:#FF5A6E}.pl-bt .ank>span{display:none}.pl-bt .ank{margin:0}
+@media(max-width:560px){.pl-r>.ad-n{flex:1 1 40px}.pl-r>.btn{flex:0 0 auto;padding:7px 8px}.pl-bt .btn{padding:7px 3px;font-size:11.5px}.pl-r>.pl-bt,.pl-r.r-ja>.pl-bt{order:4;flex:1 1 100%;margin:0 0 2px 8px}.pl-bt .ank select{max-width:none}}
 .pl-st{background:none;border:0;margin:0;padding:6px 2px;font-size:20px;line-height:1;color:#6b7078;cursor:pointer}
 .pl-st.an{color:#FFC94A;text-shadow:0 0 8px rgba(255,190,60,.65)}
 .chip.pl-favb[aria-pressed="true"]{background:#FFC94A;border-color:#FFC94A;color:#1a1305}
@@ -1305,7 +1305,7 @@ const ankTxt=(B,m)=>{const v=ankOf(B,m);return v==="p"?"pünktlich":v?"kommt "+v
 const spaetBtn=(k,mine)=>{if(!mine||!["host","player","guest"].includes(mine.r))return "";const K=bk(k),B=S.days[K];if(!B)return "";const v0=ankOf(B,S.me),v=v0==="p"?"":v0,Z=ankZeiten(B);if(v&&!Z.includes(v))Z.push(v);
   return `<label class="btn-cancel hd-cancel hd-spaet${v?" on":""}">${v?v+" Uhr":"Verspätung"}<select data-ank="${K}" data-m="${S.me}" aria-label="Verspätung"><option value=""${v?"":" selected"}>Keine Verspätung – ich bin pünktlich</option>${Z.map(z=>`<option value="${z}"${v===z?" selected":""}>Ich komme später: ${z} Uhr</option>`).join("")}</select></label>`};
 const ankSel=(K,m,klein)=>{const B=S.days[K], v=ankOf(B,m), Z=ankZeiten(B);if(v&&v!=="p"&&!Z.includes(v))Z.push(v);
-  return `<label class="ank${klein?" kl":""}${v?(v==="p"?" p":" s"):""}"><span>${klein?"Ankunft":"Ich komme"}</span><select data-ank="${K}" data-m="${m}" aria-label="Ankunft"><option value=""${v?"":" selected"}>– bitte wählen –</option><option value="p"${v==="p"?" selected":""}>pünktlich um ${B.start} Uhr</option>${Z.map(z=>`<option value="${z}"${v===z?" selected":""}>später: ${z} Uhr</option>`).join("")}</select></label>`};
+  return `<label class="ank${klein?" kl":""}${v?(v==="p"?" p":" s"):""}"><span>${klein?"Ankunft":"Ich komme"}</span><select data-ank="${K}" data-m="${m}" aria-label="Ankunft"><option value=""${v?"":" selected"}${klein?` style="color:#F3E3C3"`:""}>${klein?"Zeit":"– bitte wählen –"}</option><option value="p"${v==="p"?" selected":""}${klein?` style="color:#3BEA62"`:""}>${klein?"":"pünktlich um "}${B.start} Uhr</option>${Z.map(z=>`<option value="${z}"${v===z?" selected":""}${klein?` style="color:#FF5A6E"`:""}>${klein?"":"später: "}${z} Uhr</option>`).join("")}</select></label>`};
 const wlT=d=>!!(d&&d._b&&!d.frei);   // Tisch 2 ist noch evtl.-Tisch (blau), nicht als Spieltisch freigeschaltet
 // Tisch 2 heißt für alle „evtl.-Tisch“ (dort sitzt, wer „evtl.“ tippt); Tisch 1 bleibt „Tisch 1“
 const tnm=n=>+n===2?"evtl.-Tisch":"Tisch "+n, tan=(n,gross)=>(+n===2?(gross?"Am":"am")+" evtl.-Tisch":(gross?"An":"an")+" Tisch "+n);
