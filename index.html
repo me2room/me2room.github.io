@@ -427,7 +427,12 @@ details.setup .hc-body{padding:0 0 14px}
 .cdbar .hd-cd{flex:1;justify-content:flex-start}
 .off-oben{display:flex;justify-content:flex-end;margin:0 2px 8px}.off-oben .offbtn{padding:7px 14px;font-size:13px}.offbtn{padding:4px 10px;border-radius:999px;border:1.5px solid #FF2D4A;background:transparent;color:#FF5A6E;box-shadow:0 0 8px rgba(255,45,74,.45);font:700 12px Figtree,sans-serif;cursor:pointer}
 .onbtn{padding:8px 18px;border-radius:999px;border:1.5px solid var(--host);background:rgba(59,234,98,0.18);color:var(--host);font:800 14px Figtree,sans-serif;cursor:pointer;box-shadow:0 0 12px -4px var(--host)}
-.offlist{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#c9ccd2}.offlist b{font-weight:800;letter-spacing:.3px}.offlist.ol-vl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.offlist.ol-vl b{color:#5AA2FF}.ol-chip{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;font:800 10.5px/1 Figtree,sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle,#1E78FF 0 52%,#fff 53% 58%,#1E78FF 59%);border:2px dashed rgba(255,255,255,.9);box-sizing:border-box;box-shadow:0 0 6px rgba(30,120,255,.7)}
+.offlist{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#c9ccd2}.offlist b{font-weight:800;letter-spacing:.3px}.offlist.ol-vl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.offlist.ol-vl b{color:#5AA2FF}.offlist.ol-wl{margin:6px 0 0;padding:5px 9px;border-radius:9px;border:1px solid rgba(255,170,46,.55);background:rgba(255,170,46,.08);color:#F3E3C3}.offlist.ol-wl b{color:#FFAA2E}.offlist.ol-wl span{white-space:nowrap}
+.wer{margin:6px 0 0;border-radius:9px;border:1px solid rgba(217,169,84,.45);background:rgba(255,255,255,.04);font-size:12.5px;color:#d9dbe0}
+.wer summary{padding:6px 9px;font-weight:800;color:var(--brass);cursor:pointer}.wer summary span{font-weight:600;color:#aeb2ba;margin-left:4px;font-size:11.5px}
+.wer-z{margin:0;padding:5px 9px 6px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;line-height:1.3}
+.wer-z b{flex:0 0 100%;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.wer-z span{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);white-space:nowrap}
+.w-ja b{color:#3BEA62}.w-wl b{color:#FFAA2E}.w-ev b{color:#5AA2FF}.w-ab b{color:#FF5C6C}.w-of b,.w-sl b{color:#aeb2ba}.ol-chip{display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;font:800 10.5px/1 Figtree,sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle,#1E78FF 0 52%,#fff 53% 58%,#1E78FF 59%);border:2px dashed rgba(255,255,255,.9);box-sizing:border-box;box-shadow:0 0 6px rgba(30,120,255,.7)}
 .cal-d.c-go{background:rgba(20,110,60,.38);border-color:#3BEA62;box-shadow:0 0 0 1px #3BEA62,0 0 12px -2px #3BEA62}
 .cal-d.c-warm{background:rgba(140,80,10,.38);border-color:#FFAA2E;box-shadow:0 0 0 1px #FFAA2E,0 0 12px -2px #FFAA2E}
 .cal-d.sel{background:rgba(255,255,255,.06)!important}.cal-d.sel:not(.c-go):not(.c-warm):not(.my){border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
@@ -1814,7 +1819,16 @@ function tischNamen(d){
 function tischAn(k,aktiv,fn){const s=S.sel,o=openForm,p=pick;S.sel=k;if(!aktiv){openForm=null;pick={mine:null,guest:null}}try{return fn()}finally{S.sel=s;if(!aktiv){openForm=o;pick=p}}}
 // Ein Tisch der Tisch-Seite: Kopfzeile (nur über dem ersten), Tisch, Legende, Knöpfe. two = der Abend hat zwei Tische.
 // oben auf der Tisch-Seite, für alle: wer für den Abend abgesagt hat (rot) und wer nur „evtl.“ getippt hat (blau) – Nummer und Name
-function offZeilen(K){const v=planOf(K).viel;   // Absagen zeigt der Chef hier nicht – nur „evtl.“: kleiner blauer Chip mit der Anzahl, dahinter die Nummern
+function wlZeile(K){   // nur Vorstand: wer auf der Warteliste steht, in der Reihenfolge des Nachrückens
+  if(!ME||!ME.admin)return "";const w=[];tKeys(K).forEach(k=>(S.days[k].wait||[]).forEach(m=>{if(MEM[m]!=null&&!w.includes(m))w.push(m)}));
+  return w.length?`<p class="offlist ol-wl"><b>Warteliste:</b> ${w.map((m,i)=>`<span>${i+1}. ${no(m).slice(1)} ${escH(nm(m))}</span>`).join(" · ")}</p>`:""}
+let WER_AUF=false;
+function werListe(K){   // nur Vorstand: aufklappbare Übersicht – wer ist dabei, wer wartet, wer nicht
+  if(!ME||!ME.admin)return "";const p=planOf(K), wl=p.viel.filter(e=>e.wl), ev=p.viel.filter(e=>!e.wl);
+  const z=(cls,tit,a)=>a.length?`<p class="wer-z ${cls}"><b>${tit} (${a.length})</b>${a.map((e,i)=>`<span>${cls==="w-wl"?(i+1)+". ":""}${no(e.m).slice(1)} ${escH(nm(e.m))}</span>`).join("")}</p>`:"";
+  return `<details class="wer"${WER_AUF?" open":""} ontoggle="WER_AUF=this.open;requestAnimationFrame(tischFit)"><summary>Wer ist dabei? <span>${p.ja.length} dabei · ${wl.length} Warteliste · ${ev.length} evtl. · ${p.ohne.length} offen</span></summary>`+
+    z("w-ja","Dabei",p.ja)+z("w-wl","Warteliste",wl)+z("w-ev","evtl.",ev)+z("w-ab","Abgesagt",p.ab)+z("w-of","Noch keine Antwort",p.ohne)+z("w-sl","Pause",p.schlaf)+`</details>`}
+function offZeilen(K){const v=planOf(K).viel.filter(e=>!e.wl);   // Absagen zeigt der Chef hier nicht – nur „evtl.“: kleiner blauer Chip mit der Anzahl, dahinter die Nummern
   return v.length?`<p class="offlist ol-vl"><i class="ol-chip" aria-hidden="true">${v.length}</i><b>evtl.:</b> ${v.map(e=>no(e.m).slice(1)).join(" · ")}</p>`:""}
 function tischTeil(k,ti,two){
   const d=S.days[k], mine=roleOf(d,S.me), locked=d.result, an=two?sitztAnd(d,S.me):null, frei2=two&&freeSeatList(andT(d)).length>0;
@@ -1822,7 +1836,7 @@ function tischTeil(k,ti,two){
   if(ti===0){
     // die Kopfzeile gilt für den ganzen Abend; „Absagen“ gehört zu dem Tisch, an dem man sitzt
     const kH=an&&!mine?bk(k)+"#2":k, dH=S.days[kH], mH=kH===k?mine:an, o=two?andT(d):null, tn=tableNeon(k,o&&d.result&&d.result.done&&active(o)&&!(o.result&&o.result.done)?o:d), tk=two?` data-tk="${kH}"`:"";
-    h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><div class="pt-l"><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${offZeilen(bk(k))}</div>${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`<div class="pt-r">${spaetBtn(kH,mH)}<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button></div>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${tn?`<div class="tn-mitte">${tn}</div>`:""}`;
+    h+=`<section class="panel${used(d)>=7?" go":used(d)>=3?" warm":""}" id="event"${two?` data-tk="${k}"`:""}><div class="ptitle"${tk}><div class="pt-l"><h2>${shortDay(k)}<span class="ev-time">${d.start} Uhr</span></h2>${offZeilen(bk(k))}</div>${markBtn(kH,dH,mH)}${mH&&mH.r!=="wait"&&!startedDay(kH,dH)&&!(dH.result&&dH.result.done)?`<div class="pt-r">${spaetBtn(kH,mH)}<button type="button" class="btn-cancel hd-cancel" data-act="cxOpen">Absagen</button></div>`:""}</div>${cancelSheet(dH,kH,mH).replace('<div class="cx-sheet"',`<div class="cx-sheet"${tk}`)}${wlZeile(bk(k))}${werListe(bk(k))}${tn?`<div class="tn-mitte">${tn}</div>`:""}`;
   }else h+=`<section class="panel ev2${wlT(d)?(used(d)?" blau":""):used(d)>=7?" go":used(d)>=3?" warm":""}" data-tk="${k}">`;
   const adm=!!(ME&&ME.admin&&ADMIN), tnSw=adm?`<button type="button" class="chip ar-eye tn-sw" data-act="tnNames" aria-pressed="${TN_ON}" aria-label="Namen am Tisch zeigen"><b class="ar-sw${TN_ON?" y":""}"><i></i></b>${TN_ON?"ON":"OFF"}</button>`:"";   // Vorstand: Namen am Tisch ein- und ausblenden
   if(two) h+=`<p class="tb-t">${ti===0?"":`<b${!d.frei?' class="tb-ev"':""}>${d.frei?"Tisch 2":"★ evtl.-Tisch"}</b>`}<span>${used(d)} von ${SEATS}${tnSw}</span></p>`;
@@ -2355,7 +2369,7 @@ function planOf(K){
   tKeys(K).forEach(k=>{const d=S.days[k];if(hasDealer(d))seen.add(d.dealer)});   // wer an dem Abend Karten gibt, wird nicht als Spieler gefragt
   (B.ja||[]).forEach(m=>{if(zahlt(m)){seen.add(m);ja.push({m,link:true,t:"per Link zugesagt · noch ohne Platz"})}});   // Zusage über den Antwort-Link (Befehl 21)
   (B.interest||[]).forEach(m=>{if(zahlt(m)){seen.add(m);viel.push({m,t:"evtl. · vorgemerkt"})}});
-  (B.wait||[]).forEach((m,i)=>{if(zahlt(m)){seen.add(m);viel.push({m,t:`Warteliste · Platz ${i+1}`})}});
+  (B.wait||[]).forEach((m,i)=>{if(zahlt(m)){seen.add(m);viel.push({m,wl:true,t:`Warteliste · Platz ${i+1}`})}});
   // wer schlummert, steht nur noch da, wenn er sich selbst setzt oder vormerkt
   (B.off||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"hat selbst abgesagt",own:true})}});
   (B.nein||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"von dir eingetragen"})}});
@@ -3579,7 +3593,7 @@ document.addEventListener("click",e=>{
         const von=ADM_MVK; ADM_MV=null; promote(von); toast(`${tan(tno(k),1)}, Platz ${to+1} umgesetzt`); render(); return}
       if(o.w==="p")o.p.seat=to;else if(o.w==="h")o.h.seat=to;else o.h.gseat=to;news(d,o.m,`Der Vorstand hat dich auf Platz ${to+1} umgesetzt.`);
       log(`${nm(o.m)} wurde von Platz ${ADM_MV+1} auf Platz ${to+1} gesetzt`);toast(`Auf Platz ${to+1} umgesetzt`);ADM_MV=null;render();return}
-    if(a==="admSeatDel"){const o=M[+t.dataset.s];if(!o)return;if(!sure(t,`${nm(o.m)} vom Tisch nehmen (Platz ${+t.dataset.s+1})?`,"Ja, vom Tisch nehmen"))return;keepUndo();
+    if(a==="admSeatDel"){const o=M[+t.dataset.s];if(!o)return;const nx=(d.wait||[]).length&&!startedDay(k,d)?` Dann rückt ${nm(d.wait[0])} von der Warteliste nach.`:"";if(!sure(t,`${nm(o.m)} vom Tisch nehmen (Platz ${+t.dataset.s+1})?${nx}`,"Ja, vom Tisch nehmen"))return;keepUndo();
       admTake(d,o);news(d,o.m,"Der Vorstand hat dich vom Tisch genommen.");
       log(`${nm(o.m)} wurde vom Vorstand vom Tisch genommen (${dateLabel(k)})`);ADM_MV=null;promote(k);toast("Vom Tisch genommen");render();return}
     const i=+t.dataset.s,el=document.getElementById("ads"+i),pm=t.dataset.m!=null,n=pm?byNum(+t.dataset.m+1):byNum(parseInt((el&&el.value)||"",10));
