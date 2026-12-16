@@ -1174,6 +1174,12 @@ header.hd{box-shadow:none}
 /* Leiste unten kleiner und tiefer */
 nav.tabs button{padding:5px 2px 6px;font-size:11.5px;gap:1px}
 nav.tabs button span{font-size:17px}
+/* 16.12.: rote Linie liegt über Tisch / Rangliste / Ich und leuchtet jeden Knopf einzeln von oben an; kein schwarzer Balken mehr */
+body::after{display:none}
+nav.tabs{bottom:0;background:var(--slat);background-image:var(--room);background-attachment:fixed;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--led);box-shadow:0 0 14px 3px var(--led);pointer-events:none}
+nav.tabs button{padding-top:9px;color:#E9E2D6;text-shadow:0 1px 3px #000,0 0 8px #000;background:radial-gradient(ellipse 62% 105% at 50% 0,rgba(255,60,90,.8),rgba(255,45,74,.3) 45%,transparent 80%)}
+nav.tabs button[aria-current="page"]{background:radial-gradient(ellipse 70% 115% at 50% 0,rgba(255,120,140,1),rgba(255,45,74,.5) 45%,transparent 85%)}
 .app{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 /* Tisch-Seite kompakt: Tisch und Kalender sollen zusammen auf einen Bildschirm passen */
 html{overscroll-behavior-y:none}
@@ -1336,9 +1342,8 @@ function monthCal(sel){
   const mk=`${y}-${pad(mo+1)}`, adm=!!(ME&&ME.admin&&ADMIN), tap=adm?ADM_TAP:"wahl", werk=tap!=="wahl", mZu=adm&&!!S.closed.months[mk];
   if(adm) h+=`<div class="ac-mode cal-adm"><span>Antippen heißt:</span>${[["wahl","Tag wählen"],["zu","Tag auf / zu"],["play","Spieltag an / aus"]].map(([m,l])=>`<button type="button" class="chip" data-act="admTap" data-m="${m}" aria-pressed="${tap===m}">${l}</button>`).join("")}</div>${werk?`<p class="ac-hint cal-warn">${tap==="zu"?"Jetzt schaltet jedes Antippen einen Tag aus oder wieder ein.":"Jetzt macht jedes Antippen den Tag zum Spieltag – oder nimmt das zurück."} Danach wieder auf „Tag wählen“ stellen.</p>`:""}`;
   h+=`<div class="cal-g">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<span class="cal-wd">${w}</span>`).join("")}`;
-  const ab=!adm&&+calMonth===+minM?Math.max(1,today.getDate()-(today.getDay()+6)%7):1;   // Spieler: im laufenden Monat erst ab dieser Woche – vergangene Wochen brauchen keinen Platz
-  for(let i=0;i<(ab>1?0:lead);i++) h+=`<span></span>`;
-  for(let n=ab;n<=days;n++){
+  for(let i=0;i<lead;i++) h+=`<span></span>`;
+  for(let n=1;n<=days;n++){
     const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k], alt=k<key(today), fest=alt&&!!(d&&d.result&&d.result.done), wt=werk&&!fest;   // fest = vergangen und gespielt: lässt sich nicht schalten
     if(!d||isClosed(k)){h+=adm&&d&&!fest?`<button class="cal-d ac-d ac-zu${alt?" ac-alt":""}" data-act="admDayTog" data-k="${k}" aria-label="${dateLabel(k)}: ausgeschaltet – sieht kein Spieler"><span class="cal-n">${n}</span></button>`:`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
     const o=t2Of(d), ps=d.hosts.length+solo(d).length+(o?o.hosts.length+solo(o).length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
