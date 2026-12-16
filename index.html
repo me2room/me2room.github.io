@@ -1172,22 +1172,24 @@ header.hd{box-shadow:none}
 .hd .hd-row::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-8px;height:2px;background:var(--led);box-shadow:0 0 12px 1px var(--led),0 10px 24px 0 var(--led);pointer-events:none}
 .hd .board{margin-top:16px}
 /* Leiste unten kleiner und tiefer */
-nav.tabs button{padding:5px 2px 6px;font-size:11.5px;gap:1px}
-nav.tabs button span{font-size:17px}
+nav.tabs button{padding:5px 2px 7px;font-size:14.3px;gap:2px}
+nav.tabs button span{font-size:21px}
 /* 16.12.: rote Linie liegt über Tisch / Rangliste / Ich und leuchtet jeden Knopf einzeln von oben an; kein schwarzer Balken mehr */
 body::after{display:none}
-nav.tabs{bottom:0;background:var(--slat);background-image:var(--room);background-attachment:fixed;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs{bottom:0;background:#000;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.5)}
+nav.tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:80px;background:#000;pointer-events:none}
 nav.tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--led);box-shadow:0 0 14px 3px var(--led);pointer-events:none}
-nav.tabs button{padding-top:9px;color:#E9E2D6;text-shadow:0 1px 3px #000,0 0 8px #000;background:radial-gradient(ellipse 62% 105% at 50% 0,rgba(255,60,90,.8),rgba(255,45,74,.3) 45%,transparent 80%)}
+nav.tabs button{padding-top:10px;color:#E9E2D6;text-shadow:0 1px 3px #000,0 0 8px #000;background:radial-gradient(ellipse 62% 105% at 50% 0,rgba(255,60,90,.8),rgba(255,45,74,.3) 45%,transparent 80%)}
 nav.tabs button[aria-current="page"]{background:radial-gradient(ellipse 70% 115% at 50% 0,rgba(255,120,140,1),rgba(255,45,74,.5) 45%,transparent 85%)}
-.app{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.app{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px)*.5)}
 /* Tisch-Seite kompakt: Tisch und Kalender sollen zusammen auf einen Bildschirm passen */
 html{overscroll-behavior-y:none}
 #view>section.panel#event{margin-top:8px;padding:12px 14px 10px}
 #event .tablewrap{margin:6px auto 2px}
 .cal{margin-top:8px;padding:8px 10px 7px}
 .cal-h{margin:0 4px 4px}.cal-nav{width:30px;height:30px;font-size:18px}
-.cal-d{min-height:38px;gap:2px;padding:3px 0}
+.cal-d{min-height:var(--cdh,clamp(34px,4.8vh,46px));gap:2px;padding:3px 0}
+.cal.gross .cal-d{font-size:17px;align-content:center;gap:4px}
 .cal-lg{margin-top:6px;gap:2px 9px;font-size:10.5px}
 @media (prefers-reduced-motion:reduce){.hd-re::before,.hd-re .chatbtn.new::after{animation:none}}
 /* Spiel-Raum mit drei Türen */
@@ -2958,10 +2960,22 @@ function boardNext(){
 }
 /* Tisch-Seite soll ohne Scrollen stehen: Fehlen nur wenige Pixel, schrumpft der Tisch ein Stück (nie unter 250 px Breite).
    Gilt für Spieler mit einem Tisch; beim Vorstand und bei zwei Tischen steht mehr auf der Seite, dort wird weiter gescrollt. */
-function tischFit(){const w=document.querySelector("#event .tablewrap");if(!w)return;w.style.maxWidth="";
-  if(S.tab!=="kalender"||document.querySelectorAll("#view .tablewrap").length!==1)return;
-  const zu=document.documentElement.scrollHeight-window.innerHeight;if(zu<=0)return;
-  const b=w.getBoundingClientRect(), neu=Math.max(250,Math.floor(b.width-zu*b.width/b.height)-2);if(neu<b.width)w.style.maxWidth=neu+"px"}
+function tischFit(){   // Tisch-Seite passt sich der Handy-Höhe an: erst der Tisch kleiner, dann der Kalender; bleibt Platz, wird der Kalender größer
+  const w=document.querySelector("#event .tablewrap"), c=document.querySelector("#view .cal");
+  if(w)w.style.maxWidth=""; if(c){c.style.removeProperty("--cdh");c.classList.remove("gross")}
+  if(S.tab!=="kalender")return;
+  const de=document.documentElement, rows=c?Math.max(1,Math.ceil(c.querySelectorAll(".cal-d").length/7)):0;
+  let zu=de.scrollHeight-window.innerHeight;
+  if(zu>0&&w&&document.querySelectorAll("#view .tablewrap").length===1){
+    const b=w.getBoundingClientRect(), neu=Math.max(250,Math.floor(b.width-zu*b.width/b.height)-2);if(neu<b.width)w.style.maxWidth=neu+"px";
+    zu=de.scrollHeight-window.innerHeight}
+  if(!c)return;
+  const z0=c.querySelector(".cal-d"), basis=z0?parseFloat(getComputedStyle(z0).minHeight)||38:38;
+  if(zu>0){let h=Math.max(30,Math.floor(basis-zu/rows));c.style.setProperty("--cdh",h+"px");
+    zu=de.scrollHeight-window.innerHeight;if(zu>0&&h>30)c.style.setProperty("--cdh",Math.max(30,h-Math.ceil(zu/rows))+"px");return}
+  const nav=document.querySelector("nav.tabs"), frei=(nav?nav.getBoundingClientRect().top:window.innerHeight)-c.getBoundingClientRect().bottom-10;
+  if(frei>rows){const h=Math.min(66,Math.floor(basis+frei/rows));c.style.setProperty("--cdh",h+"px")}
+  c.classList.toggle("gross",(parseFloat(c.style.getPropertyValue("--cdh"))||basis)>=46)}
 window.addEventListener("resize",()=>requestAnimationFrame(tischFit));
 function render(){
   const v=document.getElementById("view");
