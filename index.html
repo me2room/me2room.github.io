@@ -786,7 +786,7 @@ details.adm-x.adm-fix[data-sec="admins"]>.adm-b{padding:12px 16px 14px}
 .nw-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;font-size:14px;line-height:1.35}button.nw-row{cursor:pointer}.nw-row b{color:var(--guest);margin-right:6px;white-space:nowrap}
 .form.seatsheet.mvsheet{display:flex!important;flex-direction:column;gap:8px}.mvsheet p{margin:0 0 2px;text-align:center;font-weight:600}.mvsheet .btn{width:100%;margin:0}
 .me-box h3{margin:0 0 4px;font-size:17px}.pf-res{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pf-res .grow{flex:1;min-width:0}.pf-res .btns{display:flex;gap:6px}.pf-res .btn{padding:9px 12px;font-size:13px;margin:0;width:auto}
-.me-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.me-nick{display:flex;gap:8px;margin-top:10px}.me-nick input{flex:1;min-width:0;margin:0}.me-nick .btn{width:auto;margin:0}
+.me-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.me-kn{display:flex;gap:6px;margin-top:10px}.me-kn .adm-sm{flex:1 1 auto;min-width:0;margin:0;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:12px}.me-kn .adm-sm.on{border-color:var(--brass);color:var(--brass)}.me-pin{display:grid;gap:8px;margin-top:10px}.me-pin input{margin:0;font-size:16px}.me-pin .btn{margin:0}.me-pause{margin-top:10px}.me-pause .me-nick input{font-size:16px}.me-pt{margin:0 0 8px;font-size:13.5px;line-height:1.4;color:var(--muted)}.me-pz{color:#5AA2FF;font-weight:600}.me-nick{display:flex;gap:8px;margin-top:10px}.me-nick input{flex:1;min-width:0;margin:0}.me-nick .btn{width:auto;margin:0}
 .ask{position:fixed;left:0;top:0;right:0;bottom:0;z-index:300;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);padding:16px 16px 28px}
 .ask.show{display:flex}
 .ask-box{width:100%;max-width:420px;background:linear-gradient(180deg,#1c1c1f,#111113);border:1px solid var(--brass);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.8);color:#f3e3c3}
@@ -1166,6 +1166,23 @@ body.chat-full .hd-nr{display:none}
 .hd-re .chatbtn #onlN{z-index:2}
 .hd-bw .hd-nr{display:none!important}
 #live.board{padding-right:10px}
+/* 16.12.: die rote Linie sitzt direkt unter dem Zeichen, die Leiste („Such dir einen Platz aus“) fest darunter – das Rot leuchtet über sie */
+header.hd{box-shadow:none}
+.hd .hd-row{z-index:2}
+.hd .hd-row::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-8px;height:2px;background:var(--led);box-shadow:0 0 12px 1px var(--led),0 10px 24px 0 var(--led);pointer-events:none}
+.hd .board{margin-top:16px}
+/* Leiste unten kleiner und tiefer */
+nav.tabs button{padding:5px 2px 6px;font-size:11.5px;gap:1px}
+nav.tabs button span{font-size:17px}
+.app{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+/* Tisch-Seite kompakt: Tisch und Kalender sollen zusammen auf einen Bildschirm passen */
+html{overscroll-behavior-y:none}
+#view>section.panel#event{margin-top:8px;padding:12px 14px 10px}
+#event .tablewrap{margin:6px auto 2px}
+.cal{margin-top:8px;padding:8px 10px 7px}
+.cal-h{margin:0 4px 4px}.cal-nav{width:30px;height:30px;font-size:18px}
+.cal-d{min-height:38px;gap:2px;padding:3px 0}
+.cal-lg{margin-top:6px;gap:2px 9px;font-size:10.5px}
 @media (prefers-reduced-motion:reduce){.hd-re::before,.hd-re .chatbtn.new::after{animation:none}}
 /* Spiel-Raum mit drei Türen */
 .raum{position:fixed;left:0;top:0;right:0;bottom:0;z-index:230;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--slat);background-image:var(--room);color:#F4EEDF}
@@ -1319,8 +1336,9 @@ function monthCal(sel){
   const mk=`${y}-${pad(mo+1)}`, adm=!!(ME&&ME.admin&&ADMIN), tap=adm?ADM_TAP:"wahl", werk=tap!=="wahl", mZu=adm&&!!S.closed.months[mk];
   if(adm) h+=`<div class="ac-mode cal-adm"><span>Antippen heißt:</span>${[["wahl","Tag wählen"],["zu","Tag auf / zu"],["play","Spieltag an / aus"]].map(([m,l])=>`<button type="button" class="chip" data-act="admTap" data-m="${m}" aria-pressed="${tap===m}">${l}</button>`).join("")}</div>${werk?`<p class="ac-hint cal-warn">${tap==="zu"?"Jetzt schaltet jedes Antippen einen Tag aus oder wieder ein.":"Jetzt macht jedes Antippen den Tag zum Spieltag – oder nimmt das zurück."} Danach wieder auf „Tag wählen“ stellen.</p>`:""}`;
   h+=`<div class="cal-g">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<span class="cal-wd">${w}</span>`).join("")}`;
-  for(let i=0;i<lead;i++) h+=`<span></span>`;
-  for(let n=1;n<=days;n++){
+  const ab=!adm&&+calMonth===+minM?Math.max(1,today.getDate()-(today.getDay()+6)%7):1;   // Spieler: im laufenden Monat erst ab dieser Woche – vergangene Wochen brauchen keinen Platz
+  for(let i=0;i<(ab>1?0:lead);i++) h+=`<span></span>`;
+  for(let n=ab;n<=days;n++){
     const k=`${y}-${pad(mo+1)}-${pad(n)}`, d=S.days[k], alt=k<key(today), fest=alt&&!!(d&&d.result&&d.result.done), wt=werk&&!fest;   // fest = vergangen und gespielt: lässt sich nicht schalten
     if(!d||isClosed(k)){h+=adm&&d&&!fest?`<button class="cal-d ac-d ac-zu${alt?" ac-alt":""}" data-act="admDayTog" data-k="${k}" aria-label="${dateLabel(k)}: ausgeschaltet – sieht kein Spieler"><span class="cal-n">${n}</span></button>`:`<span class="cal-d off"><span class="cal-n">${n}</span></span>`;continue}
     const o=t2Of(d), ps=d.hosts.length+solo(d).length+(o?o.hosts.length+solo(o).length:0), gs=takenSeats(d).length+(o?takenSeats(o).length:0)-ps, u=usedAll(d);   // zwei Tische zählen zusammen
@@ -1919,11 +1937,20 @@ function viewRang(){
   return h;
 }
 
-let NICK_OPEN=false;
+let NICK_OPEN=false, ME_AUF=null;   // ME_AUF: was im Kasten „Ich“ gerade offen ist – "pin" oder "pause"
+/* Eigene Pause: Der Spieler stellt sich selbst für eine Zeit auf „Off“ (1–3 Monate oder bis zu einem Tag). Liegt in S.stats[m].pause
+   (das darf jeder Spieler selbst speichern) und wirkt wie das Schlummern des Vorstands: er wird solange nicht mehr gefragt. */
+const pauseBis=m=>{const b=S.stats&&S.stats[m]&&S.stats[m].pause;return typeof b==="string"&&b>=key(today)?b:null};
 function meBox(res,m,mem){
-  const n3=String(m+1).padStart(3,"0"), nick=mem.name&&mem.name!==n3?mem.name:"";
+  const n3=String(m+1).padStart(3,"0"), nick=mem.name&&mem.name!==n3?mem.name:"", pb=pauseBis(m), morgen=new Date(today);morgen.setDate(morgen.getDate()+1);
+  const kn=(w,l,an)=>`<button class="adm-sm${an?" on":""}" data-act="meAuf" data-w="${w}" aria-expanded="${an}">${an?"Schließen":l}</button>`;
+  const auf=ACT_AS?"":NICK_OPEN?`<div class="me-nick"><input id="nicknew" class="search" maxlength="20" placeholder="Neuer Spitzname" value="${escH(nick)}" autocomplete="off"><button class="btn btn-brass" data-act="nickSave">Speichern</button></div>`
+    :ME_AUF==="pin"?`<div class="me-pin"><input id="pinneu1" class="search" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Neue PIN (4 Ziffern)" autocomplete="new-password"><input id="pinneu2" class="search" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Neue PIN wiederholen" autocomplete="new-password"><button class="btn btn-brass" data-act="pinSave">PIN speichern</button></div>`
+    :ME_AUF==="pause"?`<div class="me-pause">${pb?`<p class="me-pt">Du machst Pause bis <b>${dmy(pb)}</b>. Solange fragt dich der Vorstand nicht an.</p><button class="btn btn-brass" data-act="pauseEnde">Pause beenden</button>`
+      :`<p class="me-pt">Wie lange möchtest du Pause machen? Solange fragt dich der Vorstand nicht an. Du kannst die App weiter nutzen und die Pause jederzeit beenden.</p><div class="sl-w">${[1,2,3].map(n=>`<button type="button" class="btn btn-brass" data-act="pauseSet" data-n="${n}">${n} ${n===1?"Monat":"Monate"}<small>bis ${dmy(schlafIn(n))}</small></button>`).join("")}</div>
+      <div class="me-nick"><input class="search" type="date" id="pausebis" min="${key(morgen)}" value="${schlafIn(1)}" aria-label="Pause bis einschließlich"><button type="button" class="btn btn-line" data-act="pauseSet" data-n="0">Bis zu diesem Tag</button></div>`}</div>`:"";
   return `<section class="panel me-box"><h3>Meine Abende</h3>${res||`<p class="empty" style="margin:6px 0 0">Du hast noch keinen Platz. Tippe unten auf „Tisch“ und such dir einen aus.</p>`}</section>
-  <section class="panel me-box"><div class="me-line"><span><b>${n3}</b>${nick?` · ${escH(nick)}`:""}</span>${ACT_AS?"":`<button class="adm-sm" data-act="nickOpen">${NICK_OPEN?"Schließen":"Spitzname ändern"}</button>`}</div>${NICK_OPEN&&!ACT_AS?`<div class="me-nick"><input id="nicknew" class="search" maxlength="20" placeholder="Neuer Spitzname" value="${escH(nick)}" autocomplete="off"><button class="btn btn-brass" data-act="nickSave">Speichern</button></div>`:""}</section>`;
+  <section class="panel me-box"><div class="me-line"><span><b>${n3}</b>${nick?` · ${escH(nick)}`:""}${pb?` <small class="me-pz">Pause bis ${dmy(pb)}</small>`:""}</span></div>${ACT_AS?"":`<div class="me-kn">${kn("pause",pb?"Pause ✓":"Pause",ME_AUF==="pause")}${kn("pin","PIN ändern",ME_AUF==="pin")}${kn("nick","Spitzname ändern",NICK_OPEN)}</div>`}${auf}</section>`;
 }
 function viewProfil(){
   const m=S.me, mem=MEM[m]||{}, st=S.stats[m]||{}, list=rankList(), pos=list.indexOf(m);
@@ -1936,7 +1963,7 @@ function viewProfil(){
     const cancel=!started?`<button class="btn btn-stop" data-act="leave" data-k="${k}">Absagen</button>`:r.r==="wait"?`<button class="btn btn-line" data-act="leave" data-k="${k}">Austragen</button>`:"";
     res+=`<div class="row pf-res"><div class="grow"><div style="font-weight:600">${dateLabel(k)}</div><div class="s">${t} · Start ${d.start} Uhr</div></div><div class="btns"><button class="btn btn-line" data-day="${k}" data-goto="1">Ansehen</button>${cancel}</div></div>`;
   });
-  return meBox(res,m,mem)+`<details class="rules rules-me"><summary>♣ So läuft’s</summary>${viewRegeln().replace(/^<section class="panel prose"><h2[^>]*>.*?<\/h2>/,'<div class="prose">').replace(/<\/section>$/,"</div>")}</details><div id="m2vSlot"></div>`;
+  return meBox(res,m,mem)+`<details class="rules rules-me"><summary>♣ So läuft’s</summary>${viewRegeln().replace(/^<section class="panel prose"><h2[^>]*>.*?<\/h2>/,'<div class="prose">').replace(/<\/section>$/,"</div>")}</details>`;   // Erklär-Video ist vorerst ausgeblendet (Wunsch Chef 16.12.) – für „wieder an“ hier <div id="m2vSlot"></div> anhängen
 }
 
 
@@ -2293,7 +2320,7 @@ function admDay(){
 /* Schlummern: Der Vorstand blendet einen Spieler bis zu einem Tag aus dem Planer aus („bis März kann ich nicht“) – für alle Abende.
    Ablage: S.closed.schlaf = {Spieler: "JJJJ-MM-TT"} (letzter Schlummer-Tag). „closed“ ändert im Speicher nur der Vorstand, und
    ältere App-Stände reichen es unverändert durch. Keine Sperre: Der Spieler nutzt die App weiter wie immer. */
-const schlafBis=m=>{const b=S.closed&&S.closed.schlaf&&S.closed.schlaf[m];return typeof b==="string"&&b>=key(today)?b:null};
+const schlafBis=m=>{const b=S.closed&&S.closed.schlaf&&S.closed.schlaf[m], v=typeof b==="string"&&b>=key(today)?b:null, p=pauseBis(m);return v&&p?(v>p?v:p):v||p};   // Vorstand lässt schlummern oder der Spieler macht selbst Pause
 const dmy=k=>{const [y,mo,d]=String(k).split("-").map(Number);return `${d}.${mo}.${y}`};
 function schlafClean(){const o=S.closed&&S.closed.schlaf;if(!o)return;Object.keys(o).forEach(m=>{if(!(typeof o[m]==="string"&&o[m]>=key(today)))delete o[m]});if(!Object.keys(o).length)delete S.closed.schlaf}   // abgelaufene Einträge wegräumen
 function planOf(K){
@@ -2310,7 +2337,7 @@ function planOf(K){
   (B.nein||[]).forEach(m=>{if(zahlt(m)){seen.add(m);if(!schlafBis(m))ab.push({m,t:"von dir eingetragen"})}});
   (ADMIN||[]).filter(x=>x.nr<=GEBER_MAX&&MEM[x.nr-1]!=null&&!unu(x)&&isFree(x)).sort((a,b)=>a.nr-b.nr).forEach(x=>{const m=x.nr-1,g=isGeber(m)?"Kartengeber":"";if(seen.has(m)||schlafBis(m))return;   // Kartengeber (901–930) spielen manchmal selbst mit
     if(E.includes(m))einl.push({m,t:(g?g+" · ":"")+"eingeladen · wartet auf Antwort",einl:true});else offen.push({m,t:g})});
-  const schlaf=Object.keys((S.closed&&S.closed.schlaf)||{}).map(Number).filter(m=>schlafBis(m)&&MEM[m]!=null).sort((x,y)=>x-y).map(m=>({m,t:`schlummert bis ${dmy(schlafBis(m))}`}));
+  const schlaf=[...new Set([...Object.keys((S.closed&&S.closed.schlaf)||{}),...Object.keys(S.stats||{}).filter(m=>pauseBis(m))].map(Number))].filter(m=>schlafBis(m)&&MEM[m]!=null).sort((x,y)=>x-y).map(m=>({m,t:pauseBis(m)===schlafBis(m)?`macht selbst Pause bis ${dmy(schlafBis(m))}`:`schlummert bis ${dmy(schlafBis(m))}`}));
   return {two,ja,viel,ab,offen,einl,schlaf,ohne:[...offen,...einl]};
 }
 const planSatz=p=>{const a=p.ja.length,v=p.viel.length,n=p.ab.length,o=p.ohne.length,e=p.einl.length;
@@ -2924,6 +2951,13 @@ function boardNext(){
   }
   if(el.innerHTML!==html) el.innerHTML=html;
 }
+/* Tisch-Seite soll ohne Scrollen stehen: Fehlen nur wenige Pixel, schrumpft der Tisch ein Stück (nie unter 250 px Breite).
+   Gilt für Spieler mit einem Tisch; beim Vorstand und bei zwei Tischen steht mehr auf der Seite, dort wird weiter gescrollt. */
+function tischFit(){const w=document.querySelector("#event .tablewrap");if(!w)return;w.style.maxWidth="";
+  if(S.tab!=="kalender"||document.querySelectorAll("#view .tablewrap").length!==1)return;
+  const zu=document.documentElement.scrollHeight-window.innerHeight;if(zu<=0)return;
+  const b=w.getBoundingClientRect(), neu=Math.max(250,Math.floor(b.width-zu*b.width/b.height)-2);if(neu<b.width)w.style.maxWidth=neu+"px"}
+window.addEventListener("resize",()=>requestAnimationFrame(tischFit));
 function render(){
   const v=document.getElementById("view");
   if(!ME){document.body.classList.remove("adm-raum");return}
@@ -2932,7 +2966,7 @@ function render(){
   document.body.classList.toggle("gast",istGast(S.me)); if(istGast(S.me)&&S.tab==="rang") S.tab="kalender";
   document.body.classList.toggle("adm-raum",S.tab==="verwaltung"&&!!ME.admin&&!!ADM_RAUM);   // eigener Raum über den ganzen Bildschirm
   v.innerHTML=actBar()+ovSheet()+({kalender:viewKalender,rang:viewRang,profil:viewProfil,poker:viewPoker,regeln:viewRegeln,verwaltung:viewVerwaltung}[S.tab]||viewKalender)();
-  m2vMount();
+  m2vMount(); requestAnimationFrame(tischFit);
   document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   document.getElementById("admtab").hidden=!ME.admin; document.getElementById("admtab2").hidden=true;
   { const nr=String(S.me+1).padStart(3,"0"), n=nm(S.me);
@@ -3270,7 +3304,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.act==="admSchlDat"){SCHL_D=true;schlShow();return}
   if(t.dataset.act==="admSchlSet"||t.dataset.act==="admSchlAuf"){
     if(!(ME&&ME.admin)) return; const m=+t.dataset.m; if(MEM[m]==null) return;
-    if(t.dataset.act==="admSchlAuf"){if(S.closed.schlaf){delete S.closed.schlaf[m];if(!Object.keys(S.closed.schlaf).length)delete S.closed.schlaf}toast(`${nm(m)} ist wieder wach`);render();return}
+    if(t.dataset.act==="admSchlAuf"){if(S.closed.schlaf){delete S.closed.schlaf[m];if(!Object.keys(S.closed.schlaf).length)delete S.closed.schlaf}if(S.stats[m])delete S.stats[m].pause;toast(`${nm(m)} ist wieder wach`);render();return}
     const n=+t.dataset.n, bis=n>0?schlafIn(n):((document.getElementById("schlbis")||{}).value||"");
     if(!/^\d{4}-\d{2}-\d{2}$/.test(bis)||bis<=key(today)){toast("Bitte einen Tag in der Zukunft wählen");return}
     keepUndo(); (S.closed.schlaf||(S.closed.schlaf={}))[m]=bis; SCHL=null; askHide();
@@ -3334,6 +3368,18 @@ document.addEventListener("click",e=>{
   }
   if(t.dataset.act==="newsOk"){Object.values(S.days).forEach(d=>{if(d.news)d.news=d.news.filter(n=>n.m!==S.me)});render();return}
   if(t.dataset.act==="nickOpen"){NICK_OPEN=!NICK_OPEN;render();return}
+  if(t.dataset.act==="meAuf"){const w=t.dataset.w;if(w==="nick"){NICK_OPEN=!NICK_OPEN;ME_AUF=null}else{ME_AUF=ME_AUF===w?null:w;NICK_OPEN=false}render();return}
+  if(t.dataset.act==="pinSave"){   // eigene PIN ändern: nimmt den Weg der ersten Einrichtung (PIN + derselbe Spitzname)
+    const a=((document.getElementById("pinneu1")||{}).value||"").trim(), b=((document.getElementById("pinneu2")||{}).value||"").trim(), mem=MEM[S.me]||{};
+    if(!/^[0-9]{4}$/.test(a)||a==="0000"){toast("Die PIN braucht 4 Ziffern und darf nicht 0000 sein.");return}
+    if(a!==b){toast("Die beiden PINs sind nicht gleich.");return}
+    rpc("m2r_setup",{p_token:TOKEN,p_pin:a,p_nick:mem.name||String(S.me+1).padStart(3,"0")}).then(r=>{if(!r||!r.ok){toast((r&&r.msg)||"Das hat nicht geklappt.");return}ME_AUF=null;toast("Neue PIN gespeichert");render()}).catch(()=>toast("Keine Verbindung – bitte nochmal versuchen."));
+    return}
+  if(t.dataset.act==="pauseSet"||t.dataset.act==="pauseEnde"){if(ACT_AS||MEM[S.me]==null)return;
+    if(t.dataset.act==="pauseEnde"){if(S.stats[S.me])delete S.stats[S.me].pause;ME_AUF=null;toast("Pause beendet – schön, dass du wieder da bist");render();pushNow();return}
+    const n=+t.dataset.n, bis=n>0?schlafIn(n):((document.getElementById("pausebis")||{}).value||"");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(bis)||bis<=key(today)){toast("Bitte einen Tag in der Zukunft wählen");return}
+    st0(S.me).pause=bis;ME_AUF=null;toast(`Pause bis ${dmy(bis)} – gute Erholung`);render();pushNow();return}
   if(t.dataset.act==="nickSave"){
     const v=((document.getElementById("nicknew")||{}).value||"").trim().replace(/\s+/g," ");
     if(v.length<2||v.length>20){toast("Der Spitzname braucht 2 bis 20 Zeichen.");return}
