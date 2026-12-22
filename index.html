@@ -2388,7 +2388,7 @@ function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B)ret
   if(n.length!==B.nein.length){if(n.length)B.nein=n;else delete B.nein}})}
 /* Einladung teilen: Die App verschickt nichts selbst. „Video senden“ öffnet das Teilen des Handys mit dem Einladungs-Video und dem
    kurzen Text – der Vorstand wählt dort WhatsApp und den Spieler. Danach wird der Spieler als „eingeladen“ abgehakt. */
-const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4?v=1612", EINL_LINK="https://me2room.github.io";
+const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4?v=2312", EINL_LINK="https://me2room.github.io";
 // Text der Einladung für einen Spieler: kurzer Gruß, seine Nummer und der Link zur App
 let EINL_SITZT=false;   // true: das Video geht an jemanden, der schon am Tisch sitzt – dann steht nur „Online-Reservierung 👍“ dabei
 // merkt am Abend, wem am Tisch das Video schon geschickt wurde (Feld „vid“) – bleibt, bis der Vorstand es von Hand wegnimmt
@@ -2406,7 +2406,7 @@ const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w|
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
   return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};   // nur noch Nummer und Link, z. B. „005: https://…“
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
-const EINL_GIF="vid/einladung.gif?v=1612", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
+const EINL_GIF="vid/einladung.gif?v=2312", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
 let EINL_ART="video"; try{const a=localStorage.getItem("me2room-einl-art");if(a==="gif"||a==="link")EINL_ART=a}catch(e){}
 let EINL_FILE={}, EINL_LADE={};
 function einlLaden(){   // Datei vorab holen: „Teilen“ muss direkt beim Tippen starten, da ist keine Zeit mehr zum Laden
