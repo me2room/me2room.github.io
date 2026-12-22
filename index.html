@@ -2655,23 +2655,24 @@ function admGaeste(){
 /* Admin-Reiter mit Türen (wie im Spiel-Raum): jede Tür führt in einen eigenen Raum über den ganzen Bildschirm.
    Die Bereiche selbst (admPlan, admCal, admPlayers, admDealerReqs, admGaeste) sind unverändert – nur der Ort ist neu. */
 let ADM_RAUM=null;   // welcher Raum offen ist: plan · acal · spieler · geber · gast (sonst sieht man die Türen)
-const ADM_TUEREN=[["spieler","weiss","👥","Spieler","Nummern und Namen"],["gast","lila","🎫","Gäste","Wer wen eingeladen hat"],["geber","rot","🃏","Kartengeber","Anfragen und Konten"],["acal","gruen pik","♠︎","Der Tisch","Abend steuern","Tisch &amp; Spiele"],["plan","gold","✅","Ja / Nein","Wer kommt, wer nicht","Zu- und Absagen"],["einkauf","blau","🛒","Einkauf","Vorrat und Zettel","Einkauf"]];   // [Raum, Farbe, Bild, Schild, Text darunter, Titel im Raum]
+const ADM_TUEREN=[["spieler","weiss","👥","Spieler","Nummern und Namen"],["gast","lila","🎫","Gäste","Wer wen eingeladen hat"],["geber","rot","🃏","Kartengeber","Anfragen und Konten"],["acal","gruen pik","♠︎","Der Tisch","Abend steuern","Tisch &amp; Spiele"],["plan","gold","✅","Ja / Nein","Wer kommt, wer nicht","Zu- und Absagen"],["einkauf","blau","🛒","Einkauf","Vorrat und Zettel","Einkauf"],["miete","gold","🏠","Vermietung","Raum vermieten","ME2ROOM – Raumvermietung"]];   // [Raum, Farbe, Bild, Schild, Text darunter, Titel im Raum]
 const ADM_ZEICHEN={
   spieler:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5.3"/>',
   gast:'<path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.2a1.8 1.8 0 0 0 0 3.6V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.6v1.8M14.5 11.1v1.8M14.5 14.6v1.8"/>',
   geber:'<rect x="4" y="5" width="10" height="15" rx="1.6" transform="rotate(-10 9 12.5)"/><rect x="10" y="4" width="10" height="15" rx="1.6" transform="rotate(10 15 11.5)"/><path d="M15 9l1.9 2.6L15 14.2l-1.9-2.6z" transform="rotate(10 15 11.5)"/>',
   acal:'<path d="M12 3.2c3 3.7 7.2 6.1 7.2 9.8a3.7 3.7 0 0 1-6.4 2.4c.2 2 .8 3.5 1.9 4.9H9.3c1.1-1.4 1.700-2.9 1.9-4.9a3.7 3.7 0 0 1-6.4-2.4c0-3.700 4.200-6.100 7.200-9.800z"/>',
   plan:'<path d="M2.8 12.6l3.1 3.1 5.4-6.6"/><path d="M14.6 9l6 6M20.6 9l-6 6"/>',
-  einkauf:'<path d="M2.5 4h2.6l2.3 10.6h10.4l2-7.6H6.2"/><circle cx="9.3" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/>'};
+  einkauf:'<path d="M2.5 4h2.6l2.3 10.6h10.4l2-7.6H6.2"/><circle cx="9.3" cy="18.6" r="1.5"/><circle cx="16.4" cy="18.6" r="1.5"/>',
+  miete:'<path d="M3.5 11.2L12 4l8.500 7.200"/><path d="M5.8 9.800V20h12.400V9.800"/><path d="M10 20v-5.500h4V20"/>'};
 // Zeichen wie mit dem Laser ins Holz gebrannt: Glut-Schein, dunkle Brandspur, heller Kern (ohne filter – iPhone)
 function admZeichen(id){const z=ADM_ZEICHEN[id]||"";return `<svg class="adt-z" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="rgba(255,150,50,.30)" stroke-width="4">${z}</g><g stroke="#1b0c03" stroke-width="2">${z}</g><g stroke="#ffb45e" stroke-width=".7">${z}</g></svg>`}
 function admTueren(){
   let offen=0; dates.forEach(dt=>{const K=key(dt),B=S.days[K];if(!B||isClosed(K))return;tKeys(K).forEach(k=>{const d=S.days[k];if(!(d.result&&d.result.done)&&!hasDealer(d))offen+=dreqSorted(d).length})});
-  return `<p class="rm-sub adm-wahl">Wähle eine Tür</p><div class="adm-tueren">${ADM_TUEREN.map(([id,farbe,bild,titel,text])=>`<button type="button" class="rm-door ${farbe}" data-act="admRaum" data-r="${id}"><span class="rm-sign">${titel}</span><span class="adt-loch"><span class="rm-blatt"><span class="rm-bild">${admZeichen(id)}</span><i class="rm-knauf"></i></span></span>${id==="geber"&&offen?`<em class="offen">${offen} offen</em>`:""}</button>`).join("")}</div>`}
+  return `<p class="rm-sub adm-wahl">Wähle eine Tür</p><div class="adm-tueren">${ADM_TUEREN.filter(t=>t[0]!=="miete"||ME.nr===1).map(([id,farbe,bild,titel,text])=>`<button type="button" class="rm-door ${farbe}" data-act="admRaum" data-r="${id}"><span class="rm-sign">${titel}</span><span class="adt-loch"><span class="rm-blatt"><span class="rm-bild">${admZeichen(id)}</span><i class="rm-knauf"></i></span></span>${id==="geber"&&offen?`<em class="offen">${offen} offen</em>`:""}</button>`).join("")}</div>`}
 function admRaum(){   // der offene Raum: oben Name und „Zurück“, darunter nur dieser eine Bereich – aufgeklappt, mit vollem Platz
-  const t=ADM_TUEREN.find(x=>x[0]===ADM_RAUM); if(!t){ADM_RAUM=null;return ""}
+  const t=ADM_TUEREN.find(x=>x[0]===ADM_RAUM); if(!t||(t[0]==="miete"&&ME.nr!==1)){ADM_RAUM=null;return ""}
   ADM_OPEN[t[0]]=true;
-  const inhalt=({plan:admPlan,acal:admCal,spieler:admPlayers,geber:admDealerReqs,gast:admGaeste,einkauf:admEinkauf}[t[0]])();
+  const inhalt=({plan:admPlan,acal:admCal,spieler:admPlayers,geber:admDealerReqs,gast:admGaeste,einkauf:admEinkauf,miete:admMiete}[t[0]])();
   return `<div class="adr-top"><h2>${t[5]||t[3]}</h2><button type="button" class="wr-x" data-act="admRaumZu">Zurück</button></div><div class="adr adr-${t[0]}">${inhalt||`<section class="panel"><p class="empty">${t[0]==="gast"?"Die Liste wird geladen …":"Hier gibt es gerade nichts."}</p></section>`}</div>`}
 /* Benachrichtigungen aufs Handy (Push) – nur für den Vorstand. Der Server-Helfer „m2r-push“ (Edge Function) verschickt sie,
    die Datenbank (Befehl 24) meldet ihm neue Zusagen, Absagen, Änderungen und Chat-Nachrichten. Geheime Schlüssel stehen nie hier. */
@@ -2855,6 +2856,78 @@ function ekAktion(a,t){
     if(navigator.share)navigator.share({text:x}).catch(()=>{});
     else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>toast("Liste kopiert – jetzt in WhatsApp einfügen")).catch(()=>toast("Kopieren ging nicht"));return}
 }
+/* Raum „Vermietung“ (ME2ROOM – Raumvermietung) – nur Konto 001. Anfragen eintragen, Tag prüfen, Antwort als Entwurf zum Kopieren,
+   Buchungen, Pakete, Raum in 3D. Die App sendet nie selbst und nennt keine Preise. Speicher: Befehl 29 (m2r_miete), bis dahin nur dieses Gerät. */
+let MV={d:null,busy:false,server:null,timer:null,auf:null,neu:false};
+const MV_PAKETE=[["Nur Raum","4 Std."],["Spieleabend","5 Std."],["Geburtstag","6 Std."],["Poker-Abend mit Kartengeber","4 Std., ohne Spiel um Geld"],["Firmen-Abend","4–5 Std."]];
+const mvGut=d=>d&&d.v===1&&Array.isArray(d.anfragen);
+function mvLaden(){
+  if(MV.d||MV.busy)return;
+  try{const l=JSON.parse(localStorage.getItem("m2r-miete")||"null");if(mvGut(l))MV.d=l}catch(e){}
+  if(!MV.d)MV.d={v:1,anfragen:[]};
+  if(!TOKEN){MV.server=false;return}
+  MV.busy=true;
+  rpc("m2r_miete_get",{p_token:TOKEN}).then(r=>{
+    if(r&&r.ok){MV.server=true;if(mvGut(r.data)){MV.d=r.data;try{localStorage.setItem("m2r-miete",JSON.stringify(MV.d))}catch(e){}}else mvSpeichern(true)}
+    else MV.server=false}).catch(()=>{MV.server=false}).finally(()=>{MV.busy=false;if(ADM_RAUM==="miete")render()});
+}
+function mvSpeichern(sofort){
+  try{localStorage.setItem("m2r-miete",JSON.stringify(MV.d))}catch(e){}
+  clearTimeout(MV.timer); if(MV.server===false||!TOKEN)return;
+  MV.timer=setTimeout(()=>rpc("m2r_miete_set",{p_token:TOKEN,p_data:MV.d}).then(r=>{if(!r||!r.ok)toast((r&&r.msg)||"Speichern ging nicht")}).catch(()=>{MV.server=false;if(ADM_RAUM==="miete")render()}),sofort?0:1200);
+}
+const mvDat=t=>/^\d{4}-\d\d-\d\d$/.test(t||"")?new Date(t+"T12:00:00"):null;
+const mvTagTxt=t=>{const d=mvDat(t);return d?`${["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]} ${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.`:"Datum fehlt"};
+// Ist der Tag frei? Mittwoch ist immer eigener Spielabend, dazu eigene Abende aus dem Kalender und schon gebuchte Vermietungen.
+function mvLage(x){
+  const d=mvDat(x.datum); if(!d||!x.pers)return {k:"fehlt",t:"Angaben fehlen"};
+  if(d.getDay()===3)return {k:"belegt",t:"Mittwoch: eigener Spielabend"};
+  const B=S.days&&S.days[key(d)]; if(B&&(B.play||B.result||active(B)))return {k:"belegt",t:"eigener Abend im Kalender"};   // Spieltag oder schon jemand am Tisch
+  if(MV.d.anfragen.some(y=>y.id!==x.id&&y.status==="gebucht"&&y.datum===x.datum))return {k:"belegt",t:"schon vermietet"};
+  return {k:"frei",t:"Tag ist frei"};
+}
+function mvAntwort(x){
+  const l=mvLage(x), hallo=`Hallo${x.name?" "+x.name:""}, danke für deine Anfrage für den me2room!`, p=MV_PAKETE[x.paket]||MV_PAKETE[0];
+  if(l.k==="fehlt")return `${hallo} Damit ich dir ein Angebot machen kann, brauche ich noch: das Datum, die Uhrzeit (von – bis) und wie viele Personen ihr seid. Viele Grüße, me2room`;
+  if(l.k==="belegt")return `${hallo} Am ${mvTagTxt(x.datum)} ist der Raum leider schon belegt. Passt bei euch auch ein anderer Tag? Dann schaue ich gleich nach. Viele Grüße, me2room`;
+  return `${hallo} Am ${mvTagTxt(x.datum)} ist der Raum noch frei. Für ${x.pers} Personen passt unser Paket „${p[0]}“ (${p[1]}). Das Angebot mit Preis schicke ich dir als Nächstes. Viele Grüße, me2room`;
+}
+function mvZeile(x){
+  const l=mvLage(x), auf=MV.auf===x.id, p=MV_PAKETE[x.paket]||MV_PAKETE[0], fertig=x.status!=="offen";
+  return `<div class="mv-r"><button type="button" class="mv-k" data-act="mvAuf" data-id="${x.id}"><b>${escH(p[0])} · ${mvTagTxt(x.datum)}${x.pers?` · ${x.pers} Pers.`:""}</b><small>${x.name?escH(x.name)+" · ":""}${fertig?x.status:`<i class="mv-${l.k}">${l.t}</i>`}</small></button>
+  ${auf?`<div class="mv-a">${x.text?`<p class="mv-t">„${escH(x.text)}“</p>`:""}${fertig?"":`<p class="tf-l" style="margin:6px 0 2px">Antwort-Entwurf (ohne Preis)</p><p class="mv-t" id="mv-e">${escH(mvAntwort(x))}</p><button class="adm-sm" data-act="mvKopie" data-id="${x.id}">Antwort kopieren</button>`}
+  <div class="mv-b">${x.status!=="gebucht"&&l.k==="frei"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="gebucht">Gebucht</button>`:""}${x.status!=="abgelehnt"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="abgelehnt">Abgelehnt</button>`:""}${fertig?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="offen">Wieder offen</button>`:""}</div></div>`:""}</div>`;
+}
+function admMiete(){
+  mvLaden();
+  const A=MV.d.anfragen, heute=key(new Date()), offen=A.filter(x=>x.status==="offen"), geb=A.filter(x=>x.status==="gebucht"&&x.datum>=heute).sort((a,b)=>a.datum<b.datum?-1:1), mon=heute.slice(0,7);
+  return `<section class="panel mv">
+  <div class="mv-q"><div><b>${offen.length}</b><small>offene Anfragen</small></div><div><b>${geb[0]?mvTagTxt(geb[0].datum):"–"}</b><small>nächste Buchung</small></div><div><b>${A.filter(x=>x.status==="gebucht"&&(x.datum||"").slice(0,7)===mon).length}</b><small>Buchungen diesen Monat</small></div><div><b class="mv-fehlt">offen</b><small>Preise freigeben</small></div></div>
+  ${MV.server===false?`<p class="mv-h">Noch nur auf diesem Gerät gespeichert.</p>`:""}
+  <p class="tf-l">Der Raum</p><img class="mv-img" src="bilder/raum-3d.jpg" alt="Der Raum in 3D" loading="lazy">
+  <div class="mv-b"><a class="adm-sm" href="raum3d/index.html" target="_blank" rel="noopener">In 3D öffnen</a><button class="adm-sm" data-act="mvScan">Neu scannen</button><button class="adm-sm" data-act="mvLink">Link für Gast</button></div>
+  <p class="tf-l">Anfragen</p>${offen.length?offen.map(mvZeile).join(""):`<p class="empty" style="margin:4px 0">Keine offene Anfrage.</p>`}
+  <button class="adm-sm" data-act="mvNeu" style="margin-top:8px">${MV.neu?"Abbrechen":"Neue Anfrage eintragen"}</button>
+  ${MV.neu?`<div class="mv-f"><input id="mv-n" class="search" placeholder="Name (wie in der Nachricht)" maxlength="40" autocomplete="off"><select id="mv-p" class="search">${MV_PAKETE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select><input id="mv-d" class="search" type="date" min="${heute}"><input id="mv-z" class="search" inputmode="numeric" placeholder="Personen" maxlength="3"><textarea id="mv-x" class="search" rows="3" maxlength="600" placeholder="Nachricht vom Gast (einfügen)"></textarea><button class="btn btn-brass" data-act="mvRein">Einschätzen</button></div>`:""}
+  ${A.length>offen.length?`<p class="tf-l">Erledigt</p>${A.filter(x=>x.status!=="offen").slice(-20).reverse().map(mvZeile).join("")}`:""}
+  <p class="tf-l">Pakete</p>${MV_PAKETE.map((p,i)=>`<div class="mv-r mv-p"><b>${i+1} · ${p[0]}</b><small>${p[1]} · Preis noch nicht freigegeben</small></div>`).join("")}
+  <p class="mv-h">Mittwoch ist immer gesperrt. Die App sendet nichts selbst: Antwort kopieren und selbst schicken.</p></section>`;
+}
+function mvAct(t){
+  if(!(ME&&ME.admin&&ME.nr===1&&MV.d))return;
+  const a=t.dataset.act, x=MV.d.anfragen.find(y=>y.id===t.dataset.id), v=id=>((document.getElementById(id)||{}).value||"").trim();
+  if(a==="mvNeu"){MV.neu=!MV.neu;render();return}
+  if(a==="mvRein"){if(MV.d.anfragen.length>=150){toast("Zu viele Anfragen – bitte alte ablehnen lassen");return}
+    const n={id:"a"+Date.now().toString(36),name:v("mv-n").slice(0,40),paket:Math.min(MV_PAKETE.length-1,Math.max(0,parseInt(v("mv-p"),10)||0)),datum:mvDat(v("mv-d"))?v("mv-d"):"",pers:Math.min(999,parseInt(v("mv-z").replace(/\D/g,""),10)||0),text:v("mv-x").slice(0,600),status:"offen"};
+    MV.d.anfragen.push(n);MV.neu=false;MV.auf=n.id;mvSpeichern();render();toast(mvLage(n).t);return}
+  if(a==="mvAuf"){MV.auf=MV.auf===t.dataset.id?null:t.dataset.id;render();return}
+  if(a==="mvStat"&&x){const s=t.dataset.s;if(!["offen","gebucht","abgelehnt"].includes(s))return;if(s==="gebucht"&&mvLage(x).k!=="frei"){toast("Der Tag ist nicht frei");return}x.status=s;mvSpeichern();render();toast(s==="gebucht"?"Als gebucht eingetragen":s==="abgelehnt"?"Als abgelehnt eingetragen":"Wieder offen");return}
+  const kop=(txt,ok)=>{if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(ok)).catch(()=>toast("Kopieren ging nicht"));else toast("Kopieren ging nicht")};
+  if(a==="mvKopie"&&x){kop(mvAntwort(x),"Antwort kopiert – jetzt selbst einfügen und senden");return}
+  if(a==="mvLink"){kop(new URL("raum3d/index.html",location.href).href,"Link kopiert");return}
+  if(a==="mvScan"){toast("Scannen geht am Computer: „Scan-App starten“ doppelt anklicken, dann den Code mit dem Handy öffnen.");return}
+}
+(()=>{const c=document.createElement("style");c.textContent=`.mv .tf-l{margin:16px 0 6px}.mv-q{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mv-q div,.mv-r{background:var(--slat);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.mv-q b{display:block;font-size:21px;line-height:1.2}.mv-q small,.mv-r small{color:var(--muted);font-size:12.5px;display:block}.mv-r{margin-bottom:6px}.mv-k{all:unset;display:block;width:100%;cursor:pointer}.mv-k b,.mv-p b{font-size:14.5px}.mv-a{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}.mv-t{margin:4px 0 8px;font-size:13.5px;line-height:1.4;white-space:pre-wrap}.mv-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mv-b .adm-sm,.mv>.adm-sm{margin:0;text-decoration:none}.mv-img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}.mv-f{display:grid;gap:8px;margin-top:10px}.mv-f .search{margin:0;width:100%;box-sizing:border-box}.mv-h{color:var(--muted);font-size:12.5px;margin:10px 0 0}.mv-frei{color:var(--host);font-style:normal}.mv-belegt,.mv-fehlt{color:var(--guest);font-style:normal}.mv-q .mv-fehlt{font-size:16px;line-height:25px}`;document.head.appendChild(c)})();
 function viewVerwaltung(){
   if(!ME||!ME.admin||!ADMIN) return `<section class="panel"><p class="empty">Nur für den Vorstand.</p></section>`;
   if(ADM_RAUM){const r=admRaum(); if(r) return r}
@@ -3341,6 +3414,7 @@ document.addEventListener("click",e=>{
   }
   if(t.dataset.act==="admMore"){const nr=+t.dataset.nr;ADM_ROW=ADM_ROW===nr?0:nr;render();return}
   if(t.dataset.act==="admHide"){ADM_HIDE=!ADM_HIDE;render();return}
+  if(t.dataset.act&&t.dataset.act.slice(0,2)==="mv"){mvAct(t);return}                                                                                           // Raum „Vermietung“
   if(t.dataset.act==="admRaum"){if(!(ME&&ME.admin)||t.classList.contains("auf"))return;const r=t.dataset.r,rein=()=>{ADM_RAUM=r;if(r==="plan"){const k0=dates.map(key).find(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));if(k0&&bk(S.sel)!==k0){S.sel=k0;openForm=null}}document.body.classList.add("adr-neu");render();window.scrollTo(0,0);setTimeout(()=>document.body.classList.remove("adr-neu"),500)};if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){rein();return}t.classList.add("auf");setTimeout(rein,520);return}   // Tür im Admin-Reiter: Raum auf
   if(t.dataset.act==="admRaumZu"){ADM_RAUM=null;EK.done={};EK.edit=null;EK.bearb=false;render();window.scrollTo(0,0);return}                                  // „Zurück“ zu den Türen
   if(t.dataset.act==="admEinl"){   // Vorstand: Spieler als „eingeladen“ abhaken (noch mal tippen nimmt es zurück)

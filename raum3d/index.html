@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>me2room – Raum in 3D (Entwurf)</title>
+<meta name="claude:search" content="Ein Spiel- und Feier-Raum mit 52 m² als 3D-Modell in dunkler Abend-Stimmung. Man dreht den Raum mit Finger oder Maus und springt mit Knöpfen zu Poker-Tisch, Sofa-Ecke, Küche, zweitem Tisch und Nische. Raumplan, Grundriss in 3D, Puppenhaus-Ansicht.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Segoe UI,Arial,sans-serif}
+#b{position:fixed;inset:0}
+.l{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none}
+.A .l{background:#3b3028;color:#fff}.B .l{background:rgba(0,0,0,.6);color:#f3d9a4;border:1px solid #a8843f}
+#t{position:fixed;left:16px;top:12px;font-size:20px;font-weight:700}#u{position:fixed;left:16px;top:40px;font-size:12px;opacity:.75}
+#b{touch-action:none}#k{position:fixed;right:10px;top:10px;display:flex;flex-direction:column;gap:5px}#k button{font:600 13px Segoe UI,Arial,sans-serif;padding:7px 10px;border-radius:6px;border:1px solid #a8843f;background:rgba(0,0,0,.6);color:#f3d9a4;text-align:left;cursor:pointer}#k button:hover{background:#a8843f;color:#111}
+@media(max-width:700px){#k{top:auto;bottom:8px;left:8px;right:8px;flex-direction:row;flex-wrap:wrap;justify-content:center}#k button{padding:6px 8px;font-size:12px}.l{font-size:11px;padding:2px 5px}}
+.A{background:#0d1533;color:#fff}.B{background:#0b0a0c;color:#f3d9a4}.C{background:#f4efe6;color:#2a2622}
+svg text{font-family:Segoe UI,Arial,sans-serif}
+</style></head><body>
+<div id="b"></div><div id="t">me2room · 52 m²</div><div id="u">Entwurf – Maße aus Fotos geschätzt</div>
+<script src="three.min.js"></script>
+<script>
+// Stil: ?stil=A (hell von oben) | B (Abend-Stimmung schräg) | C (schlichter Plan)
+const S=(new URLSearchParams(location.search).get('stil')||'B').toUpperCase();document.body.className=S;
+// Maße in Metern. x = nach Osten, z = Abstand von der Nordwand. Alles geschätzt.
+const W=7.3,D=8.4,KX=4.0,KZ=2.4,TR=6.6; // Breite, Tiefe, Küchen-Ecke, Trennwand
+const UMRISS=[[KX,0],[W,0],[W,D],[0,D],[0,KZ],[KX,KZ]];
+const WC=[2.3,.4,1.7,2.0]; // WC-Raum hinter der Bild-Wand: x, z, Breite, Tiefe
+const TEPPICH=[[.3,KZ+.4,3.5,3.6,'#5a4a3c'],[4.5,2.2,2.6,2.6,'#5d6b52'],[4.4,5.6,2.8,2.6,'#26262b']];
+// Möbel: [x,z,breite(x),tiefe(z),höhe,farbe]
+const M=[
+ [.02,2.9,.06,3.2,2.3,'#8a6a45','slat'],[.08,3.7,.05,1.6,.9,'#ff7a2a','tv',1.25],      // Holzwand + Bildschirm
+ [.1,2.6,.5,3.8,.45,'#2b2d33'],                                                          // Sitzbank
+ [0,TR,2.5,.12,1.7,'#8a6a45','slat'],                                                    // Trennwand
+ [.5,7.2,1.3,.75,1.05,'#6b5a48'],[.03,7.0,.05,1.3,.7,'#ff7a2a','tv',.9],                  // Nische: Tisch + Kamin-Bild
+ [4.15,.12,2.4,.6,.9,'#9da1a8'],[4.12,.1,2.46,.65,.04,'#d8c7a8',,.9],                    // Küchenzeile an der grünen Wand
+ [6.62,.12,.6,.6,1.3,'#eef0f2'],                                                         // weißer Kühlschrank hinten
+ [5.0,.02,.9,.1,.28,'#c9a24a',,.97],                                                      // Flaschen-Regal
+ [4.75,1.6,1.8,.62,.92,'#8f949b'],[4.7,1.15,.62,.5,.92,'#2a2a2e'],                       // THEKE in L-Form (frei im Raum)
+ [4.66,1.13,.05,1.1,.92,'#8a6a45','slat'],                                               // Holz-Lamellen an der Stirnseite
+ [4.66,1.56,1.92,.7,.05,'#e2d3b5',,.92],[4.66,1.1,.7,.46,.05,'#e2d3b5',,.92],            // Platte in L-Form
+ [6.62,1.5,.6,.62,1.55,'#dfe8f5','kuehl'],                                               // Getränke-Kühlschrank
+ [.5,6.25,1.4,.3,.72,'#5a4632'],[1.7,2.5,1.6,.3,.72,'#5a4632'],                          // Ablage-Tische
+ [.12,2.52,.3,.3,1.0,'#f1efe9'],[2.05,6.2,.35,.35,.75,'#cfd2d6'],                        // Lampen-Säule, Luftreiniger
+ [2.42,.52,1.2,.45,.8,'#7a5230'],[3.5,.52,.4,.35,.85,'#f4f4f4'],                         // WC: Ablage, Waschbecken
+ [6.35,2.6,.9,1.9,.45,'#6f7d6c'],[7.0,2.6,.25,1.9,.85,'#667463'],                        // Sofa
+ [5.0,3.15,.6,1.1,.42,'#c9a36b'],                                                        // Glastisch
+ [7.22,4.7,.06,1.5,2.2,'#8a6a45','slat'],                                                // Bild-Wand
+ [5.3,6.4,.85,1.7,.75,'#4a3f38'],                                                        // zweiter Tisch
+ [5.2,8.3,1.5,.06,.7,'#ff7a2a','tv',1.1],                                                // Kamin-Bildschirm
+ [3.7,8.25,.7,.1,2.2,'#17151a'],                                                         // Vorhang
+ [.1,KZ+.05,3.0,.08,1.0,'#8a6a45','slat'],                                               // Holz an der Bild-Wand
+];
+const STUHL=[];function st(x,z,c,tx,tz,h){STUHL.push([x,z,c||'#2f4f4a',tx,tz,h||1])}
+const PX=2.0,PZ=4.5; // Poker-Tisch Mitte (2,9 m lang, 1,45 m breit)
+for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.31;st(PX+Math.cos(a)*1.05,PZ+Math.sin(a)*1.78,0,PX,PZ)}
+[[5.0,6.7],[5.0,7.25],[5.0,7.8],[6.45,6.7],[6.45,7.25],[6.45,7.8]].forEach(p=>st(p[0],p[1],'#55504c',5.72,p[1]));
+[[.8,6.95],[1.5,6.95],[.8,8.15],[1.5,8.15]].forEach(p=>st(p[0],p[1],'#55504c',p[0],7.57,1.5));
+const SCHILD=[['Poker-Tisch · 10 Plätze',PX,PZ],['Theke & Getränke',5.6,1.85],['WC',3.15,1.4],['Sofa-Ecke',5.7,3.6],['Zweiter Tisch · 6 Plätze',5.75,7.25],['Steh-Tisch · 4 Plätze',1.2,7.6],['Eingang',4.05,8.0]];
+
+if(S==='C'){ // ---------- schlichter Plan (SVG) ----------
+ const k=90,ox=120,oy=110,P=(x,z)=>(ox+x*k)+','+(oy+z*k);let s='';
+ s+=`<polygon points="${UMRISS.map(p=>P(p[0],p[1])).join(' ')}" fill="#fbf8f2" stroke="#2a2622" stroke-width="7"/>`;
+ s+=`<rect x="${ox+WC[0]*k}" y="${oy+WC[1]*k}" width="${WC[2]*k}" height="${WC[3]*k}" fill="#fbf8f2" stroke="#2a2622" stroke-width="7"/>`;
+ TEPPICH.forEach(t=>s+=`<rect x="${ox+t[0]*k}" y="${oy+t[1]*k}" width="${t[2]*k}" height="${t[3]*k}" fill="#e9e1d2"/>`);
+ M.forEach(m=>{const c=m[6]==='tv'?'#3f6fa8':m[6]==='slat'?'#a8875c':'#cfc6b6';s+=`<rect x="${ox+m[0]*k}" y="${oy+m[1]*k}" width="${m[2]*k}" height="${m[3]*k}" rx="4" fill="${c}" stroke="#2a2622" stroke-width="1.2"/>`});
+ s+=`<ellipse cx="${ox+PX*k}" cy="${oy+PZ*k}" rx="${.72*k}" ry="${1.45*k}" fill="#3f6fa8" stroke="#2a2622" stroke-width="1.5"/>`;
+ STUHL.forEach(c=>s+=`<circle cx="${ox+c[0]*k}" cy="${oy+c[1]*k}" r="${.2*k}" fill="#fbf8f2" stroke="#2a2622" stroke-width="1.5"/>`);
+ SCHILD.forEach(l=>{const w=l[0].length*7.4+18;s+=`<rect x="${ox+l[1]*k-w/2}" y="${oy+l[2]*k-12}" width="${w}" height="24" rx="5" fill="#2a2622"/><text x="${ox+l[1]*k}" y="${oy+l[2]*k+5}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">${l[0]}</text>`});
+ s+=`<text x="${ox+W*k/2}" y="${oy+D*k+40}" text-anchor="middle" font-size="14" fill="#2a2622">ca. ${W.toFixed(1).replace('.',',')} m</text><text x="${ox-40}" y="${oy+D*k/2}" text-anchor="middle" font-size="14" fill="#2a2622" transform="rotate(-90 ${ox-40} ${oy+D*k/2})">ca. ${D.toFixed(1).replace('.',',')} m</text>`;
+ s+=`<text x="${ox+W*k+40}" y="${oy+40}" font-size="15" font-weight="700" fill="#2a2622">20 Plätze an Tischen</text><text x="${ox+W*k+40}" y="${oy+64}" font-size="13" fill="#2a2622">+ Sofa für 2–3</text><text x="${ox+W*k+40}" y="${oy+100}" font-size="13" fill="#2a2622">3 Bildschirme</text><text x="${ox+W*k+40}" y="${oy+122}" font-size="13" fill="#2a2622">Theke, Küchenzeile, Kühlschrank</text><text x="${ox+W*k+40}" y="${oy+166}" font-size="13" fill="#2a2622">WC im Raum</text><text x="${ox+W*k+40}" y="${oy+144}" font-size="13" fill="#2a2622">LED-Licht, Musik-Anlage</text>`;
+ document.getElementById('b').innerHTML=`<svg viewBox="0 0 1200 950" width="100%" height="100%">${s}</svg>`;
+}else{ // ---------- 3D ----------
+ const hell=S==='A',el=document.getElementById('b');
+ const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);R.shadowMap.enabled=true;el.appendChild(R.domElement);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(hell?'#0d1533':'#0b0a0c');
+ const cam=new THREE.PerspectiveCamera(hell?34:38,1,.1,100);
+ const mat=(c,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.85,emissive:e||'#000',emissiveIntensity:e?1:0});
+ function bild(f){const c=document.createElement('canvas');c.width=256;c.height=128;f(c.getContext('2d'));return new THREE.CanvasTexture(c)}
+ const LAM=bild(g=>{g.fillStyle='#3a2a1c';g.fillRect(0,0,256,128);g.fillStyle='#a07a4e';for(let i=0;i<32;i++)g.fillRect(i*8,0,5,128)});
+ const FEU=bild(g=>{g.fillStyle='#160806';g.fillRect(0,0,256,128);for(let i=0;i<26;i++){const x=10+i*9.5,h=40+((i*37)%50);const gr=g.createLinearGradient(0,128,0,128-h);gr.addColorStop(0,'#ffe27a');gr.addColorStop(.5,'#ff7a1a');gr.addColorStop(1,'rgba(255,60,0,0)');g.fillStyle=gr;g.beginPath();g.ellipse(x,128,9,h,0,0,7);g.fill()}});
+ function box(x,z,w,d,h,c,y,e,t){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),t==='tv'?new THREE.MeshBasicMaterial({map:FEU}):t==='slat'?new THREE.MeshStandardMaterial({map:LAM,roughness:.8}):mat(c,e));m.position.set(x+w/2,(y||0)+h/2,z+d/2);m.castShadow=m.receiveShadow=true;sc.add(m);return m}
+ // Boden
+ const sh=new THREE.Shape();UMRISS.forEach((p,i)=>i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]));
+ const bo=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(hell?'#d9cdb8':'#8d8a80'));bo.rotation.x=-Math.PI/2;bo.receiveShadow=true;sc.add(bo);
+ TEPPICH.forEach(t=>box(t[0],t[1],t[2],t[3],.02,t[4]));
+ // Wände (niedrig, damit man hineinsieht)
+ const WH=hell?1.5:1.25,wc=hell?'#f4f1ea':'#e6dfd2',T=.12;
+ for(let i=0;i<UMRISS.length;i++){const a=UMRISS[i],b=UMRISS[(i+1)%UMRISS.length];
+  const x=Math.min(a[0],b[0]),z=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),d=Math.abs(a[1]-b[1]);
+  box(w?x-T:(x>=W-.01||(x===KX&&z===0)?x:x-T)-(x===KX&&z===0?T:0), d?z:(z>=D-.01?z:z-T), w?w+2*T:T, d?d:T, WH, (i===0&&!w)?wc:(i===0?'#4a5547':wc));}
+ box(WC[0],WC[1],WC[2],WC[3],.01,hell?'#cfc6b6':'#77746c');box(WC[0]-T,WC[1]-T,T,WC[3]+T,WH,wc);box(WC[0],WC[1]-T,WC[2],T,WH,wc);
+ // Möbel
+ M.forEach(m=>{const y=m[7]||0,tv=m[6]==='tv';box(m[0],m[1],m[2],m[3],m[4],m[5],y,m[6]==='kuehl'&&!hell?'#9fc4ff':null,m[6])});
+ // Poker-Tisch
+ const pt=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.08,48),mat('#1f2a44'));pt.scale.set(.72,1,1.45);pt.position.set(PX,.76,PZ);pt.castShadow=true;sc.add(pt);
+ const pr=new THREE.Mesh(new THREE.TorusGeometry(.78,.02,8,64),mat('#fff','#ffffff'));pr.rotation.x=Math.PI/2;pr.scale.set(.72,1.45,1);pr.position.set(PX,.81,PZ);sc.add(pr);
+ box(PX-.08,PZ-.5,.16,1,.72,'#15151a');
+ STUHL.forEach(c=>{const g=new THREE.Group(),m=mat(c[2]);
+  const si=new THREE.Mesh(new THREE.BoxGeometry(.44,.07,.44),m);si.position.y=.45;
+  const le=new THREE.Mesh(new THREE.BoxGeometry(.44,.42,.06),m);le.position.set(0,.7,-.2);
+  g.add(si,le);[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(b=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.035,.43,.035),mat('#111'));f.position.set(b[0],.215,b[1]);g.add(f)});
+  g.traverse(o=>o.castShadow=true);g.position.set(c[0],0,c[1]);g.rotation.y=Math.atan2(c[3]-c[0],c[4]-c[1]);g.scale.y=c[5];sc.add(g)});
+ // Hänge-Lampen über dem Poker-Tisch
+ box(PX-.03,PZ-.75,.06,1.5,.04,'#111',2.05);[-.6,-.2,.2,.6].forEach(d=>{const k=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),mat('#fff','#ffe2b0'));k.position.set(PX,1.9,PZ+d);sc.add(k)});
+ // Sofa-Kissen
+ [[2.75,'#7a3b3b'],[3.4,'#8a7a6a'],[4.05,'#7a3b3b']].forEach(k=>box(6.75,k[0],.2,.4,.35,k[1],.45));
+ // Licht
+ sc.add(new THREE.AmbientLight('#fff',hell?.75:.22));
+ const dl=new THREE.DirectionalLight('#fff',hell?.7:.15);dl.position.set(6,12,9);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+ Object.assign(dl.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sc.add(dl);
+ if(!hell){[[PX,1.9,PZ,'#ffd9a0',1.5,7],[.5,1.2,4.5,'#ff7a2a',.9,5],[6.0,1.2,8.0,'#ff7a2a',.9,5],[.4,1.0,7.6,'#ff7a2a',.7,4],[6.5,1.3,1.8,'#9fc4ff',.8,4],[5.5,1.9,.9,'#ffcf8a',.6,4],[6.7,1.6,3.5,'#ffcf8a',.7,5]]
+   .forEach(p=>{const l=new THREE.PointLight(p[3],p[4],p[5]);l.position.set(p[0],p[1],p[2]);sc.add(l)});
+  [[0,KZ+.02,KX,.03],[.03,KZ,.03,TR-KZ],[0,TR+.13,2.5,.03],[W-.05,1.0,.03,7.3]].forEach(s=>box(s[0],s[1],s[2],s[3],.03,'#ff2030',.03,'#ff2030'));}
+ // Kamera
+ const Z=new THREE.Vector3(W/2,0,D/2);let az=hell?0:.72,ho=hell?1.5:.78,ab=hell?17.5:15.5;
+ function kam(){const A=ab*Math.max(1,0.98/cam.aspect);cam.position.set(Z.x+A*Math.sin(az)*Math.cos(ho),A*Math.sin(ho),Z.z+A*Math.cos(az)*Math.cos(ho));cam.lookAt(Z)}
+ const ls=SCHILD.map(l=>{const d=document.createElement('div');d.className='l';d.textContent=l[0];document.body.appendChild(d);return[d,new THREE.Vector3(l[1],1.0,l[2])]});
+ function mal(){const w=innerWidth,h=innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();kam();R.render(sc,cam);
+  ls.forEach(l=>{const p=l[1].clone().project(cam);l[0].style.left=(p.x+1)/2*w+'px';l[0].style.top=(1-p.y)/2*h+'px'})}
+ // Drehen mit Finger/Maus
+ let dr=null;el.addEventListener('pointerdown',e=>dr=[e.clientX,e.clientY]);addEventListener('pointerup',()=>dr=null);
+ addEventListener('pointermove',e=>{if(!dr)return;az-=(e.clientX-dr[0])*.008;ho=Math.min(1.5,Math.max(.25,ho+(e.clientY-dr[1])*.006));dr=[e.clientX,e.clientY];mal()});
+ addEventListener('wheel',e=>{ab=Math.min(26,Math.max(4,ab+e.deltaY*.01));mal()});addEventListener('resize',mal);mal();requestAnimationFrame(mal);setTimeout(mal,400);setTimeout(mal,1500);
+ // Knöpfe: Kamera fährt zum Bereich  [Name, x, z, Drehung, Höhe, Abstand]
+ const ORT=[['Ganzer Raum',W/2,D/2,.72,.78,15.5],['Poker-Tisch',PX,PZ,1.25,.55,7],['Sofa-Ecke',5.9,3.5,-.9,.6,6.5],['Theke & Getränke',5.6,1.4,-.75,.6,6.5],['Zweiter Tisch',5.7,7.2,-.6,.6,6.5],['Steh-Tisch',1.2,7.6,.9,.75,6]];
+ const kn=document.createElement('div');kn.id='k';document.body.appendChild(kn);let lauf=0;
+ function fahr(o){const a=[Z.x,Z.z,az,ho,ab],b=[o[1],o[2],o[3],o[4],o[5]],t0=performance.now(),n=++lauf;
+  (function s(){if(n!==lauf)return;let t=Math.min(1,(performance.now()-t0)/900);t=t*t*(3-2*t);const v=a.map((x,i)=>x+(b[i]-x)*t);Z.x=v[0];Z.z=v[1];az=v[2];ho=v[3];ab=v[4];mal();if(t<1)requestAnimationFrame(s)})()}
+ ORT.forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>fahr(o);kn.appendChild(b)});
+ // Echter Scan (Punkte aus dem Handy-Video, gerechnet mit der eigenen Scan-App) – Umschalter
+ const gez=sc.children.slice();let scan=null,scanAn=false,alt=null;
+ const sb=document.createElement('button');sb.textContent='Echter Scan (Test)';kn.appendChild(sb);sb.style.display='none';   // in der App-Kopie aus: der echte Scan bleibt auf dem PC
+ function zeig(){gez.forEach(o=>o.visible=!scanAn);if(scan)scan.visible=scanAn;ls.forEach(l=>l[0].style.display=scanAn?'none':'');
+  document.getElementById('u').textContent=scanAn?'Echter Scan aus Handy-Video – Test, mit Lücken':'Entwurf – Maße aus Fotos geschätzt';sb.textContent=scanAn?'Zurück zur Zeichnung':'Echter Scan (Test)';
+  if(scanAn){alt=[Z.x,Z.z,az,ho,ab];Z.x=0;Z.z=0;az=.6;ho=.7;ab=11}else if(alt){[Z.x,Z.z,az,ho,ab]=alt}mal()}
+ sb.onclick=()=>{lauf++;scanAn=!scanAn;if(scanAn&&!scan){sb.textContent='lädt …';fetch('scan/raum-web.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
+   const n=new Uint32Array(b,0,1)[0],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b,4,n*3),3));
+   g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(b,4+n*12,n*3),3,true));
+   scan=new THREE.Points(g,new THREE.PointsMaterial({size:.035,vertexColors:true}));sc.add(scan);zeig()}).catch(()=>{scanAn=false;sb.textContent='Scan nur über den Link sichtbar'})}else zeig()};
+ [['+ näher',-1.5],['– weiter',1.5]].forEach(z=>{const b=document.createElement('button');b.textContent=z[0];b.onclick=()=>{ab=Math.min(26,Math.max(4,ab+z[1]));mal()};kn.appendChild(b)});
+}
+</script></body></html>
