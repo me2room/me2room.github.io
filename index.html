@@ -661,6 +661,10 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .pl-leiste .pl-favb[aria-pressed="true"]{color:#FFE680;text-shadow:0 0 8px #FFD23F,0 0 20px #FFC428,0 0 34px rgba(255,190,40,.7)}.pl-leiste .pl-favb[aria-pressed="true"]::after{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:2px;border-radius:2px;background:#FFD23F;box-shadow:0 0 8px #FFD23F}
 .kl{display:none}
 @media(max-width:560px){.ad-seat.pl-r{gap:4px;flex-wrap:nowrap}.pl-r>.pl-st,.pl-r>.ad-p{flex:0 0 24px}.pl-r>.ad-n{flex:1 1 30px}.ad-seat.pl-r>.btn,.ad-seat.pl-r .pl-bt .btn{padding:3px 7px;font-size:11.5px}.pl-r>.ad-n{white-space:normal;line-height:1.2}.pl-r>.ad-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-r .pl-einl{min-width:38px;box-sizing:border-box}.pl-r .btn[data-act="admTeil"],.pl-r .btn[data-act="admVidX"]{min-width:62px;box-sizing:border-box}.pl-bt{gap:4px}.pl-r>.pl-bt{order:2;flex:0 0 auto;margin:0}.pl-r.r-ja>.pl-bt{flex:0 0 66px}.pl-bt .ank select{padding:2px 13px 2px 3px;font-size:16px}.pl-r .kz{display:none}.pl-r .kl{display:inline}.pl-r.r-ja>.pl-bt .ank{border:0;padding:0;background:none;box-shadow:none;min-width:0;width:66px}.pl-r.r-ja>.pl-bt .ank select{width:66px;min-width:0;box-sizing:border-box}.pl-leiste{gap:6px}.pl-leiste .seg button{padding-left:4px;padding-right:4px;font-size:12.5px;white-space:nowrap}}
+.pl-hk{flex:0 0 auto;width:21px;height:14px;fill:none;stroke:#8a9099;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pl-hk.zwei{stroke:#53BDEB}
+.pl-f{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.pl-f .chip{padding:6px 11px;font-size:13px}.pl-f .chip b{margin-left:3px}.pl-fh{margin-top:8px}.btn.pl-fb{display:block;width:100%;box-sizing:border-box;margin:12px 0 2px;padding:10px 14px;min-height:0;font-size:15px}
+.pl-r.r-au{gap:9px}.pl-gl{position:relative;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);background:none;border-radius:999px;padding:6px 10px;font-size:17px;line-height:1;cursor:pointer;filter:grayscale(1);opacity:.55}
+.pl-gl.an{filter:none;opacity:1;border-color:rgba(255,201,74,.6);box-shadow:0 0 10px rgba(255,190,60,.35)}.pl-gl small{position:absolute;right:-4px;top:-5px;min-width:15px;border-radius:999px;background:#28C85A;color:#fff;font:800 10px/15px Figtree,sans-serif;text-align:center}
 .pl-st{background:none;border:0;margin:0;padding:6px 2px;font-size:20px;line-height:1;color:#6b7078;cursor:pointer}
 .pl-st.an{color:#FFC94A;text-shadow:0 0 8px rgba(255,190,60,.65)}
 .chip.pl-favb[aria-pressed="true"]{background:#FFC94A;border-color:#FFC94A;color:#1a1305}
@@ -2465,6 +2469,21 @@ function schlShow(){const m=SCHL;if(m==null||MEM[m]==null)return;const morgen=ne
   <div class="sl-w">${[1,3,6].map(n=>`<button type="button" class="btn btn-brass" data-act="admSchlSet" data-m="${m}" data-n="${n}">${n} ${n===1?"Monat":"Monate"}<small>bis ${dmy(schlafIn(n))}</small></button>`).join("")}</div>
   ${SCHL_D?`<label class="tf"><span class="tf-l">Schlummert bis einschließlich</span><input class="search" type="date" id="schlbis" min="${key(morgen)}" value="${schlafIn(2)}"></label><button type="button" class="btn btn-brass pk-x" data-act="admSchlSet" data-m="${m}" data-n="0">Bis zu diesem Tag</button>`:`<button type="button" class="btn btn-line pk-x" data-act="admSchlDat">Anderes Datum wählen</button>`}
   <button type="button" class="btn btn-line pk-x" style="margin-top:8px" data-ask="no">Abbrechen</button>`)}
+/* Wer hat den Einladungs-Link geöffnet? (Befehl 28) Die Datenbank merkt sich Nummer, Abend und Uhrzeit, sobald ein Spieler seinen Link
+   antippt. Der Vorstand sieht es im Planer: ein grauer Haken = verschickt, zwei blaue = geöffnet. Die Glocke schickt eine Erinnerung:
+   als Hinweis „Neu für dich“ in der App und – wenn der Spieler Meldungen eingeschaltet hat – aufs Handy. Die App schreibt niemandem per WhatsApp. */
+let AUF={}, AUF_T={}, AUF_F="alle";   // AUF[Abend] = {auf:{Nr:Zeit}, push:[Nr,…]} · false = Befehl 28 fehlt
+function aufLaden(K){if(!TOKEN)return;const j=Date.now();if(AUF_T[K]&&j-AUF_T[K]<30000)return;AUF_T[K]=j;
+  rpc("m2r_link_liste",{p_token:TOKEN,p_tag:K}).then(r=>{const neu=r&&r.ok?{auf:r.auf||{},push:r.push||[]}:false, alt=JSON.stringify(AUF[K]);AUF[K]=neu;if(JSON.stringify(neu)!==alt)render()}).catch(()=>{if(!(K in AUF)){AUF[K]=false;render()}})}
+const aufZeit=t=>{const d=new Date(t);return (key(d)===key(today)?"heute":["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()])+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const aufHaken=n=>`<svg class="pl-hk${n>1?" zwei":""}" viewBox="0 0 22 14" role="img" aria-label="${n>1?"geöffnet":"verschickt"}"><path d="M1.5 7.500l3.800 3.800L12.500 3"/>${n>1?'<path d="M9.200 10.500l.800.800L17.700 3"/>':""}</svg>`;
+const kurzTag=K=>{const [,mo,d]=K.split("-").map(Number);return `${d}.${mo}.`};
+const erinTxt=K=>`Bist du am ${kurzTag(K)} dabei? Bitte tipp kurz auf deinen Einladungs-Link und antworte 👍 / 👎`;
+const erinWa=K=>`Hi, hast du meine Einladung für den ${kurzTag(K)} gesehen? Bitte tipp kurz auf deinen Link und sag 👍 oder 👎. Danke!`;
+// die zwei Gruppen für die Filter: geöffnet, aber keine Antwort · eingeladen, aber nicht geöffnet
+function aufGruppen(K){const A=AUF[K], p=planOf(K), auf=m=>!!(A&&A.auf&&A.auf[m+1]), fz=e=>!FAV_NUR||favIst(e.m);
+  return {auf:[...p.einl,...p.offen].filter(e=>auf(e.m)&&fz(e)), zu:p.einl.filter(e=>!auf(e.m)&&fz(e))}}
+function erinnern(K,ms){const B=S.days[K];if(!B)return 0;let n=0;ms.forEach(m=>{if(MEM[m]==null||m===S.me)return;news(B,m,erinTxt(K));const L=B.erin||(B.erin=[]);if(!L.includes(m))L.push(m);n++});if(n){render();pushNow()}return n}
 function admPlan(){
   const ks=dates.map(key).filter(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k]));
   if(!ks.length) return "";
@@ -2472,8 +2491,10 @@ function admPlan(){
   const chips=`<div class="chips ad-days">${ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("")}</div>`;
   if(!K) return admSec("plan","Zu- und Absagen","",`${chips}<p class="hc-hint" style="margin-top:6px">Tippe einen Abend an – dann siehst du, wer kommt und wer nicht.</p>`);
   const B=S.days[K], p=planOf(K);
-  if(ADM_OPEN.plan){einlLaden();linksLaden(K)}
+  if(ADM_OPEN.plan){einlLaden();linksLaden(K);aufLaden(K)}
   const echt=e=>e.m>=0&&MEM[e.m]!=null;
+  const A=AUF[K], F=A?AUF_F:"alle", aufT=m=>A&&A.auf?A.auf[m+1]:0, hatP=m=>!!(A&&A.push&&A.push.includes(m+1)), G=aufGruppen(K);
+  const hk=(e,c)=>!A?"":aufT(e.m)?aufHaken(2):c==="ei"?aufHaken(1):"";
   const nmB=e=>echt(e)?`<button type="button" class="ad-n pl-nb" data-act="ovMember" data-m="${e.m}">${admNm(e.m,e.t)}</button>`:`<span class="ad-n">${admNm(e.m,e.t)}</span>`;   // Name antippen = alles zu diesem Spieler
   const schlB=e=>echt(e)?`<button class="btn btn-line pl-zz" data-act="admSchl" data-m="${e.m}" aria-label="${escH(nm(e.m))} schlummern lassen" title="Schlummern lassen">💤</button>`:"";
   const neinB=(e,l)=>`<button class="btn btn-line" data-act="admNein" data-k="${K}" data-m="${e.m}">${l}</button>`;
@@ -2481,7 +2502,7 @@ function admPlan(){
   const stern=(e,c,z)=>echt(e)?`<button type="button" class="pl-st${favIst(e.m)?" an":""}" data-act="admFav" data-m="${e.m}" aria-pressed="${favIst(e.m)}" aria-label="${escH(nm(e.m))}: Favorit ${favIst(e.m)?"entfernen":"merken"}">${favIst(e.m)?"★":"☆"}</button>`:`<span class="ad-p pl-${c}">${z}</span>`;
   const voll=[],leerG=[];   // Gruppen ohne Spieler rutschen ans Ende
   const grp=(c,z,titel,alle,btn,leer,unten)=>{const list=FAV_NUR?alle.filter(e=>favIst(e.m)):alle;   // mit „Favoriten“ stehen in jeder Gruppe nur die Spieler mit Stern
-    (list.length?voll:leerG).push(`<p class="tf-l pl-g g-${c}"><i class="pl-${c}"></i><span>${titel}</span><b>${list.length}</b>${FAV_NUR?` von ${alle.length}`:""}</p>`+(list.length?list.map(e=>`<div class="ad-seat pl-r r-${c}">${stern(e,c,z)}${nmB(e)}${btn?btn(e):""}${unten?`<div class="pl-bt">${unten(e)}</div>`:""}</div>`).join(""):`<p class="pl-leer">${FAV_NUR&&alle.length?"Kein Favorit in dieser Gruppe.":leer}</p>`));return ""};
+    (list.length?voll:leerG).push(`<p class="tf-l pl-g g-${c}"><i class="pl-${c}"></i><span>${titel}</span><b>${list.length}</b>${FAV_NUR?` von ${alle.length}`:""}</p>`+(list.length?list.map(e=>`<div class="ad-seat pl-r r-${c}">${stern(e,c,z)}${nmB(e)}${c==="ei"||c==="of"?hk(e,c):""}${btn?btn(e):""}${unten?`<div class="pl-bt">${unten(e)}</div>`:""}</div>`).join(""):`<p class="pl-leer">${FAV_NUR&&alle.length?"Kein Favorit in dieser Gruppe.":leer}</p>`));return ""};
   const fragB=e=>`<button class="btn btn-brass" data-act="admTeil" data-k="${K}" data-m="${e.m}">${EINL_WAS[EINL_ART]}<span class="kz"> senden</span></button><button class="btn btn-line pl-einl${e.einl?" on":""}" data-act="admEinl" data-k="${K}" data-m="${e.m}" aria-pressed="${!!e.einl}"><span class="kz">${e.einl?"✓ ":""}Eingeladen</span><span class="kl">✓</span></button>${neinB(e,"Absage")}${schlB(e)}`;
   // Spiel als kleine Karten: so viele, wie man auf die Hand bekommt (Texas Hold’em 2, Omaha 4), dahinter der Name
   const spielK=d=>{const o=d.variant===1;return `<span class="pl-sp"><span class="pl-kts">${(o?["♠","♥","♣","♦"]:["♦","♠"]).map(f=>`<i class="${f==="♥"||f==="♦"?"r":""}">A<u>${f}</u></i>`).join("")}</span></span>`};
@@ -2496,6 +2517,12 @@ function admPlan(){
   grp("ei","●","Eingeladen – wartet auf Antwort",p.einl,null,"Noch niemand.",fragB);
   grp("ab","✕","Abgesagt",p.ab,e=>`<button class="btn btn-line" data-act="admNeinX" data-k="${K}" data-m="${e.m}">Zurückholen</button>`+schlB(e),"Bisher hat niemand abgesagt.");
   p.schlaf.length&&grp("sl","💤","Schlummernde – bei allen Abenden ausgeblendet",p.schlaf,e=>`<button class="btn btn-line" data-act="admSchlAuf" data-m="${e.m}">Aufwecken</button>`,"");
+  // Filter „Wer hat geöffnet?“: eigene kurze Liste mit Haken, Uhrzeit und Glocke
+  const fBar=A?`<div class="pl-f">${[["alle","Alle",""],["auf","Geöffnet, keine Antwort",G.auf.length],["zu","Nicht geöffnet",G.zu.length]].map(([f,l,n])=>`<button type="button" class="chip" data-act="admAufF" data-f="${f}" aria-pressed="${F===f}">${l}${n!==""?` <b>${n}</b>`:""}</button>`).join("")}</div>`:A===false?`<p class="hc-hint pl-fh">„Wer hat den Link geöffnet?“ ist noch nicht eingerichtet (Befehl 28 in der Datenbank).</p>`:"";
+  const fRow=e=>{const t=aufT(e.m), er=(B.erin||[]).includes(e.m);return `<div class="ad-seat pl-r r-au">${aufHaken(t?2:1)}${nmB({m:e.m,t:(t?`geöffnet ${aufZeit(t)}`:"noch nicht geöffnet")+(er?" · erinnert":"")})}<button type="button" class="pl-gl${hatP(e.m)?" an":""}" data-act="admErin" data-k="${K}" data-m="${e.m}" aria-label="${escH(nm(e.m))} erinnern" title="Erinnern">🔔${er?"<small>✓</small>":""}</button></div>`};
+  const fHint=`<p class="hc-hint pl-fh">🔔 hell = bekommt die Erinnerung sofort aufs Handy. 🔔 grau = hat Meldungen nicht an und sieht sie erst beim nächsten Öffnen der App.</p>`;
+  const fListe=F==="auf"?(G.auf.length?G.auf.map(fRow).join("")+`<button type="button" class="btn btn-brass pl-fb" data-act="admErinAlle" data-k="${K}">${G.auf.length===1?"Diesen einen":"Diese "+G.auf.length} erinnern</button>`+fHint:`<p class="pl-leer">Niemand hat geöffnet, ohne zu antworten.</p>`)
+    :F==="zu"?(G.zu.length?G.zu.map(fRow).join("")+`<button type="button" class="btn btn-line pl-fb" data-act="admErinTxt" data-k="${K}">WhatsApp-Text zum Nachhaken kopieren</button>`+fHint:`<p class="pl-leer">Alle Eingeladenen haben den Link geöffnet.</p>`):"";
   return admSec("plan","Zu- und Absagen",`${p.ja.length} dabei`,`${chips}
   <div class="ad-card pl-card"><div class="pl-kopf"><b>${dateLabel(K)}</b><span class="pl-uhr">${B.start} Uhr</span>${p.two?`<span class="pl-zwei">2 Tische</span>`:spielK(B)}</div>
   
@@ -2503,8 +2530,8 @@ function admPlan(){
   <div class="pl-ts">${tische}</div>
   <div class="ad-nh pl-leiste"><button type="button" class="pl-favb" data-act="admFavNur" aria-pressed="${FAV_NUR}" aria-label="Nur Favoriten zeigen" title="Nur Favoriten zeigen">★${(S.closed.fav||[]).length?`<small>${S.closed.fav.length}</small>`:""}</button><div class="seg">${["video","gif","link"].map(a=>`<button type="button" data-act="admEinlArt" data-a="${a}" aria-pressed="${EINL_ART===a}">${a==="link"?"Nur Link":EINL_WAS[a]}</button>`).join("")}</div><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>
   ${(n=>n?`<button type="button" class="pl-alle" data-act="admAlle" data-k="${K}"><span>Alle einladen</span><b>${n}</b><i aria-hidden="true">›</i></button>`:"")((FAV_NUR?p.offen.filter(e=>favIst(e.m)):p.offen).length)}
-  ${voll.join("")+leerG.join("")}
-  <p class="hc-hint pl-hint"><b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = evtl. (noch nicht sicher) · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text steht ein kurzer Link. Der Spieler tippt ihn an und sieht zwei große Knöpfe: grün „Bin dabei“ und rot „Nächstes Mal“. Seine Antwort steht gleich hier.":""}<br>☆ antippen macht einen Spieler zum Favoriten; „★ Favoriten“ zeigt nur sie.</p></div>`);
+  ${fBar}${F==="alle"?voll.join("")+leerG.join(""):fListe}
+  <p class="hc-hint pl-hint">${A?`<b>Ein grauer Haken</b> = Einladung verschickt · <b>zwei blaue Haken</b> = der Spieler hat seinen Link geöffnet.<br>`:""}<b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = evtl. (noch nicht sicher) · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text steht ein kurzer Link. Der Spieler tippt ihn an und sieht zwei große Knöpfe: grün „Bin dabei“ und rot „Nächstes Mal“. Seine Antwort steht gleich hier.":""}<br>☆ antippen macht einen Spieler zum Favoriten; „★ Favoriten“ zeigt nur sie.</p></div>`);
 }
 function admStats(){
   const mon=curMon, played=Object.keys(S.days).filter(k=>k.startsWith(mon)&&S.days[k].result&&S.days[k].result.done);
@@ -2689,10 +2716,22 @@ async function pushTest(){
 }
 // Probe ohne Server: das Handy zeigt selbst eine Meldung (so sieht sie aus)
 async function pushProbe(){const reg=await navigator.serviceWorker.ready;(reg.active||navigator.serviceWorker.controller).postMessage({t:"probe",d:{title:"me2room · Tisch",body:"Probe: 005 Mira hat zugesagt 👍",tag:"probe"}})}
+const pushSchalter=an=>`<button type="button" class="chip ar-eye pu-sw" data-act="pushSw" aria-pressed="${an}" ${PUSH.busy||PUSH.st==="home"||PUSH.st==="nein"?"disabled":""}><b class="ar-sw${an?" y":""}"><i></i></b>${an?"AN":"AUS"}</button>`;
+// Spieler (seit Befehl 28): Meldungen aufs Handy einschalten – sie bekommen nur, was an sie persönlich geht (Erinnerung vom Vorstand)
+function ichPush(){
+  if(!ME||ME.admin)return "";
+  if(PUSH.st==null){pushStand().then(render);return ""}
+  const an=PUSH.st==="an";
+  const hinweis=PUSH.st==="home"?`Auf dem iPhone geht das nur, wenn me2room auf dem Home-Bildschirm liegt: oben auf „Hinzufügen“ tippen, me2room über das neue Symbol öffnen und hier einschalten.`
+    :PUSH.st==="gesperrt"?`Die Mitteilungen für me2room sind am Handy gesperrt. Bitte in den Einstellungen des Handys für me2room erlauben, danach hier einschalten.`
+    :PUSH.st==="nein"?`Dieses Gerät oder dieser Browser kann keine Meldungen empfangen.`
+    :an?`Du bekommst eine Meldung, wenn der Vorstand dich an einen Abend erinnert oder dir persönlich schreibt.`
+    :`Einschalten, dann fragt das Handy einmal, ob me2room Mitteilungen zeigen darf – dort „Erlauben“ tippen.`;
+  return `<section class="panel ich-push"><div class="pu-k"><span>🔔 Erinnerungen aufs Handy</span>${pushSchalter(an)}</div>${PUSH.msg?`<p class="pu-m">${escH(PUSH.msg)}</p>`:""}<p class="hc-hint">${hinweis}</p></section>`}
 function admPush(){
   if(PUSH.st==null){pushStand().then(render);return ""}
   const pr=pushPrefs(), an=PUSH.st==="an";
-  const sw=`<button type="button" class="chip ar-eye pu-sw" data-act="pushSw" aria-pressed="${an}" ${PUSH.busy||PUSH.st==="home"||PUSH.st==="nein"?"disabled":""}><b class="ar-sw${an?" y":""}"><i></i></b>${an?"AN":"AUS"}</button>`;
+  const sw=pushSchalter(an);
   const box=(k,l)=>`<button type="button" class="pu-o" data-act="pushPref" data-k="${k}" role="checkbox" aria-checked="${pr[k]!==false}"><i>${pr[k]!==false?"✓":""}</i><span>${l}</span></button>`;
   const hinweis=PUSH.st==="home"?`<p class="hc-hint">Auf dem iPhone geht das nur, wenn me2room auf dem Home-Bildschirm liegt:<br>1. Unten in Safari auf <b>Teilen</b> (Viereck mit Pfeil) tippen.<br>2. <b>„Zum Home-Bildschirm“</b> wählen und <b>Hinzufügen</b>.<br>3. me2room über das neue Symbol öffnen, hier wieder herkommen und einschalten.</p>`
     :PUSH.st==="gesperrt"?`<p class="hc-hint">Die Mitteilungen für me2room sind am Handy gesperrt. Auf dem iPhone: <b>Einstellungen → Mitteilungen → me2room → Mitteilungen erlauben</b>. Danach hier einschalten.</p>`
@@ -3340,6 +3379,12 @@ document.addEventListener("click",e=>{
     const L=Array.isArray(S.closed.fav)?S.closed.fav:(S.closed.fav=[]), i=L.indexOf(m); if(i<0)L.push(m);else L.splice(i,1);
     if(!L.length){delete S.closed.fav;FAV_NUR=false}
     toast(i<0?`★ ${nm(m)} ist jetzt Favorit`:`${nm(m)} ist kein Favorit mehr`); render(); return}
+  if(t.dataset.act==="admAufF"){AUF_F=t.dataset.f||"alle";render();return}
+  if(t.dataset.act==="admErin"){const m=+t.dataset.m,K=t.dataset.k;if(MEM[m]==null)return;if(!sure(t,`${nm(m)} an die Einladung erinnern?\nEr bekommt: „${erinTxt(K)}“`,"Ja, erinnern"))return;
+    const p=!!(AUF[K]&&AUF[K].push&&AUF[K].push.includes(m+1));if(erinnern(K,[m]))toast(p?`${nm(m)} bekommt die Erinnerung aufs Handy`:`${nm(m)} sieht die Erinnerung, sobald er die App öffnet`);return}
+  if(t.dataset.act==="admErinAlle"){const K=t.dataset.k,L=aufGruppen(K).auf.map(e=>e.m);if(!L.length)return;if(!sure(t,`${L.length===1?nm(L[0]):"Diese "+L.length+" Spieler"} an die Einladung erinnern?\nText: „${erinTxt(K)}“`,"Ja, erinnern"))return;
+    const n=erinnern(K,L);if(n)toast(n===1?"Erinnerung ist raus":`${n} Erinnerungen sind raus`);return}
+  if(t.dataset.act==="admErinTxt"){const x=erinWa(t.dataset.k);try{navigator.clipboard.writeText(x).then(()=>toast("Text ist kopiert – in WhatsApp einfügen"),()=>toast("Kopieren ging nicht"))}catch(e){toast("Kopieren ging nicht")}return}
   if(t.dataset.act==="admFavNur"){if(!FAV_NUR&&!(S.closed.fav||[]).length){toast("Noch keine Favoriten – tippe bei einem Spieler auf den Stern ☆");return}FAV_NUR=!FAV_NUR;render();return}
   if(t.dataset.act==="admJaSitz"){   // Vorstand: wer per Link zugesagt hat, bekommt den ersten freien Platz
     if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), B=S.days[K], m=+t.dataset.m; if(!B||MEM[m]==null) return;
@@ -3543,7 +3588,7 @@ document.addEventListener("click",e=>{
     if(t.dataset.kind==="seat"&&dd.result){toast("Das Turnier läuft – Plätze sind gesperrt");return}
     PICK={kind:t.dataset.kind==="seat"?"seat":"dealer",k:kk,s:+t.dataset.s||0,rp:t.dataset.rp==="1"};pickShow();return}
   if(a==="tAdmIch"){if(!(ME&&ME.admin))return;askHide();const el=document.querySelector(`svg [data-seat="${+t.dataset.s}"],svg [data-seatx="${+t.dataset.s}"]`);if(el){TA_SKIP=true;try{el.dispatchEvent(new MouseEvent("click",{bubbles:true}))}finally{TA_SKIP=false}}return}
-  if(a==="pushSw"){if(!(ME&&ME.admin)||PUSH.busy)return;if(PUSH.st==="an")pushAus();else pushAn();return}
+  if(a==="pushSw"){if(!ME||PUSH.busy)return;if(PUSH.st==="an")pushAus();else pushAn();return}
   if(a==="pushTest"){if(PUSH.st==="an"&&!PUSH.busy)pushTest();return}
   if(a&&a.startsWith("es")&&ME){esAktion(a,t);return}   // Essen
   if(a&&a.startsWith("ek")&&ME&&ME.admin){ekAktion(a,t);return}   // Raum „Einkauf“
@@ -4116,6 +4161,7 @@ function antwortSenden(a,ja){
 function antwortFrage(wert){   // neuer, kurzer Link: erst fragen, dann eintragen
   const a=kurzEin(wert); if(!a){antwortZeig("Link unvollständig","Bitte tippe den Link in der Nachricht noch einmal an.","Schließen");return}
   const o=antwortFenster(); o._a=a;
+  try{rpc("m2r_link_gesehen",{p_nr:a.nr,p_tag:a.tag,p_code:a.code}).catch(()=>{})}catch(e){}   // Befehl 28: der Vorstand sieht „geöffnet“ – ändert nichts für den Spieler
   o.innerHTML=`<div class="evf-box" role="dialog" aria-modal="true" aria-label="Einladung: Bist du dabei?"><div class="evf-k">Einladung · Nr. ${String(a.nr).padStart(3,"0")}</div><div class="evf-w"><b>${dateLabel(a.tag)}</b></div><h2 class="evf-t antw-t">Bist du dabei?</h2><div class="antw-chips">${[["ja","Bin dabei"],["evtl","evtl."],["nein","Nächstes Mal"]].map(([w,t])=>`<button type="button" class="antw-chip c-${w}" data-antw="${w}"><span>${antwChip(w)}</span>${t}</button>`).join("")}</div></div>`}
 // Poker-Chip als Knopf (wie im Einladungs-GIF): grün mit Haken, blau mit Stern, rot mit X
 function antwChip(w){const [f,d,z]=({ja:["#28C85A","#1e9443",'<path d="M35 52l10.5 10.5L66 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'],evtl:["#1E78FF","#1659bd",'<path d="M50 31l5.6 12.3 13.4 1.4-10 9 2.8 13.2L50 60.1l-11.800 6.800 2.800-13.200-10-9 13.400-1.400z" fill="#fff"/>'],nein:["#E2283A","#a71e2b",'<path d="M38 38l24 24M62 38L38 62" stroke="#fff" stroke-width="8" stroke-linecap="round"/>']})[w];
@@ -4167,7 +4213,7 @@ async function installApp(){
   document.head.append(st);
   if(/[?&]app=1/.test(location.search)&&!isStandalone()) setTimeout(installApp,1500);
 })();
-const _viewProfil=viewProfil; viewProfil=function(){return installCard()+_viewProfil()};
+const _viewProfil=viewProfil; viewProfil=function(){return installCard()+_viewProfil()+ichPush()};
 /* ---------- Heads-Up gegen den Computer: gleiche Regeln wie auf dem Server, 8 Level ---------- */
 const HUBOT=(function(){
   const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
