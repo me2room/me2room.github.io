@@ -381,6 +381,27 @@ details.setup .hc-body{padding:0 0 14px}
 .rk-name{display:grid;min-width:0}
 .rk-name b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rk-name small{font-size:12px;color:var(--muted)}
+/* 24.12.: drei kleine Bewegungen, Art „Poker-Chip“ – Haken zeichnet sich beim Zusagen, Punkte rollen, Absagen durch Gedrückthalten */
+#chipok{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none}
+#chipok i{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:#28C85A;box-shadow:inset 0 0 0 9px #1e9443,inset 0 0 0 13px rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.55);animation:chipPop 1.25s ease-out both}
+#chipok i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(40,200,90,.5);animation:chipRing .8s .15s ease-out both}
+#chipok path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:chipHak .42s .28s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes chipPop{0%{transform:scale(.3);opacity:0}16%{transform:scale(1.12);opacity:1}26%{transform:scale(1)}80%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+@keyframes chipRing{to{box-shadow:0 0 0 34px rgba(40,200,90,0)}}
+@keyframes chipHak{to{stroke-dashoffset:0}}
+.odo{display:inline-flex;vertical-align:bottom;font-style:normal}
+.odo>i{display:block;height:1.1em;overflow:hidden;font-style:normal}
+.odo>i>i{display:block;font-style:normal;transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.odo u{display:block;height:1.1em;line-height:1.1em;text-decoration:none;text-align:center}
+.hold{position:relative;flex:none;width:76px;height:76px;margin:0 auto;border:0;border-radius:50%;background:#2A1216;color:#fff;font:700 13px Figtree,sans-serif;display:grid;place-items:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hold circle{fill:none;stroke:#5A1D26;stroke-width:3}
+.hold .hold-p{stroke:var(--led);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .25s ease-out}
+.hold.zieht .hold-p{stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.hold.zieht{background:#3A141B}
+.hold-t{margin:8px 0 0;text-align:center;font-size:13px;color:var(--ink-dim,#9A968E)}
+.ask-btns.ask-h{align-items:center}
+@media (prefers-reduced-motion:reduce){#chipok i,#chipok i::after{animation:none}#chipok path{animation:none;stroke-dashoffset:0}.odo>i>i{transition:none}}
 .rk-pts{font:700 20px/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums}
 .rk-1 .rk-pts{color:#FFC062;text-shadow:0 0 8px rgba(255,170,60,.7)}
 .rk-2 .rk-pts,.rk-3 .rk-pts{color:#F2D7A6}
@@ -1512,7 +1533,22 @@ function toastUndo(x){const t=document.getElementById("toast");t.innerHTML=`${es
 function askShow(html){let o=document.getElementById("ask");if(!o){o=document.createElement("div");o.id="ask";o.className="ask";document.body.appendChild(o)}o.innerHTML=`<div class="ask-box">${html}</div>`;o.classList.add("show");const i=o.querySelector("input");if(i)setTimeout(()=>{i.focus();if(i.select)i.select()},60)}
 function askHide(){const o=document.getElementById("ask");if(o){o.classList.remove("show");o.innerHTML=""}}
 function askGo(){const a=ASK;if(!a)return;const i=document.querySelector("#ask input");a.go=true;a.val=i?i.value:"";askHide();const b=document.createElement("button");b.hidden=true;Object.keys(a.ds).forEach(k=>b.dataset[k]=a.ds[k]);document.body.appendChild(b);try{b.click()}finally{b.remove();ASK=null}}
-function sure(t,msg,ok){if(ASK&&ASK.go)return true;ASK={ds:Object.assign({},t.dataset)};askShow(`<p>${escH(msg).replace(/\n/g,"<br>")}</p><div class="ask-btns"><button type="button" class="btn btn-line" data-ask="no">Nein, zurück</button><button type="button" class="btn btn-stop" data-ask="yes">${escH(ok||"Ja")}</button></div>`);return false}
+/* Drei kleine Bewegungen (24.12.) – selbst geschrieben, keine fremde Bibliothek. Wer „Bewegungen reduzieren“ eingestellt hat, bekommt alles ohne Bewegung. */
+const RUHIG=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+function chipOk(){let c=document.getElementById("chipok");if(c)c.remove();c=document.createElement("div");c.id="chipok";c.setAttribute("aria-hidden","true");c.innerHTML='<i><svg width="68" height="68" viewBox="0 0 24 24"><path d="M5 13l5 5L20 7" pathLength="1"/></svg></i>';document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}
+let ODO_AN=false, ODO_KEY="";
+const odo=n=>{const z=String(n);if(!/^\d+$/.test(z))return escH(z);return `<i class="odo" role="text" aria-label="${z}">${[...z].map((d,i)=>`<i aria-hidden="true"><i data-d="${d}" style="${ODO_AN?`transition-delay:${i*90}ms`:`transition:none;transform:translateY(-${d*1.1}em)`}">${"0123456789".split("").map(x=>`<u>${x}</u>`).join("")}</i></i>`).join("")}</i>`};
+function odoLauf(){if(!ODO_AN)return;ODO_AN=false;void document.body.offsetWidth;document.querySelectorAll(".odo [data-d]").forEach(s=>{s.style.transform=`translateY(-${s.dataset.d*1.1}em)`})}   // ohne Warten auf das nächste Bild: die richtige Zahl steht auch dann, wenn die Seite im Hintergrund ist
+let HOLD_OK=false;
+const HOLD_RING='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27.5"/><circle class="hold-p" cx="30" cy="30" r="27.5" pathLength="1"/></svg>';
+const holdBtn=(attr,lbl)=>RUHIG()?`<button type="button" class="btn btn-stop" ${attr}>${lbl}</button>`:`<button type="button" class="hold" ${attr} aria-label="${lbl} – gedrückt halten">${HOLD_RING}<span>halten</span></button>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".hold");if(!b||HOLD_OK||e.detail===0)return;e.stopImmediatePropagation();e.preventDefault()},true);   // kurzes Tippen zählt nicht – Tastatur und Vorlese-Hilfen (detail 0) gehen direkt
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".hold");if(!b||b._h)return;   // 0,9 Sekunden halten; der Ring läuft per CSS, fertig meldet eine Uhr – loslassen bricht ab
+  const aus=()=>{clearTimeout(b._h);b._h=0;b.classList.remove("zieht");["pointerup","pointerleave","pointercancel"].forEach(x=>b.removeEventListener(x,aus))};
+  ["pointerup","pointerleave","pointercancel"].forEach(x=>b.addEventListener(x,aus));b.classList.add("zieht");
+  b._h=setTimeout(()=>{aus();if(!b.isConnected)return;if(navigator.vibrate)navigator.vibrate(30);HOLD_OK=true;try{b.click()}finally{HOLD_OK=false}},900)});
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(".hold"))e.preventDefault()});
+function sure(t,msg,ok,halten){if(ASK&&ASK.go)return true;ASK={ds:Object.assign({},t.dataset)};askShow(`<p>${escH(msg).replace(/\n/g,"<br>")}</p><div class="ask-btns"><button type="button" class="btn btn-line" data-ask="no">Nein, zurück</button>${halten?holdBtn('data-ask="yes"',escH(ok||"Ja")):`<button type="button" class="btn btn-stop" data-ask="yes">${escH(ok||"Ja")}</button>`}</div>${halten&&!RUHIG()?`<p class="hold-t">Zum Absagen den roten Knopf gedrückt halten</p>`:""}`);if(halten&&!RUHIG()){const q=document.querySelector("#ask .ask-btns");if(q)q.classList.add("ask-h")}return false}
 function askVal(t,msg,init,attrs,ok){if(ASK&&ASK.go)return ASK.val;ASK={ds:Object.assign({},t.dataset)};askShow(`<p>${escH(msg)}</p><input class="search" value="${escH(init||"")}" ${attrs||""}><div class="ask-btns"><button type="button" class="btn btn-line" data-ask="no">Abbrechen</button><button type="button" class="btn btn-brass" data-ask="yes">${escH(ok||"Speichern")}</button></div>`);return null}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ask]");if(!b){if(e.target.id==="ask"){ASK=null;askHide()}return}e.stopPropagation();e.preventDefault();if(b.dataset.ask==="yes")askGo();else{ASK=null;askHide()}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.closest&&e.target.closest("#ask")){e.preventDefault();askGo()}});
@@ -1751,7 +1787,7 @@ function cancelSheet(d,k,mine){
   if(!CX_OPEN||!mine||mine.r==="wait") return "";
   const host=mine.r==="host"&&mine.h.guests.length;
   return `<div class="cx-sheet"><b>${host?"Für wen möchtest du absagen?":"Wirklich absagen?"}</b>
-  ${host?`<button class="btn cx-guest" data-act="cxGuest">+1</button><button class="btn cx-me" data-act="cxSelf">ICH</button><button class="btn btn-stop" data-act="cxBoth">ICH +1</button>`:`<button class="btn btn-stop" data-act="cxSelf">Ja, absagen</button>`}
+  ${host?`<button class="btn cx-guest" data-act="cxGuest">+1</button><button class="btn cx-me" data-act="cxSelf">ICH</button><button class="btn btn-stop" data-act="cxBoth">ICH +1</button>`:holdBtn('data-act="cxSelf"',"Ja, absagen")+(RUHIG()?"":`<p class="hold-t" style="margin:0">Zum Absagen gedrückt halten</p>`)}
   <button class="btn btn-line" data-act="cxNo">Nein, zurück</button></div>`;
 }
 let GNUM_OPEN=false, GNUM_VAL="";
@@ -1959,7 +1995,7 @@ const PRZ_IDEAS=DEF_PRIZES.map(x=>"z. B. "+x);
 function scoreCard(){
   const m=S.me, list=rankList(), pos=list.indexOf(m), pts=MP(curMon)[m]||0;
   return `<section class="pcard" aria-label="Deine Punkte: ${pts}, ${pos>=0?"Platz "+(pos+1):"noch kein Platz"} in der Rangliste">
-  <div class="pc-left"><span class="pc-mon">${quarter}</span><div class="pc-pts"><b>${pts}</b><span>Punkte</span></div></div>
+  <div class="pc-left"><span class="pc-mon">${quarter}</span><div class="pc-pts"><b>${odo(pts)}</b><span>Punkte</span></div></div>
   <div class="pc-chip"><div class="pc-coin"><b>${pos>=0?pos+1:"–"}</b></div><span>Platz</span></div></section>`;
 }
 function viewRang(){
@@ -1967,7 +2003,7 @@ function viewRang(){
   const prevMon=(()=>{const d=new Date(today.getFullYear(),today.getMonth()-1,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`})();
   const shortM=m=>MON[+m.slice(5,7)-1];
   const pr=prizesOf(mon).s, past=mon<curMon, medal=["🥇","🥈","🥉"], myPos=list.indexOf(S.me);
-  const row=(m,i)=>`<div class="rk${i<3?" rk-top rk-"+(i+1):""}${m===S.me?" rk-me":""}"><span class="rk-pos">${i<3?medal[i]:i+1}</span><span class="rk-name"><b>${escH(nm(m))}</b>${pr[i]?`<small class="rk-prz">${przSVG(pr[i],"rk-ico")}${escH(pr[i])}</small>`:nm(m)===String(m+1).padStart(3,"0")?"":`<small>${no(m)}</small>`}</span><span class="rk-pts">${P[m]}</span></div>`;
+  const row=(m,i)=>`<div class="rk${i<3?" rk-top rk-"+(i+1):""}${m===S.me?" rk-me":""}"><span class="rk-pos">${i<3?medal[i]:i+1}</span><span class="rk-name"><b>${escH(nm(m))}</b>${pr[i]?`<small class="rk-prz">${przSVG(pr[i],"rk-ico")}${escH(pr[i])}</small>`:nm(m)===String(m+1).padStart(3,"0")?"":`<small>${no(m)}</small>`}</span><span class="rk-pts">${odo(P[m])}</span></div>`;
   let h=scoreCard()+`<section class="panel rkpanel"><div class="rk-head"><h2>Rangliste</h2><div class="seg rk-seg">${[curMon,prevMon].map(x=>`<button type="button" data-rmon="${x}" aria-pressed="${mon===x}">${shortM(x)}</button>`).join("")}</div></div>`;
   if(myPos>=0) h+=`<div class="rk-mine">Du bist auf <b>Platz ${myPos+1}</b> mit <b>${P[S.me]} Punkten</b></div>`;
   h+=list.length?list.slice(0,10).map(row).join(""):`<p class="empty" style="margin:12px 0 0">Noch keine Punkte im ${monLabel(mon)}.</p>`;
@@ -3146,8 +3182,9 @@ function render(){
   if(rdChef()&&WELT!=="play"){document.body.classList.remove("gast");document.body.classList.add("adm-raum");document.getElementById("admtab").hidden=false;document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab==="room")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});v.innerHTML=WELT==="3d"?view3D():viewWahl();save();return}   // Konto 001: erst fragen, dann 3D Room oder Play Room
   document.body.classList.toggle("gast",istGast(S.me)); if(istGast(S.me)&&S.tab==="rang") S.tab="kalender";
   document.body.classList.toggle("adm-raum",S.tab==="verwaltung"&&!!ME.admin&&!!ADM_RAUM);   // eigener Raum über den ganzen Bildschirm
+  { const ok=S.tab==="rang"?"rang|"+rankMon:""; ODO_AN=!!ok&&ok!==ODO_KEY&&!RUHIG(); ODO_KEY=ok; }   // Punkte rollen nur beim Öffnen der Rangliste oder beim Monatswechsel
   v.innerHTML=actBar()+ovSheet()+({kalender:viewKalender,rang:viewRang,profil:viewProfil,poker:viewPoker,regeln:viewRegeln,verwaltung:viewVerwaltung}[S.tab]||viewKalender)();
-  m2vMount(); requestAnimationFrame(tischFit);
+  m2vMount(); requestAnimationFrame(tischFit); odoLauf();
   document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.tab===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   document.getElementById("admtab").hidden=!ME.admin; document.getElementById("admtab2").hidden=true;
   { const nr=String(S.me+1).padStart(3,"0"), n=nm(S.me);
@@ -3605,11 +3642,11 @@ document.addEventListener("click",e=>{
     if(first&&d.interest.length) log(`${d.interest.length} Vorgemerkte automatisch benachrichtigt: Am ${dateLabel(k)} läuft ein Turnier`);
     d.interest=d.interest.filter(x=>x!==S.me);
     log(`${nm(S.me)} ist Gastgeber am ${dateLabel(k)}`);
-    promote(k); openForm=null; toast("Plätze reserviert"); render(); return;
+    promote(k); openForm=null; toast("Plätze reserviert");chipOk(); render(); return;
   }
   if(a==="guest"){
     const h=d.hosts.find(x=>x.m===+t.dataset.host); if(!h||h.guests.length>=GUESTS_PER_HOST) return;
-    h.guests.push(S.me); log(`${nm(S.me)} nimmt den Gastplatz von ${nm(h.m)}`); openForm=null; toast("Du sitzt am Tisch"); render(); return;
+    h.guests.push(S.me); log(`${nm(S.me)} nimmt den Gastplatz von ${nm(h.m)}`); openForm=null; toast("Du sitzt am Tisch");chipOk(); render(); return;
   }
   if(a==="wait"){d.wait.push(S.me);log(`${nm(S.me)} kommt in den Wartebereich`);toast(`Du stehst auf Platz ${d.wait.length} der Warteliste`);render();return}
   if(a==="interest"){const B0=S.days[bk(k)],o0=t2Of(B0);   // gibt es den evtl.-Tisch, setzt „evtl.“ dort auf den ersten freien Platz
@@ -3618,7 +3655,7 @@ document.addEventListener("click",e=>{
   if(a==="interest"){const i=d.interest.indexOf(S.me);i<0?d.interest.push(S.me):d.interest.splice(i,1);toast(i<0?"Vorgemerkt – keine feste Zusage":"Vormerkung entfernt");render();return}
   if(a==="leave"){
     const r=roleOf(d,S.me); if(!r) return;
-    if(r.r!=="wait"&&!sure(t,r.r==="wait"?`Von der Warteliste am ${dateLabel(k)} austragen?`:`Wirklich für ${dateLabel(k)} absagen?${r.r==="host"?" Dein +1 kommt dann ganz oben auf die Warteliste.":""}`,"Ja, absagen")) return; keepUndo();
+    if(r.r!=="wait"&&!sure(t,r.r==="wait"?`Von der Warteliste am ${dateLabel(k)} austragen?`:`Wirklich für ${dateLabel(k)} absagen?${r.r==="host"?" Dein +1 kommt dann ganz oben auf die Warteliste.":""}`,"Ja, absagen",true)) return; keepUndo();
     if(r.r==="host"){d.hosts=d.hosts.filter(x=>x!==r.h);d.wait.unshift(...r.h.guests.filter(x=>!isNewG(x)));log(`${nm(S.me)} hat den Gastgeber-Platz abgegeben`)}
     else if(r.r==="guest"){r.h.guests=r.h.guests.filter(x=>x!==S.me);log(`${nm(S.me)} hat abgesagt`)}
     else if(r.r==="player"){d.players=solo(d).filter(x=>x!==r.p);log(`${nm(S.me)} hat Platz ${r.p.seat+1} freigegeben`)}
@@ -3884,7 +3921,7 @@ document.addEventListener("click",e=>{
     if(first&&d.interest.length) log(`${d.interest.length} Vorgemerkte automatisch benachrichtigt: Am ${dateLabel(k)} läuft ein Turnier`);
     d.interest=d.interest.filter(x=>x!==S.me);
     log(`${no(S.me)} ${nm(S.me)} sitzt als Gast auf Platz ${i+1}`);
-    openForm=null;pick={mine:null,guest:null};toast(`Platz ${i+1} reserviert`);render();return;
+    openForm=null;pick={mine:null,guest:null};toast(`Platz ${i+1} reserviert`);chipOk();render();return;
   }
   if(a==="unstartT"){if(!(ME&&ME.admin)||!d.result||d.result.done||d.result.out.length)return;d.result=null;log(`Turnier-Start am ${dateLabel(k)} zurückgenommen`);toast("Start zurückgenommen – Anmelden geht wieder");render();return}
   if(a==="startT"){if(!sure(t,`Turnier am ${dateLabel(k)} jetzt starten?
@@ -4249,7 +4286,7 @@ function antwortSenden(a,ja){
     if(!r||!r.ok){antwortZeig(r&&r.sitzt?"Du hast schon einen Platz":"Das hat nicht geklappt",escH((r&&r.msg)||"Bitte versuch es später noch einmal."),"Zur App");return}
     const wann=`${dateLabel(r.tag||a.tag)}${r.start?`, ${escH(r.start)} Uhr`:""}`, du=r.name?escH(r.name)+", d":"D", anders=" Doch anders? Tippe den Link in der Nachricht einfach noch einmal an.";
     if(r.evtl) antwortZeig("Du bist vorgemerkt ⭐",`${du}ein „evtl.“ für ${wann} ist angekommen – das ist noch keine feste Zusage. <b class="antw-gruen">Sobald du es weißt</b>, tipp einfach nochmal den Link und stimme erneut ab.`,"Zur App");
-    else if(r.ja) antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App");
+    else if(r.ja){chipOk();antwortZeig("Du bist dabei 👍",r.sitzt?`${du}u hast für ${wann} schon einen Platz. Bis dann!`:`${du}eine Zusage für ${wann} ist angekommen. Deinen Platz suchst du dir in der App aus – oder der Vorstand setzt dich.${anders}`,"Zur App")}
     else antwortZeig("Bis zum nächsten Mal 👋",`${du}eine Absage für ${wann} ist angekommen. <b class="antw-gruen">Solltest du Zeit finden</b>, tipp einfach nochmal den Link und stimme erneut ab.`,"Zur App");
     if(TOKEN&&ME) pull(true);
   }).catch(()=>antwortZeig("Keine Verbindung","Bitte tippe den Link gleich noch einmal an.","Schließen"));
