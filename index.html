@@ -2429,7 +2429,7 @@ function neinClean(){Object.keys(S.days).forEach(K=>{const B=S.days[K];if(!B)ret
   if(n.length!==B.nein.length){if(n.length)B.nein=n;else delete B.nein}})}
 /* Einladung teilen: Die App verschickt nichts selbst. „Video senden“ öffnet das Teilen des Handys mit dem Einladungs-Video und dem
    kurzen Text – der Vorstand wählt dort WhatsApp und den Spieler. Danach wird der Spieler als „eingeladen“ abgehakt. */
-const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_VID="vid/einladung.mp4?v=3012", EINL_LINK="https://me2room.github.io";
+const EINL_TXT="Hi, bitte kurz 👍 / 👎.", EINL_ZUSATZ="Gerne auch Kaffee trinken 👍", EINL_VID="vid/einladung.mp4?v=3012", EINL_LINK="https://me2room.github.io";
 // Text der Einladung für einen Spieler: kurzer Gruß, seine Nummer und der Link zur App
 let EINL_SITZT=false;   // true: das Video geht an jemanden, der schon am Tisch sitzt – dann steht nur „Online-Reservierung 👍“ dabei
 // merkt am Abend, wem am Tisch das Video schon geschickt wurde (Feld „vid“) – bleibt, bis der Vorstand es von Hand wegnimmt
@@ -2445,7 +2445,7 @@ const kurzAus=(nr,K,code)=>{const [y,mo,d]=K.split("-").map(Number);return nr.to
 const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w||"");if(!mm)return null;const nr=parseInt(mm[1],36), c=parseInt(mm[3],36);
   if(!(nr>=1&&nr<=GEBER_MAX)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
-  return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};   // nur noch Nummer und Link, z. B. „005: https://…“
+  return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)+"\n"+EINL_ZUSATZ};   // Nummer und Link, z. B. „005: https://…“, darunter die Zusatz-Zeile
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
 const EINL_GIF="vid/einladung.gif?v=3012", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
 let EINL_ART="video"; try{const a=localStorage.getItem("me2room-einl-art");if(a==="gif"||a==="link")EINL_ART=a}catch(e){}
@@ -2896,6 +2896,7 @@ function ekAktion(a,t){
    Buchungen, Pakete, Raum in 3D. Die App sendet nie selbst und nennt keine Preise. Speicher: Befehl 29 (m2r_miete), bis dahin nur dieses Gerät. */
 let MV={d:null,busy:false,server:null,timer:null,auf:null,neu:false};
 const MV_PAKETE=[["Nur Raum","4 Std."],["Spieleabend","5 Std."],["Geburtstag","6 Std."],["Poker-Abend mit Kartengeber","4 Std., ohne Spiel um Geld"],["Firmen-Abend","4–5 Std."]];
+const MV_FEIER=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // Gäste-Portal (feier/): Knopf nur am eigenen PC, bis der Speicher-Befehl dafür läuft
 const mvGut=d=>d&&d.v===1&&Array.isArray(d.anfragen);
 function mvLaden(){
   if(MV.d||MV.busy)return;
@@ -2932,7 +2933,7 @@ function mvZeile(x){
   const l=mvLage(x), auf=MV.auf===x.id, p=MV_PAKETE[x.paket]||MV_PAKETE[0], fertig=x.status!=="offen";
   return `<div class="mv-r"><button type="button" class="mv-k" data-act="mvAuf" data-id="${x.id}"><b>${escH(p[0])} · ${mvTagTxt(x.datum)}${x.pers?` · ${x.pers} Pers.`:""}</b><small>${x.name?escH(x.name)+" · ":""}${fertig?x.status:`<i class="mv-${l.k}">${l.t}</i>`}</small></button>
   ${auf?`<div class="mv-a">${x.text?`<p class="mv-t">„${escH(x.text)}“</p>`:""}${fertig?"":`<p class="tf-l" style="margin:6px 0 2px">Antwort-Entwurf (ohne Preis)</p><p class="mv-t" id="mv-e">${escH(mvAntwort(x))}</p><button class="adm-sm" data-act="mvKopie" data-id="${x.id}">Antwort kopieren</button>`}
-  <div class="mv-b">${x.status!=="gebucht"&&l.k==="frei"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="gebucht">Gebucht</button>`:""}${x.status!=="abgelehnt"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="abgelehnt">Abgelehnt</button>`:""}${fertig?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="offen">Wieder offen</button>`:""}</div></div>`:""}</div>`;
+  <div class="mv-b">${x.status!=="gebucht"&&l.k==="frei"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="gebucht">Gebucht</button>`:""}${x.status!=="abgelehnt"?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="abgelehnt">Abgelehnt</button>`:""}${fertig?`<button class="adm-sm" data-act="mvStat" data-id="${x.id}" data-s="offen">Wieder offen</button>`:""}${x.status==="gebucht"&&MV_FEIER?`<a class="adm-sm" href="feier/index.html#neu=${x.id}">Feier freischalten</a>`:""}</div></div>`:""}</div>`;
 }
 function admMiete(){
   mvLaden();
