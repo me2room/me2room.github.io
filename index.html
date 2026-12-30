@@ -448,7 +448,7 @@ details.setup .hc-body{padding:0 0 14px}
 .cdbar .hd-cd{flex:1;justify-content:flex-start}
 .off-oben{display:flex;justify-content:flex-end;margin:0 2px 8px}.off-oben .offbtn{padding:7px 14px;font-size:13px}.offbtn{padding:4px 10px;border-radius:999px;border:1.5px solid #FF2D4A;background:transparent;color:#FF5A6E;box-shadow:0 0 8px rgba(255,45,74,.45);font:700 12px Figtree,sans-serif;cursor:pointer}
 .onbtn{padding:8px 18px;border-radius:999px;border:1.5px solid var(--host);background:rgba(59,234,98,0.18);color:var(--host);font:800 14px Figtree,sans-serif;cursor:pointer;box-shadow:0 0 12px -4px var(--host)}
-.offlist{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#c9ccd2}.offlist b{font-weight:800;letter-spacing:.3px}.offlist.ol-vl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.offlist.ol-vl b{color:#5AA2FF}.offlist.ol-wl{margin:6px 0 0;padding:5px 9px;border-radius:9px;border:1px solid rgba(255,170,46,.55);background:rgba(255,170,46,.08);color:#F3E3C3}.offlist.ol-wl b{color:#FFAA2E}.offlist.ol-wl span{white-space:nowrap}
+.offlist{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#c9ccd2}.offlist b{font-weight:800;letter-spacing:.3px}.offlist.ol-vl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.offlist.ol-vl b{color:#5AA2FF}.offlist.ol-tip{cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:28px}.offlist.ol-tip:focus-visible{outline:2px solid #5AA2FF;outline-offset:2px;border-radius:6px}.ol-pf{font-style:normal;color:#5AA2FF;font-size:11px}.offlist.ol-wl{margin:6px 0 0;padding:5px 9px;border-radius:9px;border:1px solid rgba(255,170,46,.55);background:rgba(255,170,46,.08);color:#F3E3C3}.offlist.ol-wl b{color:#FFAA2E}.offlist.ol-wl span{white-space:nowrap}
 .wer{margin:6px 0 0;border-radius:9px;border:1px solid rgba(217,169,84,.45);background:rgba(255,255,255,.04);font-size:12.5px;color:#d9dbe0}
 .wer summary{padding:6px 9px;font-weight:800;color:var(--brass);cursor:pointer}.wer summary span{font-weight:600;color:#aeb2ba;margin-left:4px;font-size:11.5px}
 .wer-z{margin:0;padding:5px 9px 6px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;line-height:1.3}
@@ -661,7 +661,7 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .pl-bt{grid-column:1/-1;display:flex;gap:5px;margin:0 0 2px 8px}
 .pl-bt .btn{flex:1 1 auto;min-width:0;padding:7px 3px;font-size:11.5px}
 .ad-seat .btn.pl-zz{flex:0 0 auto;padding:5px 7px;font-size:13px;line-height:1.1}
-.pl-bt .pl-einl.on{border-color:#FFAA2E;color:#FFE1AE;background:rgba(255,170,46,.16)}
+.pl-bt .pl-einl.on{border-color:#FFAA2E;color:#FFE1AE;background:rgba(255,170,46,.16)}@media(max-width:560px){.ad-seat.pl-r.r-ei{flex-wrap:wrap}.pl-r.r-ei>.pl-bt{flex:1 0 100%;justify-content:flex-end;margin:2px 0 0}}.pl-bt .pl-erin{border-color:#5AA2FF;color:#CFE3FF}.pl-bt .pl-erin.on{background:rgba(90,162,255,.16)}
 .ar-zz{font-size:12px}
 .sl-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .sl-w .btn{margin:0;padding:10px 4px;display:grid;gap:2px;font-size:15px}
@@ -1212,22 +1212,12 @@ nav.tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;ba
 nav.tabs button{padding-top:10px;color:#E9E2D6;text-shadow:0 1px 3px #000,0 0 8px #000;background:radial-gradient(ellipse 62% 105% at 50% 0,rgba(255,60,90,.8),rgba(255,45,74,.3) 45%,transparent 80%)}
 nav.tabs button[aria-current="page"]{background:radial-gradient(ellipse 70% 115% at 50% 0,rgba(255,120,140,1),rgba(255,45,74,.5) 45%,transparent 85%)}
 .app{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px)*.5)}
-/* Weihnachten (Dez. 2026): Schnee im Kopf über der roten Linie, Lichterkette an der Leiste unten. Zum Abschalten diesen Block löschen. */
-.hd .hd-row::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:calc(-12px - env(safe-area-inset-top,0px));bottom:-7px;pointer-events:none;opacity:.9;
-  background-image:radial-gradient(circle at 12px 10px,#fff 2px,transparent 3px),radial-gradient(circle at 40px 34px,#fff 1.5px,transparent 2.4px),radial-gradient(circle at 26px 50px,rgba(255,255,255,.9) 2.6px,transparent 3.6px),radial-gradient(circle at 60px 18px,rgba(255,255,255,.8) 1.3px,transparent 2.1px),radial-gradient(circle at 8px 30px,rgba(255,255,255,.75) 1.8px,transparent 2.8px);
-  background-size:53px 60px,71px 80px,89px 100px,67px 45px,113px 70px;animation:xmSchnee 7s linear infinite}
-@keyframes xmSchnee{from{background-position:0 0,30px 0,60px 0,10px 0,45px 0}to{background-position:8px 60px,22px 80px,70px 100px,10px 90px,37px 70px}}
+/* Leiste unten (Tisch · Rangliste · Ich): goldene Leuchtschrift. Schnee und Lichterkette von Weihnachten 2026 sind seit 30.12.2026 heraus. */
 nav.tabs{background:linear-gradient(#150507,#000 70%)}
-nav.tabs div{position:relative}
-nav.tabs div::before,nav.tabs div::after{content:"";position:absolute;left:0;right:0;top:0;height:30px;pointer-events:none;z-index:1;background-repeat:repeat-x;background-position:50% 0;background-size:120px 30px}
-nav.tabs div::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2230%22 viewBox=%220 0 120 30%22%3E%3Cpath d=%22M0 4 Q60 26 120 4%22 fill=%22none%22 stroke=%22%230b3d1f%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M0 4 Q60 26 120 4%22 fill=%22none%22 stroke=%22%231c7a3d%22 stroke-width=%227%22 stroke-dasharray=%222 3%22/%3E%3Cpath d=%22M0 2.5 Q60 24.5 120 2.5%22 fill=%22none%22 stroke=%22%2335a85a%22 stroke-width=%222.5%22 stroke-dasharray=%221.5 4.5%22/%3E%3Ccircle cx=%2212%22 cy=%227.6%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%2228%22 cy=%2212.3%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%2244%22 cy=%2215.6%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%2260%22 cy=%2216.8%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%2276%22 cy=%2215.6%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%2292%22 cy=%2212.3%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%22108%22 cy=%227.6%22 r=%222%22 fill=%22%23FFF4CF%22/%3E%3Ccircle cx=%220%22 cy=%228%22 r=%225.2%22 fill=%22%23C8102E%22/%3E%3Ccircle cx=%22-1.6%22 cy=%226.3%22 r=%221.5%22 fill=%22%23FF8C9C%22/%3E%3Crect x=%22-1.4%22 y=%221.4%22 width=%222.8%22 height=%222.4%22 fill=%22%23E9C46A%22/%3E%3Ccircle cx=%22120%22 cy=%228%22 r=%225.2%22 fill=%22%23C8102E%22/%3E%3Ccircle cx=%22118.4%22 cy=%226.3%22 r=%221.5%22 fill=%22%23FF8C9C%22/%3E%3Crect x=%22118.6%22 y=%221.4%22 width=%222.8%22 height=%222.4%22 fill=%22%23E9C46A%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2230%22 viewBox=%220 0 120 30%22%3E%3Ccircle cx=%2212%22 cy=%227.6%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2212%22 cy=%227.6%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3Ccircle cx=%2244%22 cy=%2215.6%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2244%22 cy=%2215.6%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3Ccircle cx=%2276%22 cy=%2215.6%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2276%22 cy=%2215.6%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3Ccircle cx=%22108%22 cy=%227.6%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%22108%22 cy=%227.6%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3C/svg%3E")}
-nav.tabs div::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2230%22 viewBox=%220 0 120 30%22%3E%3Ccircle cx=%2228%22 cy=%2212.3%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2228%22 cy=%2212.3%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3Ccircle cx=%2260%22 cy=%2216.8%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2260%22 cy=%2216.8%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3Ccircle cx=%2292%22 cy=%2212.3%22 r=%226%22 fill=%22%23FFD77A%22 opacity=%22.5%22/%3E%3Ccircle cx=%2292%22 cy=%2212.3%22 r=%223.2%22 fill=%22%23FFE9A8%22 opacity=%22.9%22/%3E%3C/svg%3E");animation:xmLicht 2.8s ease-in-out infinite}
-@keyframes xmLicht{0%,100%{opacity:1}50%{opacity:.25}}
-nav.tabs button{padding-top:25px;font-family:"Zilla Slab",Georgia,serif;font-size:15px;letter-spacing:.04em;color:#F3E6C8;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(255,60,90,.38),rgba(255,45,74,.12) 50%,transparent 80%)}
+nav.tabs button{padding-top:12px;font-family:"Zilla Slab",Georgia,serif;font-size:15px;letter-spacing:.04em;color:#F3E6C8;background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(255,60,90,.38),rgba(255,45,74,.12) 50%,transparent 80%)}
 nav.tabs button[aria-current="page"]{color:#FFD77A!important;background:radial-gradient(ellipse 70% 115% at 50% 0,rgba(255,110,130,.75),rgba(255,45,74,.3) 48%,transparent 85%)}
 nav.tabs button span{font-size:22px;text-shadow:none;background:linear-gradient(#FFF6D2,#F0C35A 55%,#B8791C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.app{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)*.5)}
-@media (prefers-reduced-motion:reduce){.hd .hd-row::before,nav.tabs div::before{animation:none}}
+.app{padding-bottom:calc(69px + env(safe-area-inset-bottom,0px)*.5)}
 /* Tisch-Seite kompakt: Tisch und Kalender sollen zusammen auf einen Bildschirm passen */
 html{overscroll-behavior-y:none}
 #view>section.panel#event{margin-top:8px;padding:12px 14px 10px}
@@ -1863,14 +1853,15 @@ function tischAn(k,aktiv,fn){const s=S.sel,o=openForm,p=pick;S.sel=k;if(!aktiv){
 function wlZeile(K){   // nur Vorstand: wer auf der Warteliste steht, in der Reihenfolge des Nachrückens
   if(!ME||!ME.admin)return "";const w=[];tKeys(K).forEach(k=>(S.days[k].wait||[]).forEach(m=>{if(MEM[m]!=null&&!w.includes(m))w.push(m)}));
   return w.length?`<p class="offlist ol-wl"><b>Warteliste:</b> ${w.map((m,i)=>`<span>${i+1}. ${no(m).slice(1)} ${escH(nm(m))}</span>`).join(" · ")}</p>`:""}
-let WER_AUF=false;
+let WER_AUF=false;let EV_NAMEN=false;
 function werListe(K){   // nur Vorstand: aufklappbare Übersicht – wer ist dabei, wer wartet, wer nicht
   if(!ME||!ME.admin)return "";const p=planOf(K), wl=p.viel.filter(e=>e.wl), ev=p.viel.filter(e=>!e.wl);
   const z=(cls,tit,a)=>a.length?`<p class="wer-z ${cls}"><b>${tit} (${a.length})</b>${a.map((e,i)=>`<span>${cls==="w-wl"?(i+1)+". ":""}${no(e.m).slice(1)} ${escH(nm(e.m))}</span>`).join("")}</p>`:"";
   return `<details class="wer"${WER_AUF?" open":""} ontoggle="WER_AUF=this.open;requestAnimationFrame(tischFit)"><summary>Wer ist dabei? <span>${p.ja.length} dabei · ${wl.length} Warteliste · ${ev.length} evtl. · ${p.ohne.length} offen</span></summary>`+
     z("w-ja","Dabei",p.ja)+z("w-wl","Warteliste",wl)+z("w-ev","evtl.",ev)+z("w-ab","Abgesagt",p.ab)+z("w-of","Noch keine Antwort",p.ohne)+z("w-sl","Pause",p.schlaf)+`</details>`}
 function offZeilen(K){const v=planOf(K).viel.filter(e=>!e.wl);   // Absagen zeigt der Chef hier nicht – nur „evtl.“: kleiner blauer Chip mit der Anzahl, dahinter die Nummern
-  return v.length?`<p class="offlist ol-vl"><i class="ol-chip" aria-hidden="true">${v.length}</i><b>evtl.:</b> ${v.map(e=>no(e.m).slice(1)).join(" · ")}</p>`:""}
+  const adm=!!(ME&&ME.admin), mitN=adm&&EV_NAMEN;   // nur Vorstand: Zeile antippen = Namen dazu, noch einmal = wieder nur Nummern
+  return v.length?`<p class="offlist ol-vl${adm?" ol-tip":""}"${adm?` role="button" tabindex="0" aria-expanded="${mitN}" onclick="EV_NAMEN=!EV_NAMEN;render()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"`:""}><i class="ol-chip" aria-hidden="true">${v.length}</i><b>evtl.:</b> ${v.map(e=>mitN?`<span>${no(e.m).slice(1)} ${escH(nm(e.m))}</span>`:no(e.m).slice(1)).join(" · ")}${adm?`<i class="ol-pf" aria-hidden="true">${mitN?"▾":"▸"}</i>`:""}</p>`:""}
 function tischTeil(k,ti,two){
   const d=S.days[k], mine=roleOf(d,S.me), locked=d.result, an=two?sitztAnd(d,S.me):null, frei2=two&&freeSeatList(andT(d)).length>0;
   let h="";
@@ -2446,6 +2437,28 @@ const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w|
   if(!(nr>=1&&nr<=GEBER_MAX)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
   return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)+"\n"+EINL_ZUSATZ};   // Nummer und Link, z. B. „005: https://…“, darunter die Zusatz-Zeile
+// Erinnerung per WhatsApp an Eingeladene ohne Antwort: schlichtes Bild („Bin dabei oder Nächstes Mal – bitte bis 15 Uhr antworten“), darunter nur Nummer und eigener Link.
+// Die Uhrzeit steht im Bild: neu bauen mit Flyer/erinnerung-bild.py --bis="16 Uhr", dann ?v= hochzählen.
+const ERIN_BILD="vid/erinnerung.jpg?v=1"; let ERIN_FILE=null, ERIN_LADE=null;
+const erinWaTxt=(m,K)=>{const c=K&&LINKS[K]&&LINKS[K][m+1];return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};
+function erinLaden(){if(ERIN_FILE||ERIN_LADE||typeof File!=="function")return;
+  ERIN_LADE=fetch(ERIN_BILD).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>{ERIN_FILE=new File([bl],"me2room-Erinnerung.jpg",{type:"image/jpeg"})}).catch(()=>{}).then(()=>{ERIN_LADE=null})}
+function erinHaken(K,m){const B=S.days[K];if(!B||MEM[m]==null)return;const L=B.erin||(B.erin=[]);if(!L.includes(m)){L.push(m);render();pushNow()}}
+function erinHilfe(K,m,warum){
+  askShow(`<div class="pk-h"><p>Erinnerung an ${no(m).slice(1)} ${escH(nm(m))}<small>${warum}</small></p></div>
+  <p class="sl-txt">Text (ist kopiert): <b>${escH(erinWaTxt(m,K))}</b></p>
+  <div class="sl-w2"><a class="btn btn-line" href="${ERIN_BILD}" target="_blank" rel="noopener">Bild ansehen</a><a class="btn btn-line" href="${ERIN_BILD}" download="me2room-Erinnerung.jpg">Bild speichern</a></div>
+  <button type="button" class="btn btn-brass pk-x" data-act="admErinWaOk" data-k="${K}" data-m="${m}">Habe ich geschickt – abhaken</button>
+  <button type="button" class="btn btn-line pk-x" style="margin-top:8px" data-ask="no">Schließen</button>`)}
+async function erinTeilen(K,m){const f=ERIN_FILE, txt=erinWaTxt(m,K); let mitDatei=false;
+  try{mitDatei=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
+  if(!navigator.share){erinHilfe(K,m,"Dieses Gerät kann nicht teilen. Schick Bild und Text bitte selbst.");return}
+  try{await navigator.share(mitDatei?{files:[f],text:txt}:{text:txt})}
+  catch(e){if(e&&e.name==="AbortError"){toast("Nicht geteilt – nichts abgehakt");return}
+    erinHilfe(K,m,"Das Teilen hat hier nicht geklappt. Schick Bild und Text bitte selbst.");return}
+  erinHaken(K,m);
+  toast(mitDatei?`Erinnerung an ${nm(m)} geteilt. Fehlt der Text? Er ist kopiert – einfach einfügen.`:`Nur der Text wurde geteilt – das Bild kann dein Gerät hier nicht mitschicken.`)}
 // Senden als Video, als GIF (bewegtes Bild ohne Ton) oder nur als Link – der Vorstand wählt es im Planer, das Gerät merkt es sich
 const EINL_GIF="vid/einladung.gif?v=3012", EINL_WAS={video:"Video",gif:"GIF",link:"Link"};
 let EINL_ART="video"; try{const a=localStorage.getItem("me2room-einl-art");if(a==="gif"||a==="link")EINL_ART=a}catch(e){}
@@ -2528,7 +2541,7 @@ function admPlan(){
   const chips=`<div class="chips ad-days">${ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("")}</div>`;
   if(!K) return admSec("plan","Zu- und Absagen","",`${chips}<p class="hc-hint" style="margin-top:6px">Tippe einen Abend an – dann siehst du, wer kommt und wer nicht.</p>`);
   const B=S.days[K], p=planOf(K);
-  if(ADM_OPEN.plan){einlLaden();linksLaden(K);aufLaden(K)}
+  if(ADM_OPEN.plan){einlLaden();erinLaden();linksLaden(K);aufLaden(K)}
   const echt=e=>e.m>=0&&MEM[e.m]!=null;
   const A=AUF[K], F=A?AUF_F:"alle", aufT=m=>A&&A.auf?A.auf[m+1]:0, hatP=m=>!!(A&&A.push&&A.push.includes(m+1)), G=aufGruppen(K);
   const hk=(e,c)=>!A?"":aufT(e.m)?aufHaken(2):c==="ei"?aufHaken(1):"";
@@ -2551,7 +2564,8 @@ function admPlan(){
   grp("ja","✓",p.ja.some(e=>e.link)?"Zugesagt":"Zugesagt – sitzt am Tisch",p.ja,e=>e.link?`<button class="btn btn-brass" data-act="admJaSitz" data-k="${K}" data-m="${e.m}">Setzen</button>`+neinB(e,"Absage"):isNewG(e.m)?"":`<button class="btn btn-line pl-einl${e.vid?" on":""}" data-act="${e.vid?"admVidX":"admTeil"}" data-k="${K}" data-m="${e.m}" data-sitzt="1" aria-pressed="${!!e.vid}">${e.vid?`✓<span class="kz"> gesendet</span>`:EINL_WAS[EINL_ART]+`<span class="kz"> senden</span>`}</button><button class="btn btn-line" data-act="admSitzAb" data-k="${K}" data-m="${e.m}">Absage</button>`,"Noch sitzt niemand am Tisch.",e=>e.link||isNewG(e.m)?"":ankSel(K,e.m,true));
   grp("vl","★","evtl. – noch nicht sicher",p.viel,e=>(e.sitzt?`<button class="btn btn-line" data-act="admSitzAb" data-k="${K}" data-m="${e.m}">Absage</button>`:neinB(e,"Hat abgesagt"))+schlB(e),"Niemand hat „evtl.“ getippt.");
   grp("of","●","Noch nicht gefragt",p.offen,null,p.einl.length?"Du hast alle gefragt.":"Alle haben sich gemeldet.",fragB);
-  grp("ei","●","Eingeladen – wartet auf Antwort",p.einl,null,"Noch niemand.",fragB);
+  const erinB=e=>{const er=(B.erin||[]).includes(e.m);return `<button class="btn btn-line pl-erin${er?" on":""}" data-act="admErinWa" data-k="${K}" data-m="${e.m}">${er?"✓ ":""}Erinnerung</button>`};   // nur bei Eingeladenen ohne Antwort
+  grp("ei","●","Eingeladen – wartet auf Antwort",p.einl,null,"Noch niemand.",e=>fragB(e)+erinB(e));
   grp("ab","✕","Abgesagt",p.ab,e=>`<button class="btn btn-line" data-act="admNeinX" data-k="${K}" data-m="${e.m}">Zurückholen</button>`+schlB(e),"Bisher hat niemand abgesagt.");
   p.schlaf.length&&grp("sl","💤","Schlummernde – bei allen Abenden ausgeblendet",p.schlaf,e=>`<button class="btn btn-line" data-act="admSchlAuf" data-m="${e.m}">Aufwecken</button>`,"");
   // Filter „Wer hat geöffnet?“: eigene kurze Liste mit Haken, Uhrzeit und Glocke
@@ -3501,6 +3515,11 @@ document.addEventListener("click",e=>{
     if(!ALLE) return;
     if(t.dataset.act==="admAlleNav"){ALLE.i=Math.max(0,Math.min(ALLE.list.length,ALLE.i+(+t.dataset.d)));alleZeig();return}
     alleSend();return}
+  if(t.dataset.act==="admErinWa"||t.dataset.act==="admErinWaOk"){   // Vorstand: Erinnerung (Bild + Nummer + Link) über das Teilen des Handys schicken
+    if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), m=+t.dataset.m; if(!S.days[K]||MEM[m]==null) return;
+    if(t.dataset.act==="admErinWaOk"){askHide();erinHaken(K,m);toast(`${nm(m)} ist als erinnert abgehakt`);return}
+    if(!ERIN_FILE&&ERIN_LADE){toast("Das Bild lädt noch – tippe in ein paar Sekunden nochmal");return}
+    erinTeilen(K,m);return}
   if(t.dataset.act==="admTeil"||t.dataset.act==="admTeilOk"){   // Vorstand: Einladung (Video + Text) über das Teilen des Handys schicken, danach als eingeladen abhaken
     if(!(ME&&ME.admin)) return; const K=bk(t.dataset.k||""), m=+t.dataset.m; if(!S.days[K]||MEM[m]==null) return;
     if(t.dataset.act==="admTeil") EINL_SITZT=t.dataset.sitzt==="1";
