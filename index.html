@@ -704,7 +704,7 @@ details.adm-x[data-sec="acal"] .ad-box:first-child>.sp-sub{margin-top:0;padding-
 .ar-fav{color:#FFC94A}
 .evf-t.antw-t{font-size:30px;margin:16px 0 2px}
 .antw-gruen{color:#3BEA62;font-weight:700}
-.antw-chips{display:flex;gap:6px;margin-top:14px}.gast-logo{mix-blend-mode:screen;display:block;width:100%;max-width:330px;height:auto;margin:0 auto 10px}.gast-chips{max-width:260px;margin-left:auto;margin-right:auto}.gast-name{display:block;margin:6px 0 12px;font:700 30px/1.15 "Zilla Slab",Georgia,serif;color:#FFD77A;text-shadow:0 0 14px rgba(255,190,80,.55)}.pl-gast{margin:14px 0 4px;padding:12px;border:1px solid rgba(201,162,106,.45);border-radius:14px;background:rgba(0,0,0,.35)}.pl-gk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.pl-gk b{color:#FFD77A}.pl-gk span{font-size:12.5px;color:var(--muted)}.pl-gl2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.pl-gl2 span{padding:4px 10px;border-radius:999px;font-size:13.5px;border:1px solid #2c7a45;color:#CFF7DB;background:rgba(40,200,90,.12)}.pl-gl2 span.g-nein{border-color:#7a2c35;color:#F6CDD2;background:rgba(226,40,58,.1)}.pl-gl2 small{opacity:.7;margin-left:4px}.pl-gb{width:100%}
+.antw-chips{display:flex;gap:6px;margin-top:14px}.gast-logo{mix-blend-mode:screen;display:block;width:100%;max-width:330px;height:auto;margin:0 auto 10px}.gast-chips{max-width:260px;margin-left:auto;margin-right:auto}.gast-name{display:block;margin:6px 0 12px;font:700 30px/1.15 "Zilla Slab",Georgia,serif;color:#FFD77A;text-shadow:0 0 14px rgba(255,190,80,.55)}.pl-gast{margin:10px 0 4px;padding:12px;border:1px solid rgba(201,162,106,.45);border-radius:14px;background:rgba(0,0,0,.35)}.pl-gk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.pl-gk b{color:#FFD77A}.pl-gk span{font-size:12.5px;color:var(--muted)}.pl-gl2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.pl-gl2 span{padding:4px 10px;border-radius:999px;font-size:13.5px;border:1px solid #2c7a45;color:#CFF7DB;background:rgba(40,200,90,.12)}.pl-gl2 span.g-nein{border-color:#7a2c35;color:#F6CDD2;background:rgba(226,40,58,.1)}.pl-gl2 small{opacity:.7;margin-left:4px}.pl-gb{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:0}
 .antw-chip{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;border:0;background:none;color:#fff;font:700 15.5px/1.15 "Zilla Slab",Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .antw-chip span{display:block;width:84px;max-width:100%;border-radius:50%;box-shadow:0 0 18px var(--g),0 4px 8px rgba(0,0,0,.6);transition:transform .12s}
 .antw-chip svg{display:block;width:100%;height:auto}
@@ -2461,7 +2461,7 @@ async function erinTeilen(K,m){const f=ERIN_FILE, txt=erinWaTxt(m,K); let mitDat
   toast(mitDatei?`Erinnerung an ${nm(m)} geteilt. Fehlt der Text? Er ist kopiert – einfach einfügen.`:`Nur der Text wurde geteilt – das Bild kann dein Gerät hier nicht mitschicken.`)}
 // Gast-Link (Befehl 30): EIN Link je Abend für Gäste ohne Konto. Der Gast tippt Ja/Nein und bekommt von der Datenbank einen Kosenamen;
 // der Vorstand bekommt die Meldung aufs Handy und sieht die Gäste hier. Das GIF trägt „Heute“ – für einen anderen Abend neu bauen (Flyer/einladung-gif.py … --pfeile).
-const GAST_GIF="vid/gast-einladung.gif?v=3012b"; let GAST={}, GAST_T={}, GAST_FILE=null, GAST_LADE=null;
+const GAST_GIF="vid/gast-einladung.gif?v=3012b"; let GAST={}, GAST_T={}, GAST_K=null, GAST_FILE=null, GAST_LADE=null;
 const gastLink=K=>EINL_LINK+"/?gast="+K.slice(2).replace(/-/g,"")+(/^\d\d:\d\d$/.test((S.days[K]||{}).start||"")?"."+S.days[K].start.replace(":",""):"");
 function gastLaden(K){if(!TOKEN)return;const j=Date.now();if(GAST_T[K]&&j-GAST_T[K]<30000)return;GAST_T[K]=j;
   rpc("m2r_gast_liste",{p_token:TOKEN,p_tag:K}).then(r=>{const neu=r&&r.ok?(r.gaeste||[]):false, alt=JSON.stringify(GAST[K]);GAST[K]=neu;if(JSON.stringify(neu)!==alt)render()}).catch(()=>{if(!(K in GAST)){GAST[K]=false;render()}})
@@ -2563,7 +2563,7 @@ function admPlan(){
   const chips=`<div class="chips ad-days">${ks.slice(0,21).map(x=>{const n=usedAll(S.days[x]);return `<button class="chip ad-chip" data-act="admDaySel" data-k="${x}" aria-pressed="${x===K}">${bdDay(x)}${n?` <b>${n}</b>`:""}</button>`}).join("")}</div>`;
   if(!K) return admSec("plan","Zu- und Absagen","",`${chips}<p class="hc-hint" style="margin-top:6px">Tippe einen Abend an – dann siehst du, wer kommt und wer nicht.</p>`);
   const B=S.days[K], p=planOf(K);
-  if(ADM_OPEN.plan){einlLaden();erinLaden();linksLaden(K);aufLaden(K);gastLaden(K)}
+  if(ADM_OPEN.plan){einlLaden();erinLaden();linksLaden(K);aufLaden(K)}
   const echt=e=>e.m>=0&&MEM[e.m]!=null;
   const A=AUF[K], F=A?AUF_F:"alle", aufT=m=>A&&A.auf?A.auf[m+1]:0, hatP=m=>!!(A&&A.push&&A.push.includes(m+1)), G=aufGruppen(K);
   const hk=(e,c)=>!A?"":aufT(e.m)?aufHaken(2):c==="ei"?aufHaken(1):"";
@@ -2603,7 +2603,7 @@ function admPlan(){
   <div class="pl-ts">${tische}</div>
   <div class="ad-nh pl-leiste"><button type="button" class="pl-favb" data-act="admFavNur" aria-pressed="${FAV_NUR}" aria-label="Nur Favoriten zeigen" title="Nur Favoriten zeigen">★${(S.closed.fav||[]).length?`<small>${S.closed.fav.length}</small>`:""}</button><div class="seg">${["video","gif","link"].map(a=>`<button type="button" data-act="admEinlArt" data-a="${a}" aria-pressed="${EINL_ART===a}">${a==="link"?"Nur Link":EINL_WAS[a]}</button>`).join("")}</div><button type="button" class="chip ar-eye" data-act="admHide" aria-pressed="${!ADM_HIDE}" aria-label="Echte Namen zeigen"><b class="ar-sw${ADM_HIDE?"":" y"}"><i></i></b>${ADM_HIDE?"OFF":"ON"}</button></div>
   ${(n=>n?`<button type="button" class="pl-alle" data-act="admAlle" data-k="${K}"><span>Alle einladen</span><b>${n}</b><i aria-hidden="true">›</i></button>`:"")((FAV_NUR?p.offen.filter(e=>favIst(e.m)):p.offen).length)}
-  ${fBar}${F==="alle"?voll.join("")+leerG.join("")+gastBlock(K):fListe}
+  ${fBar}${F==="alle"?voll.join("")+leerG.join(""):fListe}
   <p class="hc-hint pl-hint">${A?`<b>Ein grauer Haken</b> = Einladung verschickt · <b>zwei blaue Haken</b> = der Spieler hat seinen Link geöffnet.<br>`:""}<b>Rot</b> = noch nicht gefragt · <b>Orange</b> = eingeladen, wartet · <b>Blau</b> = evtl. (noch nicht sicher) · <b>Grün</b> = zugesagt · <b>Dunkel</b> = abgesagt.<br>„Video senden“ öffnet das Teilen deines Handys: dort WhatsApp und den Spieler wählen. Die App schickt nichts von selbst. Danach ist der Spieler als eingeladen abgehakt. 💤 lässt einen Spieler schlummern – er steht dann bei keinem Abend mehr in dieser Liste, bis der Tag vorbei ist oder du ihn aufweckst. Der Spieler merkt von alldem nichts.${LINKS[K]?"<br>Im Text steht ein kurzer Link. Der Spieler tippt ihn an und sieht zwei große Knöpfe: grün „Bin dabei“ und rot „Nächstes Mal“. Seine Antwort steht gleich hier.":""}<br>☆ antippen macht einen Spieler zum Favoriten; „★ Favoriten“ zeigt nur sie.</p></div>`);
 }
 function admStats(){
@@ -2720,11 +2720,15 @@ function admBereiche(){return ME&&ME.admin&&ADMIN?`<div class="adm-paar">${admPl
 let GASTL={t:0,list:null,busy:false};
 function admGaeste(){
   if(!GASTL.busy&&Date.now()-GASTL.t>30000&&TOKEN){GASTL.busy=true;rpc("m2r_guest_list",{p_token:TOKEN}).then(r=>{GASTL={t:Date.now(),list:r&&r.ok?r.list:[],busy:false};if(S.tab==="verwaltung")render()}).catch(()=>{GASTL={t:Date.now(),list:GASTL.list,busy:false}})}
-  const L=GASTL.list; if(!L) return "";
+  const L=GASTL.list||[];
+  // Gast-Link (Befehl 30): eigener Teil oben im Bereich „Gäste“ – Abend wählen, Gäste sehen, Einladung senden
+  const gks=dates.map(key).filter(k=>S.days[k]&&!isClosed(k)&&!eveDone(S.days[k])), GK=gks.includes(GAST_K)?GAST_K:gks[0];
+  if(GK&&ADM_OPEN.gast)gastLaden(GK);
+  const link=GK?`<p class="tf-l sp-sub">Gast-Link</p><div class="chips ad-days">${gks.slice(0,14).map(x=>`<button class="chip ad-chip" data-act="admGastTag" data-k="${x}" aria-pressed="${x===GK}">${bdDay(x)}</button>`).join("")}</div>${gastBlock(GK)}<p class="tf-l sp-sub" style="margin-top:16px">Von Spielern eingeladen</p>`:"";
   const d2=x=>{const d=new Date(x);return d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};
   const row=g=>{const st=!g.until?`<em class="gl-w">noch nicht angemeldet</em>`:new Date(g.until)>new Date()?`<em class="gl-a">aktiv bis ${d2(g.until)}</em>`:`<em class="gl-x">abgelaufen</em>`;
     return `<div class="gl-r"><b>${g.nr}</b><span>${g.nick?escH(g.nick):"–"}<small>von ${String(g.by||0).padStart(3,"0")} · ${d2(g.at)}</small></span>${st}</div>`};
-  return admSec("gast","Gäste",`${L.length}`,L.length?`<p class="hc-hint">Wer hat wen eingeladen – die neuesten oben.</p><div class="gl">${L.map(row).join("")}</div>`:`<p class="hc-hint">Noch hat niemand einen Freund eingeladen.</p>`)}
+  return admSec("gast","Gäste",`${L.length+((GK&&GAST[GK])||[]).filter(g=>g.ja).length}`,link+(L.length?`<p class="hc-hint">Wer hat wen eingeladen – die neuesten oben.</p><div class="gl">${L.map(row).join("")}</div>`:`<p class="hc-hint">Noch hat niemand einen Freund eingeladen.</p>`))}
 /* Admin-Reiter mit Türen (wie im Spiel-Raum): jede Tür führt in einen eigenen Raum über den ganzen Bildschirm.
    Die Bereiche selbst (admPlan, admCal, admPlayers, admDealerReqs, admGaeste) sind unverändert – nur der Ort ist neu. */
 let ADM_RAUM=null;   // welcher Raum offen ist: plan · acal · spieler · geber · gast (sonst sieht man die Türen)
@@ -3537,6 +3541,7 @@ document.addEventListener("click",e=>{
     if(!ALLE) return;
     if(t.dataset.act==="admAlleNav"){ALLE.i=Math.max(0,Math.min(ALLE.list.length,ALLE.i+(+t.dataset.d)));alleZeig();return}
     alleSend();return}
+  if(t.dataset.act==="admGastTag"){GAST_K=t.dataset.k;render();return}
   if(t.dataset.act==="admGast"){if(!(ME&&ME.admin))return;const K=bk(t.dataset.k||"");if(!S.days[K])return;   // Vorstand: Gast-Einladung (GIF + Gast-Link) teilen
     if(!GAST_FILE&&GAST_LADE){toast("Das GIF lädt noch – tippe in ein paar Sekunden nochmal");return}
     gastTeilen(K);return}
