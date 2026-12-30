@@ -2437,9 +2437,9 @@ const kurzEin=w=>{const mm=/^([0-9a-z]{2})([0-9a-z]{2,3})([0-9a-z]{8})$/.exec(w|
   if(!(nr>=1&&nr<=GEBER_MAX)||!(c<Math.pow(16,10)))return null;return {nr,tag:new Date(TAG0+parseInt(mm[2],36)*864e5).toISOString().slice(0,10),code:c.toString(16).padStart(10,"0")}};
 const einlTxt=(m,K)=>{if(EINL_SITZT)return "Online-Reservierung 👍";const c=K&&LINKS[K]&&LINKS[K][m+1];
   return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)+"\n"+EINL_ZUSATZ};   // Nummer und Link, z. B. „005: https://…“, darunter die Zusatz-Zeile
-// Erinnerung per WhatsApp an Eingeladene ohne Antwort: schlichtes Bild („Bin dabei oder Nächstes Mal – bitte bis 15 Uhr antworten“), darunter nur Nummer und eigener Link.
+// Erinnerung per WhatsApp an Eingeladene ohne Antwort: schlichtes Bild („Bin dabei oder Nächstes Mal – bitte bis 16 Uhr Bescheid geben“), darunter nur Nummer und eigener Link.
 // Die Uhrzeit steht im Bild: neu bauen mit Flyer/erinnerung-bild.py --bis="16 Uhr", dann ?v= hochzählen.
-const ERIN_BILD="vid/erinnerung.jpg?v=1"; let ERIN_FILE=null, ERIN_LADE=null;
+const ERIN_BILD="vid/erinnerung.jpg?v=3"; let ERIN_FILE=null, ERIN_LADE=null;
 const erinWaTxt=(m,K)=>{const c=K&&LINKS[K]&&LINKS[K][m+1];return no(m).slice(1)+": "+(c?EINL_LINK+"/?dabei="+kurzAus(m+1,K,c):EINL_LINK)};
 function erinLaden(){if(ERIN_FILE||ERIN_LADE||typeof File!=="function")return;
   ERIN_LADE=fetch(ERIN_BILD).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>{ERIN_FILE=new File([bl],"me2room-Erinnerung.jpg",{type:"image/jpeg"})}).catch(()=>{}).then(()=>{ERIN_LADE=null})}
